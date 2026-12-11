@@ -1,34 +1,547 @@
 {
-  "episodes": [
-    { "no": 1, "id": "boyhood", "cover": "/img/gen/life-1930s.webp", "title": { "zh": "少年生意经", "en": "A boy in business" } },
-    { "no": 2, "id": "graham", "cover": "/img/gen/life-1954.webp", "title": { "zh": "拜师格雷厄姆", "en": "Learning from Graham" } },
-    { "no": 3, "id": "geico", "cover": "/img/gen/life-1951.webp", "title": { "zh": "敲开 GEICO", "en": "Knocking on GEICO's door" }, "when": "1951",
-      "source": { "key": "2010", "zh": "2010 致股东信", "en": "2010 letter" },
-      "panels": [
-        { "img": "/img/gen/comic/geico-1.webp", "shape": "a", "alt": { "zh": "图书馆里，青年巴菲特翻着厚厚的名人录", "en": "Young Buffett leaning over a thick reference book in a library" },
-          "caption": { "zh": "图书馆里，他发现恩师是 GEICO 董事长。", "en": "In the library, he finds his teacher chairs GEICO." },
-          "bubble": { "en": "I knew nothing of insurance and had never heard of the company.", "zh": "我对保险一无所知，也从没听说过这家公司。", "at": [56, 10] },
-          "more": { "zh": "他去哥伦比亚大学读研究生，是因为偶像本·格雷厄姆在那里每周上一次课。他在《美国名人录》里查到，格雷厄姆是政府雇员保险公司（GEICO）的董事长。", "en": "He chose Columbia because his hero, Ben Graham, taught a weekly class there. Who's Who in America listed Graham as chairman of Government Employees Insurance Co., now GEICO." } },
-        { "img": "/img/gen/comic/geico-2.webp", "shape": "b", "alt": { "zh": "雪原上驶向华盛顿的早班火车", "en": "An early train crossing a snowy landscape toward Washington" },
-          "caption": { "zh": "下一个周六，他坐上去华盛顿的早班火车。", "en": "The next Saturday, he takes an early train to Washington." } },
-        { "img": "/img/gen/life-1951.webp", "shape": "spread", "alt": { "zh": "周六的公司总部大门紧锁，他在门外使劲敲门", "en": "He pounds on the locked door of the company headquarters on a Saturday" },
-          "caption": { "zh": "大楼关着门。他使劲敲门。", "en": "The building is closed. He pounds on the door." },
-          "bubble": { "en": "I then rather frantically started pounding on a door, until finally a janitor appeared.", "zh": "我近乎发疯地敲一扇门，直到终于来了一个门卫。", "at": [44, 12] } },
-        { "img": "/img/gen/comic/geico-4.webp", "shape": "tall", "alt": { "zh": "门卫拿着钥匙领他上楼", "en": "The janitor leads him up the stairs" },
-          "caption": { "zh": "门卫领他去找楼里唯一在的人。", "en": "The janitor takes him to the only person in." } },
-        { "img": "/img/gen/comic/geico-5.webp", "shape": "c", "alt": { "zh": "洛里默·戴维森比划着给他讲保险", "en": "Lorimer Davidson explaining insurance to him" },
-          "caption": { "zh": "洛里默·戴维森给他讲了四个小时。", "en": "Lorimer Davidson talks with him for four hours." },
-          "bubble": { "en": "That was my lucky moment.", "zh": "那是我的幸运时刻。", "at": [8, 14] },
-          "more": { "zh": "“戴维”给他上了一堂关于保险和 GEICO 的课，两人从此成了朋友。戴维后来当上了 GEICO 的 CEO。", "en": "\"Davy\" gave him an education about insurance and GEICO, and the two became friends. Davy later became GEICO's CEO." } },
-        { "img": "/img/gen/comic/geico-6.webp", "shape": "d", "alt": { "zh": "回到奥马哈，他在台灯下把积蓄推向一张股票凭证", "en": "Back in Omaha, he pushes his savings toward a stock certificate under a lamp" },
-          "caption": { "zh": "9,800 美元的 75% 买了 GEICO。", "en": "He puts 75% of his $9,800 into GEICO." },
-          "bubble": { "en": "Even so, I felt over-diversified.", "zh": "即便如此，我还觉得太分散了。", "at": [52, 8] },
-          "more": { "zh": "后话：GEICO 在 1970 年代中期陷入困境、股价跌去九成多时，伯克希尔买入约三分之一；1996 年初又买下其余一半。95 岁的戴维录了一段视频，最后开玩笑说：“下次来，沃伦，请先预约。”", "en": "Later: when GEICO's stock fell more than 95% in the mid-1970s, Berkshire bought about a third of it, and the remaining half in early 1996. Davy, at 95, made a video ending with: \"Next time, Warren, please make an appointment.\"" } }
-      ] },
-    { "no": 4, "id": "mill", "cover": "/img/gen/life-1965.webp", "title": { "zh": "买下纺织厂", "en": "Buying the mill" } },
-    { "no": 5, "id": "sees", "cover": "/img/gen/life-1972.webp", "title": { "zh": "喜诗与可口可乐", "en": "See's and Coca-Cola" } },
-    { "no": 6, "id": "salomon", "cover": "/img/gen/life-1991.webp", "title": { "zh": "所罗门危机", "en": "The Salomon crisis" } },
-    { "no": 7, "id": "charlie", "cover": "/img/gen/life-meeting.webp", "title": { "zh": "和芒格的六十年", "en": "Sixty years with Charlie" } },
-    { "no": 8, "id": "farewell", "cover": "/img/gen/life-2025.webp", "title": { "zh": "告别", "en": "Farewell" } }
-  ]
+ "episodes": [
+  {
+   "no": 1,
+   "id": "boyhood",
+   "cover": "/img/gen/life-1930s.webp",
+   "title": {
+    "zh": "少年生意经",
+    "en": "A boy in business"
+   },
+   "when": "1930s",
+   "source": {
+    "key": "1989",
+    "zh": "1989、2010 致股东信与 2025-11-10 感恩节信",
+    "en": "1989 and 2010 letters, Thanksgiving letter 2025-11-10"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/boyhood-1.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "1930 年的奥马哈街头",
+      "en": "An Omaha street in 1930"
+     },
+     "caption": {
+      "zh": "1930 年，他生在美国奥马哈。",
+      "en": "Born in Omaha in 1930."
+     },
+     "bubble": {
+      "src": "2025-11-10",
+      "en": "I was born in 1930 healthy, reasonably intelligent, white, male and in America.",
+      "zh": "我 1930 年出生，健康、还算聪明，是白人男性，而且生在美国。",
+      "at": [
+       46,
+       8
+      ]
+     },
+     "more": {
+      "zh": "他在信里说，这样的出身是一种幸运，并感谢这份运气。",
+      "en": "He counts this as luck, and says so with thanks."
+     }
+    },
+    {
+     "img": "/img/gen/life-1930s.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "少年在祖父的杂货店里帮忙",
+      "en": "The boy helping in his grandfather's grocery store"
+     },
+     "caption": {
+      "zh": "他在祖父的杂货店里打工。",
+      "en": "He works in his grandfather's grocery store."
+     },
+     "bubble": {
+      "src": "2010",
+      "en": "Charlie and I did, however, both work as young boys at my grandfather's grocery store",
+      "zh": "不过，查理和我小时候都在我祖父的杂货店里干过活。",
+      "at": [
+       50,
+       10
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/boyhood-3.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "六岁的他在杂货店买下六瓶汽水",
+      "en": "At six he buys a six-pack of soda at the store"
+     },
+     "caption": {
+      "zh": "六瓶汽水，25 美分进货。",
+      "en": "Six bottles for 25 cents."
+     },
+     "bubble": {
+      "src": "1989",
+      "en": "it was in 1936 that I started buying Cokes at the rate of six for 25 cents",
+      "zh": "1936 年，我开始以 25 美分六瓶的价格进可乐。",
+      "at": [
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/boyhood-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "他沿街挨家挨户卖汽水",
+      "en": "He sells the bottles door to door"
+     },
+     "caption": {
+      "zh": "再挨家挨户 5 美分一瓶卖。",
+      "en": "Then sells them door to door for 5 cents."
+     },
+     "bubble": {
+      "src": "1989",
+      "en": "I duly observed the extraordinary consumer attractiveness and commercial possibilities of the product.",
+      "zh": "我认真观察到了这个产品非同寻常的消费吸引力和商业潜力。",
+      "at": [
+       6,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/boyhood-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "1930 年代的奥马哈孩子们",
+      "en": "Omaha kids in the 1930s"
+     },
+     "caption": {
+      "zh": "那时孩子们想要的东西很简单。",
+      "en": "What the kids wanted was simple."
+     },
+     "bubble": {
+      "src": "2025-11-10",
+      "en": "a sled, a bicycle, a baseball glove and an electric train were coveted by me and my friends.",
+      "zh": "雪橇、自行车、棒球手套和电动火车，是我和小伙伴们最想要的东西。",
+      "at": [
+       52,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "id": "graham",
+   "cover": "/img/gen/life-1954.webp",
+   "title": {
+    "zh": "拜师格雷厄姆",
+    "en": "Learning from Graham"
+   },
+   "when": "1949–1956",
+   "source": {
+    "key": "1984",
+    "zh": "1984、1987、1988、2008、2010 致股东信",
+    "en": "1984, 1987, 1988, 2008 and 2010 letters"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/graham-1.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "十九岁的他在灯下读书",
+      "en": "At nineteen he reads late into the night"
+     },
+     "caption": {
+      "zh": "十九岁，他读到格雷厄姆的书。",
+      "en": "At 19 he finds Graham's book."
+     },
+     "bubble": {
+      "src": "1984",
+      "en": "by far the best book on investing ever written",
+      "zh": "是迄今为止最好的投资书，没有之一。",
+      "at": [
+       50,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/graham-2.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "哥大课堂上，他坐在第一排",
+      "en": "In Graham's class at Columbia, front row"
+     },
+     "caption": {
+      "zh": "他去哥大，只因格雷厄姆在那里上课。",
+      "en": "He chose Columbia because Graham taught there."
+     },
+     "bubble": {
+      "src": "2010",
+      "en": "having elected to go there because my hero, Ben Graham, taught a once-a-week class at the school.",
+      "zh": "我选那里，是因为我的偶像本·格雷厄姆每周在那儿上一次课。",
+      "at": [
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/life-1954.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "1954 年，他在格雷厄姆身边工作",
+      "en": "1954: working beside Graham"
+     },
+     "caption": {
+      "zh": "1954 年，他进了格雷厄姆-纽曼公司。",
+      "en": "1954: he joins Graham-Newman."
+     },
+     "bubble": {
+      "src": "1988",
+      "en": "I participated in one of these when I was 24 and working in New York for Graham-Newman Corp.",
+      "zh": "我 24 岁在纽约为格雷厄姆-纽曼公司工作时，参与过一次。",
+      "at": [
+       4,
+       10
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/graham-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "格雷厄姆讲“市场先生”",
+      "en": "Graham explains Mr. Market"
+     },
+     "caption": {
+      "zh": "老师教他：市场是位情绪多变的先生。",
+      "en": "Graham's lesson: the market is a moody fellow."
+     },
+     "bubble": {
+      "src": "1987",
+      "en": "Mr. Market is there to serve you, not to guide you.",
+      "zh": "市场先生是来为你服务的，不是来给你指路的。",
+      "at": [
+       6,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/graham-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "他对照着报价和账本",
+      "en": "He compares the price with the ledger"
+     },
+     "caption": {
+      "zh": "价格和价值，是两回事。",
+      "en": "Price and value are two things."
+     },
+     "bubble": {
+      "src": "2008",
+      "en": "Price is what you pay; value is what you get.",
+      "zh": "价格是你付出的，价值是你得到的。",
+      "at": [
+       52,
+       8
+      ]
+     },
+     "more": {
+      "zh": "这句话是他转述老师格雷厄姆的。",
+      "en": "He was quoting his teacher, Ben Graham."
+     }
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "id": "geico",
+   "cover": "/img/gen/life-1951.webp",
+   "title": {
+    "zh": "敲开 GEICO",
+    "en": "Knocking on GEICO's door"
+   },
+   "when": "1951",
+   "source": {
+    "key": "2010",
+    "zh": "2010 致股东信",
+    "en": "2010 letter"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/geico-1.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "图书馆里，青年巴菲特翻着厚厚的名人录",
+      "en": "Young Buffett leaning over a thick reference book in a library"
+     },
+     "caption": {
+      "zh": "图书馆里，他发现恩师是 GEICO 董事长。",
+      "en": "In the library, he finds his teacher chairs GEICO."
+     },
+     "bubble": {
+      "en": "I knew nothing of insurance and had never heard of the company.",
+      "zh": "我对保险一无所知，也从没听说过这家公司。",
+      "at": [
+       56,
+       10
+      ]
+     },
+     "more": {
+      "zh": "他去哥伦比亚大学读研究生，是因为偶像本·格雷厄姆在那里每周上一次课。他在《美国名人录》里查到，格雷厄姆是政府雇员保险公司（GEICO）的董事长。",
+      "en": "He chose Columbia because his hero, Ben Graham, taught a weekly class there. Who's Who in America listed Graham as chairman of Government Employees Insurance Co., now GEICO."
+     }
+    },
+    {
+     "img": "/img/gen/comic/geico-2.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "雪原上驶向华盛顿的早班火车",
+      "en": "An early train crossing a snowy landscape toward Washington"
+     },
+     "caption": {
+      "zh": "下一个周六，他坐上去华盛顿的早班火车。",
+      "en": "The next Saturday, he takes an early train to Washington."
+     }
+    },
+    {
+     "img": "/img/gen/life-1951.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "周六的公司总部大门紧锁，他在门外使劲敲门",
+      "en": "He pounds on the locked door of the company headquarters on a Saturday"
+     },
+     "caption": {
+      "zh": "大楼关着门。他使劲敲门。",
+      "en": "The building is closed. He pounds on the door."
+     },
+     "bubble": {
+      "en": "I then rather frantically started pounding on a door, until finally a janitor appeared.",
+      "zh": "我近乎发疯地敲一扇门，直到终于来了一个门卫。",
+      "at": [
+       44,
+       12
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/geico-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "门卫拿着钥匙领他上楼",
+      "en": "The janitor leads him up the stairs"
+     },
+     "caption": {
+      "zh": "门卫领他去找楼里唯一在的人。",
+      "en": "The janitor takes him to the only person in."
+     }
+    },
+    {
+     "img": "/img/gen/comic/geico-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "洛里默·戴维森比划着给他讲保险",
+      "en": "Lorimer Davidson explaining insurance to him"
+     },
+     "caption": {
+      "zh": "洛里默·戴维森给他讲了四个小时。",
+      "en": "Lorimer Davidson talks with him for four hours."
+     },
+     "bubble": {
+      "en": "That was my lucky moment.",
+      "zh": "那是我的幸运时刻。",
+      "at": [
+       8,
+       14
+      ]
+     },
+     "more": {
+      "zh": "“戴维”给他上了一堂关于保险和 GEICO 的课，两人从此成了朋友。戴维后来当上了 GEICO 的 CEO。",
+      "en": "\"Davy\" gave him an education about insurance and GEICO, and the two became friends. Davy later became GEICO's CEO."
+     }
+    },
+    {
+     "img": "/img/gen/comic/geico-6.webp",
+     "shape": "d",
+     "alt": {
+      "zh": "回到奥马哈，他在台灯下把积蓄推向一张股票凭证",
+      "en": "Back in Omaha, he pushes his savings toward a stock certificate under a lamp"
+     },
+     "caption": {
+      "zh": "9,800 美元的 75% 买了 GEICO。",
+      "en": "He puts 75% of his $9,800 into GEICO."
+     },
+     "bubble": {
+      "en": "Even so, I felt over-diversified.",
+      "zh": "即便如此，我还觉得太分散了。",
+      "at": [
+       52,
+       8
+      ]
+     },
+     "more": {
+      "zh": "后话：GEICO 在 1970 年代中期陷入困境、股价跌去九成多时，伯克希尔买入约三分之一；1996 年初又买下其余一半。95 岁的戴维录了一段视频，最后开玩笑说：“下次来，沃伦，请先预约。”",
+      "en": "Later: when GEICO's stock fell more than 95% in the mid-1970s, Berkshire bought about a third of it, and the remaining half in early 1996. Davy, at 95, made a video ending with: \"Next time, Warren, please make an appointment.\""
+     }
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "id": "mill",
+   "cover": "/img/gen/life-1965.webp",
+   "title": {
+    "zh": "买下纺织厂",
+    "en": "Buying the mill"
+   },
+   "when": "1962–1985",
+   "source": {
+    "key": "2014",
+    "zh": "1985、2014、2024 致股东信",
+    "en": "1985, 2014 and 2024 letters"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/mill-1.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "1962 年，他打电话买进伯克希尔股票",
+      "en": "1962: buying Berkshire shares by phone"
+     },
+     "caption": {
+      "zh": "1962 年，他开始买进伯克希尔。",
+      "en": "1962: he starts buying Berkshire."
+     },
+     "bubble": {
+      "src": "2014",
+      "en": "Buying the stock at that price was like picking up a discarded cigar butt that had one puff remaining in it.",
+      "zh": "以那个价格买这只股票，就像捡起一根还能吸一口的烟蒂。",
+      "at": [
+       52,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/mill-2.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "他读着回购报价信，皱起眉头",
+      "en": "He frowns over the tender offer letter"
+     },
+     "caption": {
+      "zh": "回购报价少了一点，他生气了。",
+      "en": "The offer came in a little low; he was irritated."
+     },
+     "bubble": {
+      "src": "2014",
+      "en": "irritated by Stanton's chiseling, I ignored his offer and began to aggressively buy more Berkshire shares.",
+      "zh": "斯坦顿的斤斤计较惹恼了我，我没理他的报价，反而开始大举买进伯克希尔。",
+      "at": [
+       40,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/life-1965.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "1965 年，他站在纺织厂里",
+      "en": "1965: standing in the textile mill"
+     },
+     "caption": {
+      "zh": "1965 年 5 月，他拿下了控制权。",
+      "en": "May 1965: he takes control."
+     },
+     "bubble": {
+      "src": "2014",
+      "en": "I became the dog who caught the car.",
+      "zh": "我成了那条追上了汽车的狗。",
+      "at": [
+       6,
+       10
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/mill-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "1985 年，纺织厂关门",
+      "en": "1985: the mill closes"
+     },
+     "caption": {
+      "zh": "1985 年，纺织业务终于关闭。",
+      "en": "1985: the textile business closes."
+     },
+     "bubble": {
+      "src": "1985",
+      "en": "In July we decided to close our textile operation",
+      "zh": "七月，我们决定关闭纺织业务。",
+      "at": [
+       8,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/mill-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "晚年的他在信里回顾这笔交易",
+      "en": "Late in life he looks back on the deal"
+     },
+     "caption": {
+      "zh": "六十年后，他说这是自己的错。",
+      "en": "Sixty years on, he calls it his mistake."
+     },
+     "bubble": {
+      "src": "2024",
+      "en": "That move was a mistake - my mistake - and one that plagued us for two decades.",
+      "zh": "那一步是个错误——我的错误——拖累了我们二十年。",
+      "at": [
+       52,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "id": "sees",
+   "cover": "/img/gen/life-1972.webp",
+   "title": {
+    "zh": "喜诗与可口可乐",
+    "en": "See's and Coca-Cola"
+   }
+  },
+  {
+   "no": 6,
+   "id": "salomon",
+   "cover": "/img/gen/life-1991.webp",
+   "title": {
+    "zh": "所罗门危机",
+    "en": "The Salomon crisis"
+   }
+  },
+  {
+   "no": 7,
+   "id": "charlie",
+   "cover": "/img/gen/life-meeting.webp",
+   "title": {
+    "zh": "和芒格的六十年",
+    "en": "Sixty years with Charlie"
+   }
+  },
+  {
+   "no": 8,
+   "id": "farewell",
+   "cover": "/img/gen/life-2025.webp",
+   "title": {
+    "zh": "告别",
+    "en": "Farewell"
+   }
+  }
+ ]
 }

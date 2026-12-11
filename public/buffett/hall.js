@@ -227,8 +227,8 @@ openLetter('2024', false);
     $('eps').innerHTML = COMIC.episodes.map(e => `<button type="button" class="ep${e.panels ? '' : ' wip'}" data-ep="${e.id}" aria-pressed="${e.id === current}" ${e.panels ? '' : 'aria-disabled="true"'}>
       <img src="${e.cover}" alt="" loading="lazy"><span class="no">${t(`第 ${e.no} 话`, `Part ${e.no}`)}</span><span class="tt">${t(e.title.zh, e.title.en)}</span>${e.panels ? '' : `<span class="soon">${t('绘制中', 'In progress')}</span>`}</button>`).join('');
   };
-  const panel = (p, k, ep) => `<figure class="panel shape-${p.shape}" style="--d:${k}">
-      <img src="${p.img}" alt="${esc(p.alt.zh)} / ${esc(p.alt.en)}" loading="lazy" decoding="async">
+  const panel = (p, k, ep, [cols, rows]) => `<figure class="panel shape-${p.shape}" style="--d:${k};--c:${cols};--r:${rows}">
+      <img src="${p.img}" alt="${esc(p.alt.zh)} / ${esc(p.alt.en)}" loading="${k < 2 ? 'eager' : 'lazy'}" decoding="async">
       <figcaption class="narr">${t(esc(p.caption.zh), esc(p.caption.en))}</figcaption>
       ${p.bubble ? `<button type="button" class="bubble" style="left:${p.bubble.at[0]}%;top:${p.bubble.at[1]}%" aria-expanded="false">
         ${p.bubble.who ? `<span class="b-who">${t(esc(p.bubble.who[0]), esc(p.bubble.who[1]))}</span>` : ''}<span class="b-en" lang="en">${esc(p.bubble.en)}</span><span class="b-zh i18n" lang="zh-CN">${esc(p.bubble.zh)}</span></button>` : ''}
@@ -236,15 +236,36 @@ openLetter('2024', false);
       <div class="pnote" hidden>${p.bubble ? (() => { const k = p.bubble.src || ep.source.key, l = srcLabel(k);
         return `<p class="src-line">${p.bubble.who ? t('他在信中转述，出自', 'Quoted in his letter:') : t('原话出自', 'His words, from')} <a href="${LETTER.get(k).url}" target="_blank" rel="noopener">${t(l.zh, l.en)}</a></p>`; })() : ''}${p.more ? `<p>${t(esc(p.more.zh), esc(p.more.en))}</p>` : ''}</div>` : ''}
     </figure>`;
+  // pack panels into rows of 12 columns, keeping reading order: a spread takes a whole row; a tall panel
+  // stands beside the next two stacked panels; others pair up (widths by shape); a panel left alone spans the row
+  const pack = panels => {
+    const out = [], n = panels.length, solo = s => s === 'spread';
+    for (let i = 0; i < n;) {
+      const p = panels[i], q = panels[i + 1], r = panels[i + 2];
+      if (solo(p.shape)) { out.push([12, 7]); i++; }
+      else if (p.shape === 'tall' && q && r && !solo(q.shape) && !solo(r.shape) && q.shape !== 'tall' && r.shape !== 'tall') { out.push([4, 10], [8, 5], [8, 5]); i += 3; }
+      else if (q && !solo(q.shape)) {
+        const tall = p.shape === 'tall' || q.shape === 'tall', rows = tall ? 7 : 5;
+        const w = p.shape === 'tall' ? 4 : q.shape === 'tall' ? 8 : p.shape === 'b' ? 7 : q.shape === 'b' ? 5 : 6;
+        out.push([w, rows], [12 - w, rows]); i += 2;
+      } else { out.push([12, 6]); i++; }
+    }
+    return out;
+  };
   const draw = () => {
     const ep = COMIC.episodes.find(e => e.id === current);
     $('comic').innerHTML = `<header class="ep-head"><span class="no">${t(`第 ${ep.no} 话`, `Part ${ep.no}`)}</span><h3>${t(ep.title.zh, ep.title.en)}</h3><span class="when">${ep.when}</span></header>
-      <div class="page">${ep.panels.map((p, k) => panel(p, k, ep)).join('')}</div>
-      <footer class="ep-foot"><a href="${LETTER.get(ep.source.key).url}" target="_blank" rel="noopener">${t(`依据：${ep.source.zh}`, `Source: ${ep.source.en}`)}</a>${askBtn({ zh: `讲讲${ep.title.zh}那段经历吧。`, en: `Tell me about ${ep.title.en.toLowerCase()}.` })}</footer>`;
+      <div class="page">${(() => { const L = pack(ep.panels); return ep.panels.map((p, k) => panel(p, k, ep, L[k])).join(''); })()}</div>
+      <footer class="ep-foot"><a href="${LETTER.get(ep.source.key).url}" target="_blank" rel="noopener">${t(`依据：${ep.source.zh}`, `Source: ${ep.source.en}`)}</a>${askBtn({ zh: `讲讲${ep.title.zh}那段经历吧。`, en: `Tell me about ${ep.title.en.toLowerCase()}.` })}
+        ${(() => { const nx = ready[ready.indexOf(ep) + 1]; return nx ? `<button type="button" class="next-ep" data-ep="${nx.id}">${t(`下一话：${nx.title.zh}`, `Next: ${nx.title.en}`)}</button>` : ''; })()}</footer>`;
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -12% 0px' });
     $('comic').querySelectorAll('.panel').forEach(f => io.observe(f));
   };
   drawToc(); draw();
+  $('comic').addEventListener('click', e => {
+    const b = e.target.closest('.next-ep'); if (!b) return;
+    current = b.dataset.ep; drawToc(); draw(); $('eps').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('eps').addEventListener('click', e => {
     const b = e.target.closest('.ep'); if (!b || b.classList.contains('wip')) return;
     current = b.dataset.ep; drawToc(); draw();
