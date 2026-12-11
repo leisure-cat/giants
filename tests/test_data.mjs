@@ -42,5 +42,6 @@ for (const t of timeline.events) assert.ok(t.source?.url && t.zh && t.en, `timel
 assert.equal(perf.years.length, 61);
 const total = perf.years.reduce((m, y) => m * (1 + y.mkt / 100), 1);
 assert.ok(Math.abs((total - 1) * 100 / 6099294 - 1) < 0.005, 'market overall gain');
-assert.ok(people.some(p => p.id === 'buffett' && p.status === 'open'));
+assert.ok(people.people.some(p => p.id === 'buffett' && p.status === 'open'));
+for (const f of people.floors) for (const id of f.people || []) assert.ok(people.people.some(p => p.id === id), `floor ${f.id}: unknown person ${id}`);
 console.log(`data ok: ${n} verified quotes, ${disputed.length} disputed, ${letters.letters.length} letters, ${timeline.events.length} events`);
