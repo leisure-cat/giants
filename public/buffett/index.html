@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ecdc">
+<title>巴菲特馆 · Giants</title>
+<meta name="description" content="沃伦·巴菲特（1930–2026）纪念馆：六十年复利长卷、历年股东信、带出处的语录库、生平时间线，以及基于他股东信原文的 AI 对话。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giants.leisurecat.cloud/buffett/">
+<meta property="og:title" content="巴菲特馆 · Giants 巨人肩上">
+<meta property="og:description" content="Warren E. Buffett, 1930–2026. Sixty years of letters, quotes with sources, and a conversation grounded in his own words.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23f3ecdc'/><path d='M8 54 C24 52 34 46 40 34 S52 12 58 8' fill='none' stroke='%231b2a4a' stroke-width='5'/><circle cx='40' cy='34' r='5' fill='%23c4161c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hall.css" id="hallcss">
+<link rel="stylesheet" href="brk.css" id="brkcss" disabled>
+</head>
+<body data-zh-doc="巴菲特馆 · Giants 巨人肩上" data-en-doc="The Buffett Hall · Giants">
+<a class="skip" href="#letters"><span class="i18n" lang="zh-CN">跳到股东信</span><span class="i18n" lang="en">Skip to the letters</span></a>
+
+<header class="bar">
+  <a class="home" href="/"><span aria-hidden="true">‹</span> Giants <span class="i18n" lang="zh-CN">巨人肩上</span></a>
+  <nav class="sections" aria-label="Sections">
+    <a href="#scroll"><span class="i18n" lang="zh-CN">长卷</span><span class="i18n" lang="en">Scroll</span></a>
+    <a href="#letters"><span class="i18n" lang="zh-CN">股东信</span><span class="i18n" lang="en">Letters</span></a>
+    <a href="#quotes"><span class="i18n" lang="zh-CN">语录</span><span class="i18n" lang="en">Quotes</span></a>
+    <a href="#life"><span class="i18n" lang="zh-CN">生平</span><span class="i18n" lang="en">Life</span></a>
+    <a href="#chat"><span class="i18n" lang="zh-CN">对话</span><span class="i18n" lang="en">Talk</span></a>
+  </nav>
+  <div class="bar-tools">
+    <button id="lang" data-zh-label="Switch to English" data-en-label="切换到中文"><span class="i18n" lang="zh-CN">EN</span><span class="i18n" lang="en">中文</span></button>
+    <button id="brk" aria-pressed="false" data-zh-title="换成伯克希尔官网那种纯 HTML 样子" data-en-title="Make this page look like Berkshire's plain-HTML website"><span class="i18n" lang="zh-CN">官网模式</span><span class="i18n" lang="en">Berkshire mode</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="name">
+  <div class="hero-art" aria-hidden="true"><img src="/img/gen/hall-hero.webp" alt="" fetchpriority="high"></div>
+  <div class="hero-text">
+    <p class="dateline"><span><span class="i18n" lang="zh-CN">内布拉斯加州奥马哈</span><span class="i18n" lang="en">Omaha, Nebraska</span></span><span>1930 – 2026</span></p>
+    <h1 id="name"><span class="i18n" lang="en">Warren E. Buffett</span><span class="i18n zh-h1" lang="zh-CN">沃伦·巴菲特</span></h1>
+    <p class="memoriam">
+      <span class="i18n" lang="zh-CN">2026 年 12 月 1 日辞世，享年 96 岁。从 1965 年起，他执掌伯克希尔·哈撒韦，一年写一封信给股东，写了六十年。</span>
+      <span class="i18n" lang="en">He died on December 1, 2026, at 96. From 1965 he ran Berkshire Hathaway and wrote to its owners once a year, for sixty years.</span>
+      <a href="https://www.berkshirehathaway.com/dec0126.pdf"><span class="i18n" lang="zh-CN">伯克希尔公告</span><span class="i18n" lang="en">Berkshire's announcement</span></a>
+    </p>
+    <p class="hero-acts"><a class="act primary" href="#life"><span class="i18n" lang="zh-CN">看他的一生</span><span class="i18n" lang="en">Walk through his life</span></a><a class="act secondary" href="/buffett/talk/"><span class="i18n" lang="zh-CN">和他对话</span><span class="i18n" lang="en">Talk with him</span></a></p>
+  </div>
+  <p class="ai-note"><span class="i18n" lang="zh-CN">AI 生成插画</span><span class="i18n" lang="en">AI-generated illustration</span></p>
+</section>
+<div class="tape" aria-hidden="true"><span id="tape"></span></div>
+
+<section id="scroll" class="scroll-sec" aria-labelledby="scrollTitle">
+  <div class="sec-head">
+    <h2 id="scrollTitle"><span class="i18n" lang="zh-CN">一美元的六十一年</span><span class="i18n" lang="en">One dollar, sixty-one years</span></h2>
+    <p class="lede" id="scrollLede"></p>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="chart-wrap">
+    <div class="yaxis" id="yaxis" aria-hidden="true"></div>
+    <div class="chart" id="chart" tabindex="-1"></div>
+  </div>
+  <div class="legend">
+    <span class="k mkt"><span class="i18n" lang="zh-CN">伯克希尔每股市值</span><span class="i18n" lang="en">Berkshire market value per share</span></span>
+    <span class="k book"><span class="i18n" lang="zh-CN">每股账面价值（只公布到 2018 年）</span><span class="i18n" lang="en">Book value per share (reported through 2018)</span></span>
+    <span class="k sp"><span class="i18n" lang="zh-CN">标普 500（含股息）</span><span class="i18n" lang="en">S&amp;P 500 with dividends</span></span>
+    <span class="k acq"><span class="i18n" lang="zh-CN">重大收购与买入</span><span class="i18n" lang="en">Major purchases</span></span>
+  </div>
+  <p class="fine" id="perfNote"></p>
+</section>
+
+<section id="letters" class="letters-sec" aria-labelledby="lettersTitle">
+  <div class="sec-head">
+    <h2 id="lettersTitle"><span class="i18n" lang="zh-CN">股东信抽屉</span><span class="i18n" lang="en">The letter drawer</span></h2>
+    <p class="lede"><span class="i18n" lang="zh-CN">每年一封。点信封看这一年。</span><span class="i18n" lang="en">One a year. Tap an envelope.</span></p>
+  </div>
+  <div class="drawer" id="drawer"></div>
+  <article class="desk" id="desk" tabindex="-1" aria-live="polite"></article>
+</section>
+
+<section id="quotes" class="quotes-sec" aria-labelledby="quotesTitle">
+  <div class="sec-head">
+    <h2 id="quotesTitle"><span class="i18n" lang="zh-CN">他的原话</span><span class="i18n" lang="en">In his words</span></h2>
+    <p class="lede"><span class="i18n" lang="zh-CN">每句都和原信逐字核对过。点卡片看细节。</span><span class="i18n" lang="en">Every line checked word for word against his letters. Tap a card for more.</span></p>
+  </div>
+  <div class="qtools">
+    <div class="topics" id="topics" role="group" data-zh-label="按主题筛选" data-en-label="Filter by topic"></div>
+    <input id="qsearch" type="search" autocomplete="off" data-zh-placeholder="搜索语录（中英文都可以）" data-en-placeholder="Search quotes (English or Chinese)" data-zh-label="搜索语录" data-en-label="Search quotes">
+  </div>
+  <p class="count" id="qcount" aria-live="polite"></p>
+  <div class="qlist" id="qlist"></div>
+  <div class="disputed">
+    <h3><span class="i18n" lang="zh-CN">存疑与误传</span><span class="i18n" lang="en">Doubtful and misdated</span></h3>
+    <p class="lede"><span class="i18n" lang="zh-CN">常被安在他头上，但信里找不到，或年份不对。</span><span class="i18n" lang="en">Often credited to him, but not in the letters, or misdated.</span></p>
+    <div class="dlist" id="dlist"></div>
+  </div>
+</section>
+
+<section id="life" class="life-sec" aria-labelledby="lifeTitle">
+  <div class="sec-head">
+    <h2 id="lifeTitle"><span class="i18n" lang="zh-CN">生平</span><span class="i18n" lang="en">A life</span></h2>
+    <p class="lede"><span class="i18n" lang="zh-CN">他的一生，画成连环画。气泡里是他信里的原话，点一下看出处。画是 AI 按史实绘制的。</span><span class="i18n" lang="en">His life as a comic. Speech bubbles are his own words from the letters; tap one for the source. The paintings are AI illustrations of documented moments.</span></p>
+  </div>
+  <nav class="eps" id="eps" aria-label="章节"></nav>
+  <article class="comic" id="comic" aria-live="polite"></article>
+  <details class="all-dates">
+    <summary><span class="i18n" lang="zh-CN">完整年表</span><span class="i18n" lang="en">Full chronology</span></summary>
+    <ol class="timeline" id="timeline"></ol>
+  </details>
+</section>
+
+<section id="chat" class="chat-sec" aria-labelledby="chatTitle">
+  <div class="sec-head">
+    <h2 id="chatTitle"><span class="i18n" lang="zh-CN">坐下来，和他聊聊</span><span class="i18n" lang="en">Sit down with him</span></h2>
+    <p class="lede"><span class="i18n" lang="zh-CN">实线框是他的原话，虚线是按他思路的推断。他只知道 2026 年 12 月 1 日以前的事。</span><span class="i18n" lang="en">Solid boxes are his words; dashed text is inference. He knows nothing after December 1, 2026.</span></p>
+  </div>
+  <div class="chat-box">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="starters" id="starters"></div>
+    <form id="ask" class="ask">
+      <label class="sr" for="question"><span class="i18n" lang="zh-CN">你的问题</span><span class="i18n" lang="en">Your question</span></label>
+      <textarea id="question" rows="2" maxlength="600" data-zh-placeholder="想问他什么？" data-en-placeholder="What would you like to ask him?"></textarea>
+      <button type="submit" id="send"><span class="i18n" lang="zh-CN">问他</span><span class="i18n" lang="en">Ask</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p><span class="i18n" lang="zh-CN">基于公开资料的 AI 模拟，与本人、家属及伯克希尔·哈撒韦公司无关。</span><span class="i18n" lang="en">An AI simulation based on public material. Not affiliated with Warren Buffett, his family or Berkshire Hathaway.</span></p>
+  <p><span class="i18n" lang="zh-CN">资料：伯克希尔·哈撒韦官网公开的股东信与公告。中文为本站译文。</span><span class="i18n" lang="en">Sources: shareholder letters and releases published on berkshirehathaway.com. Chinese translations are ours.</span> <a href="https://www.berkshirehathaway.com/letters/letters.html">berkshirehathaway.com/letters</a></p>
+  <p><a href="/">Giants · <span class="i18n" lang="zh-CN">回到转盘</span><span class="i18n" lang="en">back to the shelf</span></a></p>
+</footer>
+
+<script type="module" src="hall.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+/* OWN-WORLD: no site palette here. The room belongs to whoever stands in the centre.
+   Buffett = Omaha newsprint, column rules, ticker tape. Munger = green-leather library, latticework of models.
+   Jobs = black keynote stage under one spotlight. Unopened floors = an unlit hall with silhouettes. */
+:root{
+  --ink:#1b2a4a; --ground:#efe7d4; --soft:rgba(27,42,74,.66); --faint:rgba(27,42,74,.36); --accent:#c4161c; --chrome-bg:rgba(239,231,212,.72);
+  --ui:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --zh:"Noto Serif SC","Songti SC","STSong",serif;
+  --name-font:"Old Standard TT",var(--zh);
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --gh:min(66vh,760px); --gw:calc(var(--gh) * .5); --floorline:calc(env(safe-area-inset-bottom) + 170px);
+}
+html[data-room="munger"]{--ink:#e9dfc3;--ground:#17302a;--soft:rgba(233,223,195,.72);--faint:rgba(233,223,195,.38);--accent:#c9a45c;--chrome-bg:rgba(16,34,29,.62);--name-font:"IM Fell English",var(--zh)}
+html[data-room="jobs"]{--ink:#f5f5f7;--ground:#000;--soft:rgba(245,245,247,.68);--faint:rgba(245,245,247,.36);--accent:#2997ff;--chrome-bg:rgba(20,20,22,.62);--name-font:"Inter Tight",var(--ui)}
+html[data-room="dark"]{--ink:#d8d6d0;--ground:#1d1d20;--soft:rgba(216,214,208,.66);--faint:rgba(216,214,208,.34);--accent:#d8d6d0;--chrome-bg:rgba(30,30,34,.62);--name-font:"Old Standard TT",var(--zh)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ground);transition:background-color .9s var(--ease)}
+body{font-family:var(--zh);color:var(--ink);transition:color .7s var(--ease);overscroll-behavior:none}
+html[data-lang="en"] .i18n[lang="zh-CN"],html[data-lang="zh"] .i18n[lang="en"]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- rooms: one full-screen world per theme, opened by an iris from the centre figure ---------- */
+.room{position:fixed;inset:0;overflow:hidden;clip-path:circle(0% at 50% 56%);transition:clip-path 1s var(--ease);pointer-events:none;z-index:0}
+.room.under{clip-path:circle(150% at 50% 56%);transition:none;z-index:1}
+.room.on{clip-path:circle(150% at 50% 56%);z-index:2}
+.mark{position:absolute;left:50%;top:42%;translate:-50% -50%;white-space:nowrap;line-height:.8;user-select:none;transition:transform 1.4s var(--ease)}
+.room:not(.on) .mark{transform:scale(1.08)}
+
+/* Buffett: newsprint, column rules, ticker tape */
+.room.buffett{background:
+  repeating-linear-gradient(90deg,transparent 0 calc(12.5vw - 1px),rgba(27,42,74,.12) calc(12.5vw - 1px) 12.5vw),
+  radial-gradient(ellipse 80% 60% at 50% 45%,#f7f1e2,#e5d9bd 100%)}
+.room.buffett::before{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .4 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.room.buffett .mark{font:700 clamp(60px,19vw,330px)/.8 "Old Standard TT",serif;color:#1b2a4a;opacity:.11;letter-spacing:-.02em}
+.room.buffett .masthead{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 62px);display:flex;justify-content:center;gap:2.6em;padding:5px 16px;
+  border-top:3px double rgba(27,42,74,.5);border-bottom:1px solid rgba(27,42,74,.4);font:400 11px "Courier Prime",monospace;letter-spacing:.16em;color:rgba(27,42,74,.72);text-transform:uppercase;white-space:nowrap}
+@media (max-width:640px){.room.buffett .masthead span:nth-child(n+5){display:none}.room.buffett .masthead{gap:1.4em}}
+.tape{position:absolute;left:0;right:0;bottom:0;height:32px;background:#1b2a4a;color:#efe7d4;overflow:hidden;font:700 13px/32px "Courier Prime",monospace;white-space:nowrap}
+.tape span{display:inline-block;animation:tape 160s linear infinite}
+.tape b{font-weight:400;opacity:.7;margin-right:6px}.tape .dn{color:#ff9a9c}.tape .up{color:#a8dcb3}
+.tape em{font-style:normal;margin:0 18px 0 0}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* Munger: library green, lamp light, latticework of models */
+.room.munger{background:radial-gradient(ellipse 60% 55% at 50% 38%,#2f5649 0%,#17302a 55%,#0b1a16 100%)}
+.room.munger::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 2px,transparent 2px 7px);mix-blend-mode:multiply}
+.room.munger .mark{font:400 clamp(60px,18.5vw,330px)/.8 "IM Fell English SC",serif;color:#e9dfc3;opacity:.1;letter-spacing:.04em}
+.lattice{position:absolute;inset:0;width:100%;height:100%}
+.lattice g{animation:drift 26s ease-in-out infinite alternate;transform-origin:50% 50%}
+.lattice line{stroke:#c9a45c;stroke-opacity:.32;stroke-width:1}
+.lattice circle{fill:#17302a;stroke:#c9a45c;stroke-opacity:.7;stroke-width:1.2}
+.lattice text{font:italic 14px "IM Fell English",serif;fill:#e9dfc3;fill-opacity:.5}
+@keyframes drift{to{transform:translate(1.5%,-1%) rotate(1.2deg)}}
+
+/* Jobs: black stage, one spotlight */
+.room.jobs{background:#000}
+.room.jobs .beam{position:absolute;left:50%;top:-6%;width:90vmax;height:120%;translate:-50% 0;
+  background:conic-gradient(from 180deg at 50% 0%,transparent 167deg,rgba(255,255,255,.1) 174deg,rgba(255,255,255,.15) 180deg,rgba(255,255,255,.1) 186deg,transparent 193deg);filter:blur(8px)}
+.room.jobs .pool{position:absolute;left:50%;bottom:calc(var(--floorline) - 50px);width:min(70vw,640px);height:100px;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.22),transparent 70%)}
+.room.jobs .mark{font:800 clamp(130px,30vw,490px)/.8 "Inter Tight",sans-serif;letter-spacing:-.06em;color:#fff;opacity:.07}
+.omt{position:absolute;right:7vw;top:28%;font:300 clamp(15px,1.6vw,21px) "Inter Tight",sans-serif;color:#2997ff;opacity:0}
+.room.jobs.on .omt{animation:omt 9s 2.5s infinite}
+@keyframes omt{0%,68%,100%{opacity:0}72%,90%{opacity:.95}}
+
+/* unopened floors: the lights are off */
+.room.dark{background:radial-gradient(ellipse at 50% 38%,#2b2b30,#121214 75%)}
+.room.dark .mark{font:700 clamp(54px,15vw,300px)/.8 "Old Standard TT",serif;color:#fff;opacity:.06;letter-spacing:.02em}
+
+/* ---------- chrome, recoloured by the room ---------- */
+header{position:fixed;z-index:20;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top) + 12px) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+.brand{text-align:center;line-height:1.15}
+.brand b{display:block;font:700 15px "Old Standard TT",serif;letter-spacing:.42em;margin-right:-.42em}
+.brand span{font:500 10px var(--ui);letter-spacing:.32em;margin-right:-.32em;color:var(--soft)}
+.tools{display:flex;gap:6px;justify-content:flex-end}
+.chip{height:32px;padding:0 11px;border:1px solid var(--faint);border-radius:16px;background:var(--chrome-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font:600 12.5px/30px var(--ui);white-space:nowrap;transition:border-color .7s,background .7s}
+.chip:hover{border-color:var(--ink)}
+.chip svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:1.8}
+header > .chip{justify-self:start}
+@media (max-width:420px){.chip svg{margin-right:0}.tools .chip .i18n{display:none!important}.tools .chip{width:34px;padding:0;text-align:center}}
+
+/* the lift: floors stacked bottom-up on the left */
+.lift{position:fixed;z-index:20;left:max(14px,env(safe-area-inset-left));top:50%;translate:0 -50%;display:flex;flex-direction:column-reverse;gap:2px;
+  padding:6px;border:1px solid var(--faint);border-radius:10px;background:var(--chrome-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lift button{display:grid;grid-template-columns:24px auto;align-items:center;gap:6px;min-height:40px;padding:2px 12px 2px 6px;border-radius:6px;text-align:left;color:var(--soft);transition:background .4s,color .4s}
+.lift .n{font:700 13px "Courier Prime",monospace;text-align:center}
+.lift .f{font:600 13px var(--ui);white-space:nowrap}
+.lift .f small{display:block;font:500 10px var(--ui);opacity:.8}
+.lift button[aria-current="true"]{background:var(--ink);color:var(--ground)}
+@media (max-width:640px){
+  .lift{top:auto;bottom:calc(env(safe-area-inset-bottom) + 12px);left:50%;translate:-50% 0;flex-direction:row;padding:4px;border-radius:20px}
+  .lift button{grid-template-columns:auto;min-height:30px;padding:0 10px;border-radius:15px}
+  .lift .f{display:none}.lift button[aria-current="true"]{grid-template-columns:auto auto}.lift button[aria-current="true"] .f{display:block}
+  .lift .f small{display:none}
+}
+
+/* ---------- the floor: giants in a row ---------- */
+.stage{position:fixed;inset:0;z-index:5;perspective:1400px;perspective-origin:50% 40%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.floor{position:absolute;inset:0;transition:transform .75s var(--ease),opacity .55s}
+.floor.out-up{transform:translateY(-70%);opacity:0}.floor.out-down{transform:translateY(70%);opacity:0}
+.floor.in-up{transform:translateY(70%);opacity:0;transition:none}.floor.in-down{transform:translateY(-70%);opacity:0;transition:none}
+.giant{position:absolute;left:50%;bottom:var(--floorline);width:var(--gw);height:var(--gh);margin-left:calc(var(--gw) / -2);
+  transition:transform .85s var(--ease),filter .85s var(--ease),opacity .6s,bottom .6s var(--ease),height .6s var(--ease),width .6s var(--ease),margin .6s var(--ease);transform-origin:50% 100%;cursor:pointer}
+.giant .fig{position:absolute;inset:0;transform-origin:50% 100%}
+.giant img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
+.giant::after{content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:32px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.34),transparent 70%);z-index:-1}
+html[data-room="jobs"] .giant::after{background:radial-gradient(ellipse,rgba(255,255,255,.1),transparent 70%)}
+.giant.center .fig{animation:breathe 5.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1)}50%{transform:translate3d(var(--px,0px),calc(var(--py,0px) - 4px),0) scale(1.014)}}
+.giant.center{filter:drop-shadow(0 24px 36px rgba(27,42,74,.28))}
+html[data-room="munger"] .giant.center{filter:drop-shadow(0 0 50px rgba(233,200,140,.18)) drop-shadow(0 24px 30px rgba(0,0,0,.4))}
+html[data-room="jobs"] .giant.center{filter:drop-shadow(0 0 60px rgba(255,255,255,.14)) brightness(1.05)}
+.giant.side{filter:brightness(.42) saturate(.5)}
+html[data-room="buffett"] .giant.side{filter:grayscale(.85) sepia(.3) brightness(.95) opacity(.5)}
+.giant.far{opacity:0;pointer-events:none}
+.giant.silhouette img{filter:brightness(0) invert(.18);opacity:.8}
+.giant .tag{position:absolute;left:50%;top:calc(100% + 18px);translate:-50% 0;padding:5px 11px;background:var(--ink);color:var(--ground);font:700 15px var(--ui);white-space:nowrap;letter-spacing:.06em;opacity:0;transition:opacity .5s;z-index:2}
+.giant.soon.side .tag{opacity:.92}
+.giant.silhouette .tag{opacity:0}
+
+/* caption: name, years, a sourced line, the way in */
+.cap{position:fixed;z-index:15;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;justify-items:center;text-align:center;padding:0 18px;pointer-events:none}
+.cap .fade{display:grid;justify-items:center;transition:opacity .3s,transform .3s;pointer-events:auto}
+.cap.swap .fade{opacity:0;transform:translateY(10px)}
+.cap .who{font:700 clamp(30px,4.4vw,56px)/1 var(--name-font);letter-spacing:-.01em}
+html[data-room="jobs"] .cap .who{font-weight:800;letter-spacing:-.045em}
+html[data-room="munger"] .cap .who{font-weight:400}
+.cap .meta{margin-top:7px;font:500 13px var(--ui);color:var(--soft);letter-spacing:.04em}
+.cap .meta b{font:700 14px "Courier Prime",monospace;color:var(--ink);letter-spacing:.08em;margin-right:10px}
+.cap blockquote{max-width:38em;margin-top:10px}
+.cap blockquote p{font:italic 400 clamp(14.5px,1.4vw,17px)/1.45 "Old Standard TT",serif}
+.cap blockquote .zh{font:400 13px/1.6 var(--zh);font-style:normal;color:var(--soft);margin-top:3px}
+.cap blockquote cite{display:block;margin-top:3px;font:normal 500 11.5px var(--ui);color:var(--soft)}
+html[data-room="buffett"] .cap{bottom:calc(env(safe-area-inset-bottom) + 44px)}
+.legal{position:fixed;z-index:15;right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 8px);font:400 10.5px/1.4 var(--ui);color:var(--soft);text-align:right;max-width:34vw}
+html[data-room="buffett"] .legal{bottom:40px;color:var(--soft)}
+@media (max-width:640px){
+  :root{--gh:min(52vh,520px);--floorline:calc(env(safe-area-inset-bottom) + 200px)}
+  .legal{display:none}
+  .cap{bottom:calc(env(safe-area-inset-bottom) + 60px)}
+  html[data-room="buffett"] .cap{bottom:calc(env(safe-area-inset-bottom) + 92px)}
+  html[data-room="buffett"] .lift{bottom:calc(env(safe-area-inset-bottom) + 40px)}
+  .cap blockquote .zh,.cap blockquote cite{display:none}
+  .cap .who{font-size:30px}
+  .hint{top:calc(env(safe-area-inset-top) + 94px)}
+}
+@media (max-height:760px) and (min-width:641px){.cap blockquote{display:none}:root{--floorline:150px}}
+.arrow{position:fixed;z-index:16;top:46%;width:50px;height:50px;border-radius:50%;border:1px solid var(--faint);background:var(--chrome-bg);font-size:22px;line-height:1;color:var(--ink);transition:opacity .3s,border-color .7s,background .7s}
+.arrow.l{left:calc(50% - min(40vw,520px))}.arrow.r{right:calc(50% - min(40vw,520px))}
+.arrow[disabled]{opacity:0;pointer-events:none}
+@media (pointer:coarse){.arrow{display:none}}
+.hint{position:fixed;z-index:15;left:50%;top:calc(env(safe-area-inset-top) + 98px);translate:-50% 0;font:500 11px var(--ui);color:var(--soft);letter-spacing:.1em;white-space:nowrap;transition:opacity .6s}
+.hint.gone{opacity:0}
+
+/* entering a hall: the room floods with the giant's colour */
+.flood{position:fixed;inset:0;z-index:40;background:var(--ground);clip-path:circle(0% at 50% 55%);transition:clip-path .8s cubic-bezier(.7,0,.25,1);pointer-events:none}
+.flood.go{clip-path:circle(150% at 50% 55%)}
+
+/* list dialog */
+dialog{margin:auto;width:min(440px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 64px));border:1px solid var(--faint);border-radius:14px;background:var(--ground);color:var(--ink);padding:20px;font-family:var(--zh)}
+dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+dialog h2{font:700 18px var(--zh);display:flex;justify-content:space-between;align-items:center}
+dialog h2 button{font-size:24px;width:36px;height:36px;color:var(--soft)}
+dialog input{width:100%;margin:14px 0 10px;height:42px;border-radius:8px;border:1px solid var(--faint);background:transparent;color:var(--ink);padding:0 12px;font:16px var(--ui)}
+dialog ul{list-style:none;display:grid;gap:4px}
+dialog li a,dialog li button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none}
+dialog li a:hover,dialog li button:hover{background:rgba(127,127,127,.14)}
+dialog .n{font:700 16px var(--zh)}dialog .y{font:700 13px "Courier Prime",monospace;color:var(--soft);align-self:center}
+dialog .s{grid-column:1/-1;font:400 12px var(--ui);color:var(--soft)}
+dialog .empty{padding:12px;color:var(--soft);font:14px var(--ui)}
+
+@media (prefers-reduced-motion:reduce){
+  .room,.floor,.giant,.cap .fade,.flood,html,body{transition:none!important}
+  .giant.center .fig,.tape span,.lattice g,.room.jobs.on .omt{animation:none!important}
+}
+
+/* the two ways in, dressed by the room: life (primary) and conversation (secondary) */
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:14px}
+.act{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;font:700 14px var(--ui);letter-spacing:.08em;text-decoration:none;color:var(--ink);transition:background .7s,color .7s,border-color .7s,translate .2s}
+.act:hover:not(.off){translate:0 -1px}
+.act.off{border:1px dashed var(--faint)!important;background:transparent!important;color:var(--soft)!important;cursor:default;font-weight:600}
+.act.pending{opacity:.78}
+.act.pending::before{content:"";width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--accent)}
+/* Buffett: set like a newspaper box ad */
+html[data-room="buffett"] .act{border-radius:0;font:700 15px "Old Standard TT",var(--zh);letter-spacing:.06em}
+html[data-room="buffett"] .act.primary{background:#1b2a4a;color:#efe7d4;box-shadow:inset 0 0 0 3px #1b2a4a,inset 0 0 0 4px #efe7d4}
+html[data-room="buffett"] .act.secondary{border:1px solid #1b2a4a;box-shadow:inset 0 -3px 0 #c4161c}
+/* Munger: engraved library plates */
+html[data-room="munger"] .act{border-radius:2px;font:400 17px "IM Fell English",var(--zh);letter-spacing:.04em}
+html[data-room="munger"] .act.primary{background:#e9dfc3;color:#17302a;box-shadow:inset 0 0 0 2px #e9dfc3,inset 0 0 0 3px #17302a}
+html[data-room="munger"] .act.secondary{border:1px solid #c9a45c;color:#e9dfc3;font-style:italic}
+/* Jobs: one white pill, one blue link */
+html[data-room="jobs"] .act{border-radius:980px;font:500 15px "Inter Tight",var(--ui);letter-spacing:0}
+html[data-room="jobs"] .act.primary{background:#f5f5f7;color:#000}
+html[data-room="jobs"] .act.secondary{color:#2997ff;padding:0 10px}
+html[data-room="dark"] .act{border-radius:22px}
+
+/* the living portrait: stacked painted layers over the still, which stays as the fallback */
+.rig-layers{position:absolute;transform-origin:50% 100%;pointer-events:none}
+.rig-g,.rig-l{position:absolute;inset:0;width:100%;height:100%}
+.rig-l{object-fit:fill;-webkit-user-drag:none;user-select:none}
+.fig.rigged > img{opacity:0}
+.giant.center .fig.rigged{animation:none}
+
+.cap blockquote .zhq{font:400 clamp(14.5px,1.4vw,17px)/1.6 var(--zh)}

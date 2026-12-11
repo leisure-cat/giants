@@ -1,0 +1,373 @@
+{
+  "character": "buffett",
+  "source": "public/img/people/buffett.webp",
+  "canvas": {
+    "width": 689,
+    "height": 1400
+  },
+  "sideConvention": "_L = viewer's left (character's right); _R = viewer's right (character's left)",
+  "rigPivots": {
+    "head": {
+      "x": 360,
+      "y": 210,
+      "description": "头部旋转轴心（颈部上方连接点）"
+    },
+    "neck": {
+      "x": 362,
+      "y": 248,
+      "description": "颈部底部轴心（衬衫领口内）"
+    },
+    "arm_can": {
+      "x": 175,
+      "y": 290,
+      "description": "举汽水罐手臂旋转轴心（右肩关节）"
+    },
+    "newspaper": {
+      "x": 545,
+      "y": 530,
+      "description": "报纸与左手轻微摆动轴心"
+    }
+  },
+  "layers": [
+    {
+      "id": "body",
+      "file": "01-body.png",
+      "order": 1,
+      "parent": null,
+      "anchor": {
+        "x": 360,
+        "y": 760,
+        "nx": 0.5225,
+        "ny": 0.5429
+      },
+      "bbox": {
+        "x": 64,
+        "y": 212,
+        "width": 595,
+        "height": 1181
+      },
+      "defaultVisible": true,
+      "description": "身体和西装（不含头、举罐手臂、报纸与左手），遮挡的右肩/衣领内侧/左胸西装已补全"
+    },
+    {
+      "id": "arm_can",
+      "file": "02-arm_can.png",
+      "order": 2,
+      "parent": "body",
+      "anchor": {
+        "x": 175,
+        "y": 290,
+        "nx": 0.254,
+        "ny": 0.2071
+      },
+      "bbox": {
+        "x": 8,
+        "y": 29,
+        "width": 262,
+        "height": 421
+      },
+      "defaultVisible": true,
+      "description": "举樱桃汽水罐的右臂与手（无商标文字），肩关节已补全圆弧以支持旋转"
+    },
+    {
+      "id": "newspaper",
+      "file": "03-newspaper.png",
+      "order": 3,
+      "parent": "body",
+      "anchor": {
+        "x": 545,
+        "y": 530,
+        "nx": 0.791,
+        "ny": 0.3786
+      },
+      "bbox": {
+        "x": 473,
+        "y": 335,
+        "width": 165,
+        "height": 343
+      },
+      "defaultVisible": true,
+      "description": "折叠报纸与夹持的左手和袖口（无可读报头）"
+    },
+    {
+      "id": "neck",
+      "file": "04-neck.png",
+      "order": 4,
+      "parent": "body",
+      "anchor": {
+        "x": 362,
+        "y": 248,
+        "nx": 0.5254,
+        "ny": 0.1771
+      },
+      "bbox": {
+        "x": 301,
+        "y": 139,
+        "width": 118,
+        "height": 119
+      },
+      "defaultVisible": true,
+      "description": "脖子层，上方在颌下补画延伸，转头/抬头时不露空洞"
+    },
+    {
+      "id": "head_base",
+      "file": "05-head_base.png",
+      "order": 5,
+      "parent": "head",
+      "anchor": {
+        "x": 360,
+        "y": 210,
+        "nx": 0.5225,
+        "ny": 0.15
+      },
+      "bbox": {
+        "x": 254,
+        "y": 32,
+        "width": 205,
+        "height": 204
+      },
+      "defaultVisible": true,
+      "description": "脸部与双耳基底（去除了头发、眼镜、眉毛、眼睛、嘴线并补画皮肤）"
+    },
+    {
+      "id": "hair",
+      "file": "06-hair.png",
+      "order": 6,
+      "parent": "head",
+      "anchor": {
+        "x": 360,
+        "y": 120,
+        "nx": 0.5225,
+        "ny": 0.0857
+      },
+      "bbox": {
+        "x": 244,
+        "y": 7,
+        "width": 230,
+        "height": 193
+      },
+      "defaultVisible": true,
+      "description": "银白头发（已去除镜腿遮挡并补全太阳穴发丝）"
+    },
+    {
+      "id": "eye_white_L",
+      "file": "07-eye_white_L.png",
+      "order": 7,
+      "parent": "head",
+      "anchor": {
+        "x": 347,
+        "y": 104,
+        "nx": 0.5036,
+        "ny": 0.0743
+      },
+      "bbox": {
+        "x": 322,
+        "y": 90,
+        "width": 49,
+        "height": 27
+      },
+      "defaultVisible": true,
+      "description": "画面左侧眼白/完整眼球巩膜（去除瞳孔并补全眼白，无空洞）"
+    },
+    {
+      "id": "eye_white_R",
+      "file": "08-eye_white_R.png",
+      "order": 8,
+      "parent": "head",
+      "anchor": {
+        "x": 411,
+        "y": 112,
+        "nx": 0.5965,
+        "ny": 0.08
+      },
+      "bbox": {
+        "x": 386,
+        "y": 97,
+        "width": 47,
+        "height": 26
+      },
+      "defaultVisible": true,
+      "description": "画面右侧眼白/完整眼球巩膜（去除瞳孔并补全眼白，无空洞）"
+    },
+    {
+      "id": "iris_L",
+      "file": "09-iris_L.png",
+      "order": 9,
+      "parent": "eye_L",
+      "anchor": {
+        "x": 347,
+        "y": 104,
+        "nx": 0.5036,
+        "ny": 0.0743
+      },
+      "bbox": {
+        "x": 338,
+        "y": 98,
+        "width": 17,
+        "height": 10
+      },
+      "defaultVisible": true,
+      "description": "画面左侧瞳孔/虹膜（含高光，可在眼白内独立平移）"
+    },
+    {
+      "id": "iris_R",
+      "file": "10-iris_R.png",
+      "order": 10,
+      "parent": "eye_R",
+      "anchor": {
+        "x": 411,
+        "y": 112,
+        "nx": 0.5965,
+        "ny": 0.08
+      },
+      "bbox": {
+        "x": 403,
+        "y": 106,
+        "width": 16,
+        "height": 11
+      },
+      "defaultVisible": true,
+      "description": "画面右侧瞳孔/虹膜（含高光，可在眼白内独立平移）"
+    },
+    {
+      "id": "eyelid_L",
+      "file": "11-eyelid_L.png",
+      "order": 11,
+      "parent": "head",
+      "anchor": {
+        "x": 347,
+        "y": 104,
+        "nx": 0.5036,
+        "ny": 0.0743
+      },
+      "bbox": {
+        "x": 320,
+        "y": 88,
+        "width": 53,
+        "height": 31
+      },
+      "defaultVisible": false,
+      "description": "画面左侧闭眼状态上眼皮（眨眼时显示，无眼镜遮挡）"
+    },
+    {
+      "id": "eyelid_R",
+      "file": "12-eyelid_R.png",
+      "order": 12,
+      "parent": "head",
+      "anchor": {
+        "x": 411,
+        "y": 112,
+        "nx": 0.5965,
+        "ny": 0.08
+      },
+      "bbox": {
+        "x": 384,
+        "y": 95,
+        "width": 51,
+        "height": 30
+      },
+      "defaultVisible": false,
+      "description": "画面右侧闭眼状态上眼皮（眨眼时显示，无眼镜遮挡）"
+    },
+    {
+      "id": "brow_L",
+      "file": "13-brow_L.png",
+      "order": 13,
+      "parent": "head",
+      "anchor": {
+        "x": 342,
+        "y": 85,
+        "nx": 0.4964,
+        "ny": 0.0607
+      },
+      "bbox": {
+        "x": 318,
+        "y": 76,
+        "width": 54,
+        "height": 20
+      },
+      "defaultVisible": true,
+      "description": "画面左侧眉毛（已去除镜框遮挡并补全）"
+    },
+    {
+      "id": "brow_R",
+      "file": "14-brow_R.png",
+      "order": 14,
+      "parent": "head",
+      "anchor": {
+        "x": 414,
+        "y": 92,
+        "nx": 0.6009,
+        "ny": 0.0657
+      },
+      "bbox": {
+        "x": 392,
+        "y": 84,
+        "width": 47,
+        "height": 19
+      },
+      "defaultVisible": true,
+      "description": "画面右侧眉毛（已去除镜框遮挡并补全）"
+    },
+    {
+      "id": "mouth",
+      "file": "15-mouth.png",
+      "order": 15,
+      "parent": "head",
+      "anchor": {
+        "x": 374,
+        "y": 162,
+        "nx": 0.5428,
+        "ny": 0.1157
+      },
+      "bbox": {
+        "x": 332,
+        "y": 143,
+        "width": 84,
+        "height": 38
+      },
+      "defaultVisible": true,
+      "description": "默认闭口微笑嘴型"
+    },
+    {
+      "id": "mouth_smile",
+      "file": "16-mouth_smile.png",
+      "order": 16,
+      "parent": "head",
+      "anchor": {
+        "x": 374,
+        "y": 163,
+        "nx": 0.5428,
+        "ny": 0.1164
+      },
+      "bbox": {
+        "x": 329,
+        "y": 141,
+        "width": 90,
+        "height": 45
+      },
+      "defaultVisible": false,
+      "description": "张口大笑表情变体（可与默认嘴型切换）"
+    },
+    {
+      "id": "glasses",
+      "file": "17-glasses.png",
+      "order": 17,
+      "parent": "head",
+      "anchor": {
+        "x": 372,
+        "y": 106,
+        "nx": 0.5399,
+        "ny": 0.0757
+      },
+      "bbox": {
+        "x": 279,
+        "y": 83,
+        "width": 173,
+        "height": 52
+      },
+      "defaultVisible": true,
+      "description": "玳瑁眼镜框与镜腿（镜片内部完全透明）"
+    }
+  ]
+}

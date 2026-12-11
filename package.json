@@ -1,0 +1,10 @@
+{
+  "name": "giants",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test_data.mjs && node tests/test_search.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

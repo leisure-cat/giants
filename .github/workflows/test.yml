@@ -1,0 +1,17 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Build the letter corpus from berkshirehathaway.com (not stored in git)
+        run: python3 scripts/build_buffett_corpus.py "$RUNNER_TEMP/brk"
+      - run: npm test

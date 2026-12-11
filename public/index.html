@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-room="buffett">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe7d4">
+<title>Giants · 巨人肩上</title>
+<meta name="description" content="Stand on the shoulders of giants. 站上巨人的肩膀。一座分层的巨人馆：上下换行业，左右换人物，读他们的原话、信件和生平，也可以和基于公开资料的 AI 模拟聊一聊。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giants.leisurecat.cloud/">
+<meta property="og:title" content="Giants · 巨人肩上">
+<meta property="og:description" content="Stand on the shoulders of giants. 站上巨人的肩膀。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231b2a4a'/><text x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23efe7d4'>G</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Inter+Tight:wght@300;500;800&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/people/buffett.webp">
+<link rel="stylesheet" href="/home.css">
+</head>
+<body data-zh-doc="Giants · 巨人肩上" data-en-doc="Giants · Stand on the shoulders of giants">
+<!-- THESIS: the home page is a building, not a menu. Floors are fields; on each floor the giants stand in a row,
+     and whoever stands in the centre takes over the whole room: ground, light, type, texture and wordmark. -->
+<div id="rooms" aria-hidden="true">
+  <div class="room buffett" data-room="buffett">
+    <div class="masthead"><span class="i18n" lang="zh-CN">内布拉斯加州奥马哈</span><span class="i18n" lang="en">Omaha, Nebraska</span><span class="i18n" lang="zh-CN">股东信 1965–2024</span><span class="i18n" lang="en">Annual letters, 1965–2024</span><span class="i18n" lang="zh-CN">伯克希尔·哈撒韦</span><span class="i18n" lang="en">Berkshire Hathaway</span></div>
+    <div class="mark">BUFFETT</div>
+    <div class="tape"><span id="tape"></span></div>
+  </div>
+  <div class="room munger" data-room="munger">
+    <svg class="lattice" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g>
+      <line x1="140" y1="150" x2="380" y2="230"/><line x1="380" y1="230" x2="300" y2="470"/><line x1="380" y1="230" x2="640" y2="110"/>
+      <line x1="640" y1="110" x2="900" y2="200"/><line x1="900" y1="200" x2="1060" y2="120"/><line x1="900" y1="200" x2="960" y2="430"/>
+      <line x1="960" y1="430" x2="1100" y2="560"/><line x1="300" y1="470" x2="120" y2="600"/><line x1="640" y1="110" x2="960" y2="430"/>
+      <line x1="140" y1="150" x2="120" y2="600"/><line x1="300" y1="470" x2="960" y2="430"/>
+      <circle cx="140" cy="150" r="5"/><circle cx="380" cy="230" r="8"/><circle cx="300" cy="470" r="6"/><circle cx="640" cy="110" r="7"/>
+      <circle cx="900" cy="200" r="8"/><circle cx="1060" cy="120" r="5"/><circle cx="960" cy="430" r="7"/><circle cx="1100" cy="560" r="5"/><circle cx="120" cy="600" r="5"/>
+      <text x="152" y="140">Mathematics</text><text x="392" y="222">Psychology</text><text x="312" y="462">Biology</text><text x="652" y="100">Physics</text>
+      <text x="912" y="190">Economics</text><text x="972" y="422">History</text><text x="1000" y="112">Law</text><text x="1000" y="586">Engineering</text><text x="70" y="628">Accounting</text>
+    </g></svg>
+    <div class="mark">MUNGER</div>
+  </div>
+  <div class="room jobs" data-room="jobs">
+    <div class="beam"></div><div class="pool"></div>
+    <div class="mark">JOBS</div>
+    <p class="omt">One more thing…</p>
+  </div>
+  <div class="room dark" data-room="dark"><div class="mark" id="darkMark"></div></div>
+</div>
+
+<header>
+  <button class="chip" id="lang" data-zh-label="Switch to English" data-en-label="切换到中文"><span class="i18n" lang="zh-CN">EN</span><span class="i18n" lang="en">中文</span></button>
+  <div class="brand"><b>GIANTS</b><span>巨人肩上</span></div>
+  <div class="tools">
+    <button class="chip" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span class="i18n" lang="zh-CN">随机一位</span><span class="i18n" lang="en">Random</span></button>
+    <button class="chip" id="listBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="i18n" lang="zh-CN">列表</span><span class="i18n" lang="en">List</span></button>
+  </div>
+</header>
+<p class="hint" id="hint"><span class="i18n" lang="zh-CN">上下换楼层，左右换人</span><span class="i18n" lang="en">Up or down for floors, sideways for people</span></p>
+
+<nav class="lift" id="lift" data-zh-label="楼层" data-en-label="Floors"></nav>
+<div class="stage" id="stage" aria-hidden="true"></div>
+<button class="arrow l" id="prev" data-zh-label="上一位" data-en-label="Previous">‹</button>
+<button class="arrow r" id="next" data-zh-label="下一位" data-en-label="Next">›</button>
+
+<section class="cap" id="cap" aria-live="polite"><div class="fade" id="capInner"></div></section>
+<p class="legal"><span class="i18n" lang="zh-CN">人物形象为 AI 生成插画。基于公开资料的 AI 模拟与资料整理，与人物本人、家属及相关公司无关。</span><span class="i18n" lang="en">Portraits are AI-generated illustrations. An archive and AI simulation built from public material; not affiliated with the people, their families or companies.</span></p>
+<div class="flood" id="flood"></div>
+
+<dialog id="list" aria-labelledby="listTitle">
+  <h2 id="listTitle"><span><span class="i18n" lang="zh-CN">所有巨人</span><span class="i18n" lang="en">All giants</span></span><button id="listClose" data-zh-label="关闭" data-en-label="Close">×</button></h2>
+  <input id="q" type="search" autocomplete="off" data-zh-placeholder="搜索姓名或领域" data-en-placeholder="Search by name or field" data-zh-label="搜索" data-en-label="Search">
+  <ul id="results"></ul>
+</dialog>
+
+<script type="module" src="/home.js"></script>
+</body>
+</html>
