@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffett Live2D 图层预览</title>
+  <style>
+    :root {
+      --bg: #14161b;
+      --panel: #1c2028;
+      --border: #2c3240;
+      --text: #eceff4;
+      --muted: #98a2b3;
+      --accent: #e0a94c;
+      --accent-soft: rgba(224, 169, 76, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      overflow: hidden;
+    }
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      height: 100vh;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(224,169,76,0.08), transparent 60%),
+        repeating-conic-gradient(#1b1f27 0% 25%, #171a21 0% 50%) 0 0 / 24px 24px;
+      overflow: hidden;
+    }
+    .stage-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .stage-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 40;
+      background: rgba(20, 22, 27, 0.84);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .canvas-box {
+      position: relative;
+      height: min(92vh, 920px);
+      aspect-ratio: 689 / 1400;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #f4f2ee;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      transition: background 0.2s ease;
+    }
+    .canvas-box.bg-dark { background: #1d212a; }
+    .canvas-box.bg-checker {
+      background: repeating-conic-gradient(#e4e4e4 0% 25%, #ffffff 0% 50%) 0 0 / 20px 20px;
+    }
+    .rig-root {
+      position: absolute;
+      inset: 0;
+      transform-origin: 52.25% 4%;
+      transition: transform 0.25s cubic-bezier(.22,1,.36,1);
+    }
+    .canvas-box.zoom-head .rig-root {
+      transform: scale(2.05) translate(0%, 2.5%);
+    }
+    .layer, .rig-group {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .layer img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* Exact pixel-ratio transform origins from manifest.json (canvas 689 x 1400) */
+    #grp-arm-can   { transform-origin: 25.40% 20.71%; } /* (175, 290) */
+    #grp-newspaper { transform-origin: 79.10% 37.86%; } /* (545, 530) */
+    #grp-neck      { transform-origin: 52.54% 17.71%; } /* (362, 248) */
+    #grp-head      { transform-origin: 52.25% 15.00%; } /* (360, 210) */
+    #lay-brow-L    { transform-origin: 49.64%  6.07%; }
+    #lay-brow-R    { transform-origin: 60.09%  6.57%; }
+    #lay-iris-L    { transform-origin: 50.36%  7.43%; }
+    #lay-iris-R    { transform-origin: 59.65%  8.00%; }
+    #lay-eyelid-L,
+    #lay-eyelid-R  { opacity: 0; }
+    #lay-mouth-smile { opacity: 0; }
+    #orig-onion {
+      opacity: 0;
+      z-index: 30;
+    }
+
+    .compare-card { display: none; }
+    .compare-card.visible { display: flex; }
+
+    /* Sidebar */
+    aside {
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 18px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .badge {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .section {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    button {
+      background: #252a35;
+      color: var(--text);
+      border: 1px solid #353c4d;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); background: #2c3340; }
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffd588;
+      font-weight: 600;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .slider-val {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .tool-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-row button { flex: 1; min-width: 90px; font-size: 12px; padding: 6px 8px; }
+    .layer-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+      font-size: 12px;
+    }
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #d0d5dd;
+      cursor: pointer;
+    }
+    .layer-item input { accent-color: var(--accent); cursor: pointer; }
+    .pivot-dot {
+      display: none;
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff3b30;
+      border: 2px solid #fff;
+      transform: translate(-50%, -50%);
+      z-index: 35;
+      box-shadow: 0 0 6px rgba(0,0,0,0.6);
+    }
+    .show-pivots .pivot-dot { display: block; }
+  </style>
+</head>
+<body>
+  <main class="stage-wrap">
+    <!-- Live2D Stacked Canvas -->
+    <div class="stage-card">
+      <div class="stage-label" id="state-badge">Live2D 叠层预览 · 叠回原样</div>
+      <div class="canvas-box" id="live-box">
+        <div class="rig-root" id="rig-root">
+          <!-- 01 Body -->
+          <div class="layer" id="lay-body" style="z-index:1"><img src="01-body.png" alt="body" /></div>
+          <!-- 02 Raised Arm + Cherry Soda Can -->
+          <div class="rig-group" id="grp-arm-can" style="z-index:2">
+            <div class="layer" id="lay-arm-can"><img src="02-arm_can.png" alt="arm_can" /></div>
+          </div>
+          <!-- 03 Newspaper + Left Hand -->
+          <div class="rig-group" id="grp-newspaper" style="z-index:3">
+            <div class="layer" id="lay-newspaper"><img src="03-newspaper.png" alt="newspaper" /></div>
+          </div>
+          <!-- 04 Neck -->
+          <div class="rig-group" id="grp-neck" style="z-index:4">
+            <div class="layer" id="lay-neck"><img src="04-neck.png" alt="neck" /></div>
+          </div>
+          <!-- 05..17 Head Rig Group -->
+          <div class="rig-group" id="grp-head" style="z-index:5">
+            <div class="layer" id="lay-head-base" style="z-index:5"><img src="05-head_base.png" alt="head_base" /></div>
+            <div class="layer" id="lay-hair" style="z-index:6"><img src="06-hair.png" alt="hair" /></div>
+            <div class="rig-group" id="grp-face-features" style="z-index:7">
+              <div class="layer" id="lay-eye-white-L" style="z-index:7"><img src="07-eye_white_L.png" alt="eye_white_L" /></div>
+              <div class="layer" id="lay-eye-white-R" style="z-index:8"><img src="08-eye_white_R.png" alt="eye_white_R" /></div>
+              <div class="layer" id="lay-iris-L" style="z-index:9"><img src="09-iris_L.png" alt="iris_L" /></div>
+              <div class="layer" id="lay-iris-R" style="z-index:10"><img src="10-iris_R.png" alt="iris_R" /></div>
+              <div class="layer" id="lay-eyelid-L" style="z-index:11"><img src="11-eyelid_L.png" alt="eyelid_L" /></div>
+              <div class="layer" id="lay-eyelid-R" style="z-index:12"><img src="12-eyelid_R.png" alt="eyelid_R" /></div>
+              <div class="layer" id="lay-brow-L" style="z-index:13"><img src="13-brow_L.png" alt="brow_L" /></div>
+              <div class="layer" id="lay-brow-R" style="z-index:14"><img src="14-brow_R.png" alt="brow_R" /></div>
+              <div class="layer" id="lay-mouth" style="z-index:15"><img src="15-mouth.png" alt="mouth" /></div>
+              <div class="layer" id="lay-mouth-smile" style="z-index:16"><img src="16-mouth_smile.png" alt="mouth_smile" /></div>
+            </div>
+            <div class="layer" id="lay-glasses" style="z-index:17"><img src="17-glasses.png" alt="glasses" /></div>
+          </div>
+
+          <!-- Optional onion-skin original overlay -->
+          <div class="layer" id="orig-onion"><img src="../../people/buffett.webp" alt="original" /></div>
+
+          <!-- Pivot indicators -->
+          <div class="pivot-dot" style="left:52.25%;top:15.00%;" title="head (360,210)"></div>
+          <div class="pivot-dot" style="left:25.40%;top:20.71%;" title="arm_can (175,290)"></div>
+          <div class="pivot-dot" style="left:79.10%;top:37.86%;" title="newspaper (545,530)"></div>
+          <div class="pivot-dot" style="left:52.54%;top:17.71%;" title="neck (362,248)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional Side-by-Side Original -->
+    <div class="stage-card compare-card" id="compare-card">
+      <div class="stage-label">原图参考 · buffett.webp</div>
+      <div class="canvas-box" id="orig-box">
+        <div class="rig-root">
+          <div class="layer"><img src="../../people/buffett.webp" alt="buffett original" /></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <h1>
+      Buffett Live2D 拆层预览
+      <span class="badge">17 Layers · 689×1400</span>
+    </h1>
+
+    <div class="section">
+      <div class="section-title">快捷验证预设</div>
+      <div class="preset-grid">
+        <button data-preset="default" class="active">叠回原样</button>
+        <button data-preset="turn">转头验证</button>
+        <button data-preset="blink">眨眼验证</button>
+        <button data-preset="arm">举手验证</button>
+        <button data-preset="smile">大笑+眼神</button>
+        <button id="btn-idle">自动呼吸动画</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">动作滑块</div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>转头 / 头部旋转</span><span class="slider-val" id="v-head-turn">0°</span></div>
+        <input type="range" id="s-head-turn" min="-14" max="14" step="0.5" value="0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>抬头 / 点头</span><span class="slider-val" id="v-head-pitch">0 px</span></div>
+        <input type="range" id="s-head-pitch" min="-8" max="8" step="0.5" value="0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>眨眼 (eyelid)</span><span class="slider-val" id="v-blink">0%</span></div>
+        <input type="range" id="s-blink" min="0" max="100" step="1" value="0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>眼神左右 (iris)</span><span class="slider-val" id="v-gaze-x">0 px</span></div>
+        <input type="range" id="s-gaze-x" min="-3.5" max="3.5" step="0.25" value="0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>挑眉 (brow)</span><span class="slider-val" id="v-brow">0 px</span></div>
+        <input type="range" id="s-brow" min="-4" max="4" step="0.5" value="0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>大笑变体 (mouth_smile)</span><span class="slider-val" id="v-smile">0%</span></div>
+        <input type="range" id="s-smile" min="0" max="100" step="1" value="0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>举起汽水臂 (arm_can)</span><span class="slider-val" id="v-arm">0°</span></div>
+        <input type="range" id="s-arm" min="-15" max="18" step="0.5" value="0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head"><span>晃动报纸 (newspaper)</span><span class="slider-val" id="v-news">0°</span></div>
+        <input type="range" id="s-news" min="-8" max="8" step="0.5" value="0" />
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">视图与对齐检验</div>
+      <div class="tool-row">
+        <button id="btn-compare">并排对比原图</button>
+        <button id="btn-zoom">头部特写</button>
+      </div>
+      <div class="tool-row">
+        <button id="btn-bg">背景：浅灰</button>
+        <button id="btn-pivots">显示轴心点</button>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>原图叠加对比 (Onion Skin)</span><span class="slider-val" id="v-onion">0%</span></div>
+        <input type="range" id="s-onion" min="0" max="100" step="1" value="0" />
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">单独图层开关（检验补画完整性）</div>
+      <div class="layer-list" id="layer-toggles"></div>
+    </div>
+  </aside>
+
+  <script>
+    const layers = [
+      { id: 'lay-body',        label: '01 body',        def: true },
+      { id: 'lay-arm-can',     label: '02 arm_can',     def: true },
+      { id: 'lay-newspaper',   label: '03 newspaper',   def: true },
+      { id: 'lay-neck',        label: '04 neck',        def: true },
+      { id: 'lay-head-base',   label: '05 head_base',   def: true },
+      { id: 'lay-hair',        label: '06 hair',        def: true },
+      { id: 'lay-eye-white-L', label: '07 eye_white_L', def: true },
+      { id: 'lay-eye-white-R', label: '08 eye_white_R', def: true },
+      { id: 'lay-iris-L',      label: '09 iris_L',      def: true },
+      { id: 'lay-iris-R',      label: '10 iris_R',      def: true },
+      { id: 'lay-eyelid-L',    label: '11 eyelid_L',    def: true },
+      { id: 'lay-eyelid-R',    label: '12 eyelid_R',    def: true },
+      { id: 'lay-brow-L',      label: '13 brow_L',      def: true },
+      { id: 'lay-brow-R',      label: '14 brow_R',      def: true },
+      { id: 'lay-mouth',       label: '15 mouth',       def: true },
+      { id: 'lay-mouth-smile', label: '16 mouth_smile', def: true },
+      { id: 'lay-glasses',     label: '17 glasses',     def: true },
+    ];
+
+    const togglesEl = document.getElementById('layer-toggles');
+    layers.forEach(l => {
+      const label = document.createElement('label');
+      label.className = 'layer-item';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = l.def;
+      cb.addEventListener('change', () => {
+        document.getElementById(l.id).style.display = cb.checked ? '' : 'none';
+      });
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(l.label));
+      togglesEl.appendChild(label);
+    });
+
+    const el = id => document.getElementById(id);
+    const sliders = {
+      headTurn: el('s-head-turn'),
+      headPitch: el('s-head-pitch'),
+      blink: el('s-blink'),
+      gazeX: el('s-gaze-x'),
+      brow: el('s-brow'),
+      smile: el('s-smile'),
+      arm: el('s-arm'),
+      news: el('s-news'),
+      onion: el('s-onion'),
+    };
+
+    const stateBadge = el('state-badge');
+    const liveBox = el('live-box');
+    const origBox = el('orig-box');
+    const compareCard = el('compare-card');
+
+    function applyRig(labelText) {
+      const turn = parseFloat(sliders.headTurn.value);
+      const pitch = parseFloat(sliders.headPitch.value);
+      const blink = parseFloat(sliders.blink.value) / 100;
+      const gazeX = parseFloat(sliders.gazeX.value);
+      const brow = parseFloat(sliders.brow.value);
+      const smile = parseFloat(sliders.smile.value) / 100;
+      const arm = parseFloat(sliders.arm.value);
+      const news = parseFloat(sliders.news.value);
+      const onion = parseFloat(sliders.onion.value) / 100;
+
+      el('v-head-turn').textContent = `${turn}°`;
+      el('v-head-pitch').textContent = `${pitch} px`;
+      el('v-blink').textContent = `${Math.round(blink * 100)}%`;
+      el('v-gaze-x').textContent = `${gazeX} px`;
+      el('v-brow').textContent = `${brow} px`;
+      el('v-smile').textContent = `${Math.round(smile * 100)}%`;
+      el('v-arm').textContent = `${arm}°`;
+      el('v-news').textContent = `${news}°`;
+      el('v-onion').textContent = `${Math.round(onion * 100)}%`;
+
+      // Convert pixel shifts to % of 689x1400 canvas so it scales identically at any size
+      const pxX = p => `${(p / 689 * 100).toFixed(4)}%`;
+      const pxY = p => `${(p / 1400 * 100).toFixed(4)}%`;
+
+      // Head group rotates smoothly on neck pivot (360, 210)
+      el('grp-head').style.transform =
+        `translate(${pxX(turn * 0.25)}, ${pxY(pitch)}) rotate(${turn}deg)`;
+
+      // Neck follows 30% of head rotation so zero gap ever appears at jawline/collar
+      el('grp-neck').style.transform = `rotate(${(turn * 0.28).toFixed(2)}deg)`;
+
+      // Subtle 2.5D Live2D parallax inside head
+      el('grp-face-features').style.transform =
+        `translate(${pxX(turn * 0.35)}, ${pxY(pitch * 0.25)})`;
+      el('lay-glasses').style.transform =
+        `translate(${pxX(turn * 0.48)}, ${pxY(pitch * 0.32)})`;
+      el('lay-hair').style.transform =
+        `translate(${pxX(-turn * 0.14)}, ${pxY(-pitch * 0.08)})`;
+
+      // Iris independent movement over complete sclera
+      const irisTx = `translate(${pxX(gazeX)}, ${pxY(pitch * 0.12)})`;
+      el('lay-iris-L').style.transform = irisTx;
+      el('lay-iris-R').style.transform = irisTx;
+
+      // Blink eyelids (opacity fade over eye_white + iris)
+      el('lay-eyelid-L').style.opacity = blink;
+      el('lay-eyelid-R').style.opacity = blink;
+
+      // Brows move slightly down on blink + user brow slider
+      const browShift = -brow + blink * 1.5;
+      el('lay-brow-L').style.transform = `translateY(${pxY(browShift)})`;
+      el('lay-brow-R').style.transform = `translateY(${pxY(browShift)})`;
+
+      // Mouth crossfade between default smile & open smile variant
+      el('lay-mouth').style.opacity = 1 - smile;
+      el('lay-mouth-smile').style.opacity = smile;
+
+      // Arm + Cherry Soda Can rotates around shoulder pivot (175, 290)
+      el('grp-arm-can').style.transform = `rotate(${arm}deg)`;
+
+      // Newspaper gentle tilt
+      el('grp-newspaper').style.transform = `rotate(${news}deg)`;
+
+      // Original onion-skin overlay
+      el('orig-onion').style.opacity = onion;
+
+      if (labelText) stateBadge.textContent = labelText;
+    }
+
+    Object.values(sliders).forEach(s => {
+      s.addEventListener('input', () => {
+        stopIdle();
+        document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+        applyRig('Live2D 叠层预览 · 自定义姿态');
+      });
+    });
+
+    const presets = {
+      default: { headTurn: 0, headPitch: 0, blink: 0, gazeX: 0, brow: 0, smile: 0, arm: 0, news: 0, label: 'Live2D 叠层预览 · 叠回原样' },
+      turn:    { headTurn: 11, headPitch: -3, blink: 0, gazeX: 2.5, brow: 1, smile: 0, arm: 0, news: 0, label: 'Live2D 叠层预览 · 转头验证 (+11°)' },
+      blink:   { headTurn: 0, headPitch: 1, blink: 100, gazeX: 0, brow: 0, smile: 0, arm: 0, news: 0, label: 'Live2D 叠层预览 · 眨眼验证 (100%)' },
+      arm:     { headTurn: -4, headPitch: -2, blink: 0, gazeX: -1.5, brow: 1.5, smile: 100, arm: 15, news: -5, label: 'Live2D 叠层预览 · 举手+欢笑验证 (+15°)' },
+      smile:   { headTurn: 3, headPitch: -2, blink: 0, gazeX: 2.5, brow: 2, smile: 100, arm: 6, news: -3, label: 'Live2D 叠层预览 · 大笑+眼神验证' },
+    };
+
+    function setPreset(name) {
+      stopIdle();
+      const p = presets[name] || presets.default;
+      sliders.headTurn.value = p.headTurn;
+      sliders.headPitch.value = p.headPitch;
+      sliders.blink.value = p.blink;
+      sliders.gazeX.value = p.gazeX;
+      sliders.brow.value = p.brow;
+      sliders.smile.value = p.smile;
+      sliders.arm.value = p.arm;
+      sliders.news.value = p.news;
+      document.querySelectorAll('[data-preset]').forEach(b => {
+        b.classList.toggle('active', b.dataset.preset === name);
+      });
+      applyRig(p.label);
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => setPreset(btn.dataset.preset));
+    });
+
+    // Idle breathing + blinking animation
+    let idleRaf = null;
+    const btnIdle = el('btn-idle');
+    function stopIdle() {
+      if (idleRaf) {
+        cancelAnimationFrame(idleRaf);
+        idleRaf = null;
+        btnIdle.classList.remove('active');
+      }
+    }
+    btnIdle.addEventListener('click', () => {
+      if (idleRaf) { stopIdle(); return; }
+      btnIdle.classList.add('active');
+      document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+      const t0 = performance.now();
+      function tick(now) {
+        const t = (now - t0) / 1000;
+        sliders.headTurn.value = (Math.sin(t * 0.9) * 5.5).toFixed(2);
+        sliders.headPitch.value = (Math.sin(t * 1.4) * 2.2).toFixed(2);
+        sliders.gazeX.value = (Math.sin(t * 0.7) * 2.5).toFixed(2);
+        sliders.arm.value = (Math.sin(t * 1.1) * 6 + 3).toFixed(2);
+        sliders.news.value = (Math.cos(t * 1.1) * 2.5).toFixed(2);
+        // Periodic blink every ~3.4s
+        const cyc = t % 3.4;
+        let b = 0;
+        if (cyc > 3.1 && cyc < 3.22) b = (cyc - 3.1) / 0.12 * 100;
+        else if (cyc >= 3.22 && cyc < 3.36) b = (1 - (cyc - 3.22) / 0.14) * 100;
+        sliders.blink.value = Math.round(b);
+        sliders.brow.value = (Math.sin(t * 0.9) * 1.0).toFixed(2);
+        applyRig('Live2D 叠层预览 · 自动呼吸动画');
+        idleRaf = requestAnimationFrame(tick);
+      }
+      idleRaf = requestAnimationFrame(tick);
+    });
+
+    // View toggles
+    el('btn-compare').addEventListener('click', function() {
+      const on = compareCard.classList.toggle('visible');
+      this.classList.toggle('active', on);
+    });
+    el('btn-zoom').addEventListener('click', function() {
+      const on = liveBox.classList.toggle('zoom-head');
+      origBox.classList.toggle('zoom-head', on);
+      this.classList.toggle('active', on);
+    });
+    const bgModes = ['', 'bg-dark', 'bg-checker'];
+    const bgNames = ['背景：浅灰', '背景：深灰', '背景：棋盘格'];
+    let bgIdx = 0;
+    el('btn-bg').addEventListener('click', function() {
+      bgIdx = (bgIdx + 1) % bgModes.length;
+      [liveBox, origBox].forEach(box => {
+        box.classList.remove('bg-dark', 'bg-checker');
+        if (bgModes[bgIdx]) box.classList.add(bgModes[bgIdx]);
+      });
+      this.textContent = bgNames[bgIdx];
+    });
+    el('btn-pivots').addEventListener('click', function() {
+      const on = liveBox.classList.toggle('show-pivots');
+      this.classList.toggle('active', on);
+    });
+
+    // Support URL params for deterministic screenshots: ?preset=turn&zoom=1&compare=1
+    const params = new URLSearchParams(location.search);
+    if (params.get('compare') === '1') {
+      compareCard.classList.add('visible');
+      el('btn-compare').classList.add('active');
+    }
+    if (params.get('zoom') === '1') {
+      liveBox.classList.add('zoom-head');
+      origBox.classList.add('zoom-head');
+      el('btn-zoom').classList.add('active');
+    }
+    if (params.get('pivots') === '1') {
+      liveBox.classList.add('show-pivots');
+      el('btn-pivots').classList.add('active');
+    }
+    setPreset(params.get('preset') || 'default');
+  </script>
+</body>
+</html>

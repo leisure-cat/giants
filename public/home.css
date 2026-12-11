@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .room.buffett .mark{font:700 clamp(60px,19vw,330px)/.8 "Old Standard TT",serif;color:#1b2a4a;opacity:.11;letter-spacing:-.02em}
 .room.buffett .masthead{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 62px);display:flex;justify-content:center;gap:2.6em;padding:5px 16px;
   border-top:3px double rgba(27,42,74,.5);border-bottom:1px solid rgba(27,42,74,.4);font:400 11px "Courier Prime",monospace;letter-spacing:.16em;color:rgba(27,42,74,.72);text-transform:uppercase;white-space:nowrap}
-@media (max-width:640px){.room.buffett .masthead span:nth-child(3){display:none}.room.buffett .masthead{gap:1.4em}}
+@media (max-width:640px){.room.buffett .masthead span:nth-child(n+5){display:none}.room.buffett .masthead{gap:1.4em}}
 .tape{position:absolute;left:0;right:0;bottom:0;height:32px;background:#1b2a4a;color:#efe7d4;overflow:hidden;font:700 13px/32px "Courier Prime",monospace;white-space:nowrap}
 .tape span{display:inline-block;animation:tape 160s linear infinite}
 .tape b{font-weight:400;opacity:.7;margin-right:6px}.tape .dn{color:#ff9a9c}.tape .up{color:#a8dcb3}
@@ -202,3 +202,5 @@ html[data-room="dark"] .act{border-radius:22px}
 .fig canvas.rig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fig.rigged img{opacity:0}
 .giant.center .fig.rigged{animation:none}
+
+.cap blockquote .zhq{font:400 clamp(14.5px,1.4vw,17px)/1.6 var(--zh)}

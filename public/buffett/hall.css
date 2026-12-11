@@ -300,3 +300,9 @@ html[lang="en"] .narr{font:700 14px/1.4 var(--en)}
 
 .next-ep{margin-left:auto;height:40px;padding:0 18px;border:0;background:var(--navy);color:var(--paper);font:700 14px var(--zh)}
 .next-ep:hover{background:var(--red)}
+
+/* one language at a time: in the Chinese UI the translation takes the original's place and size */
+.excerpt blockquote[lang="zh-CN"],.dq blockquote[lang="zh-CN"],.said blockquote[lang="zh-CN"]{font:400 18px/1.75 var(--zh)}
+.q-zh{font:400 18px/1.7 var(--zh)!important;color:var(--navy)!important;margin-top:0!important}
+.b-zh{margin-top:0!important;font:500 14.5px/1.5 var(--zh)!important;color:#141c30!important}
+.hero h1 .zh-h1{font:900 clamp(40px,6vw,80px)/1.05 var(--zh);letter-spacing:.06em}

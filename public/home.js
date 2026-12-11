@@ -93,7 +93,7 @@ function caption() {
   } else {
     html = `<h1 class="who">${t(esc(p.name.zh), esc(p.name.en))}</h1>
       <p class="meta"><b>${p.years}</b>${t(esc(p.role.zh), esc(p.role.en))}</p>
-      ${p.quote ? `<blockquote><p>“${esc(p.quote.en)}”</p><p class="zh">${esc(p.quote.zh)}</p><cite>${t(esc(p.quote.src.zh), esc(p.quote.src.en))}</cite></blockquote>` : ''}
+      ${p.quote ? `<blockquote><p class="i18n" lang="en">“${esc(p.quote.en)}”</p><p class="i18n zhq" lang="zh-CN">“${esc(p.quote.zh)}”</p><cite>${t(esc(p.quote.src.zh), esc(p.quote.src.en))}</cite></blockquote>` : ''}
       <div class="acts">${p.status === 'open'
         ? `<button class="act primary" id="enter">${t('查看生平', 'His life and letters')}</button>` +
           (chatReady ? `<a class="act secondary" href="${p.talk}">${t('和他对话', 'Talk with him')}</a>`

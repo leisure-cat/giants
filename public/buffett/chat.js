@@ -36,9 +36,9 @@ export async function initChat() {
     const d = document.createElement('div');
     d.className = 'msg him';
     d.innerHTML = res.parts.map(p => p.t === 'quote'
-      ? `<figure class="said"><blockquote lang="en">${esc(p.en)}</blockquote>${p.zh ? `<p class="tr i18n" lang="zh-CN">${esc(p.zh)}</p>` : ''}
-          <details><summary>${t('原话', 'His words')} · ${esc(p.title.split(' / ')[lang() === 'en' ? 1 : 0] || p.title)} <span class="open">${t('查看上下文', 'show context')}</span></summary>
-            <p class="ctx" lang="en">${markQuote(p.context, p.en)}</p>
+      ? `<figure class="said">${p.zh ? `<blockquote class="i18n" lang="en">${esc(p.en)}</blockquote><blockquote class="i18n" lang="zh-CN">${esc(p.zh)}</blockquote>` : `<blockquote lang="en">${esc(p.en)}</blockquote>`}
+          <details><summary>${t('原话', 'His words')} · ${esc(p.title.split(' / ')[lang() === 'en' ? 1 : 0] || p.title)} <span class="open">${t('', 'show context')}</span></summary>
+            <p class="ctx i18n" lang="en">${markQuote(p.context, p.en)}</p>
             <a href="${p.url}" target="_blank" rel="noopener">${t('在伯克希尔官网打开原信', 'Open the original on berkshirehathaway.com')}</a></details></figure>`
       : `<p class="infer">${esc(p.text)}</p>`).join('') +
       `<p class="legend-mini">${t('虚线部分为按他思路的推断，不是原话', 'Dashed text is inference, not his words')}</p>` +

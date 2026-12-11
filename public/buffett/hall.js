@@ -152,7 +152,7 @@ function openLetter(key, scroll) {
     <div class="desk-more" hidden>
       ${r && !l.extra ? `<p class="stats"><span>${t('每股市值', 'Market value')} <b class="num">${fmtPct(r.mkt)}</b></span><span>${t('每股账面', 'Book value')} <b class="num">${fmtPct(r.book)}</b></span><span>${t('标普 500', 'S&amp;P 500')} <b class="num">${fmtPct(r.sp)}</b></span></p>` : ''}
       ${g ? `<ul class="points">${g.points.slice(1).map(p => `<li>${t(p.zh, p.en)}</li>`).join('')}</ul>
-        ${g.excerpts.map(x => `<figure class="excerpt"><blockquote lang="en">${esc(x.en)}</blockquote><p class="tr i18n" lang="zh-CN">${esc(x.zh)}</p></figure>`).join('')}` : ''}
+        ${g.excerpts.map(x => `<figure class="excerpt"><blockquote class="i18n" lang="en">${esc(x.en)}</blockquote><blockquote class="i18n" lang="zh-CN">${esc(x.zh)}</blockquote></figure>`).join('')}` : ''}
     </div>`;
   $('desk').querySelector('.more-toggle')?.addEventListener('click', e => {
     const m = $('desk').querySelector('.desk-more'); m.hidden = !m.hidden; e.currentTarget.setAttribute('aria-expanded', !m.hidden);
@@ -171,7 +171,7 @@ openLetter('2024', false);
     const lab = srcLabel(x.src), url = LETTER.get(x.src)?.url;
     return `<article class="quote" id="q-${x.id}">
       <button type="button" class="q-body" aria-expanded="false">
-        <span class="q-en" lang="en">${esc(x.en)}</span>
+        <span class="q-en i18n" lang="en">${esc(x.en)}</span>
         <span class="q-zh i18n" lang="zh-CN">${esc(x.zh)}</span>
       </button>
       <footer><a href="${url}" target="_blank" rel="noopener" class="src">${t(lab.zh, lab.en)}</a></footer>
@@ -207,8 +207,8 @@ openLetter('2024', false);
   render();
   $('dlist').innerHTML = QUOTES.disputed.map(d => `<article class="dq">
       <p class="status">${d.status === 'misdated' ? t('年份误传', 'Misdated') : t('存疑', 'Doubtful')}</p>
-      <blockquote lang="en">${esc(d.en)}</blockquote>
-      <p class="tr">${esc(d.zh)}</p>
+      <blockquote class="i18n" lang="en">${esc(d.en)}</blockquote>
+      <blockquote class="i18n" lang="zh-CN">${esc(d.zh)}</blockquote>
       <p class="qnote">${t(d.note.zh, d.note.en)}</p>
       ${d.see ? `<a class="see" href="#q-${d.see}">${t('看信里的原话', 'See the actual line')}</a>` : ''}
     </article>`).join('');
@@ -231,7 +231,7 @@ openLetter('2024', false);
       <img src="${p.img}" alt="${esc(p.alt.zh)} / ${esc(p.alt.en)}" loading="${k < 2 ? 'eager' : 'lazy'}" decoding="async">
       <figcaption class="narr">${t(esc(p.caption.zh), esc(p.caption.en))}</figcaption>
       ${p.bubble ? `<button type="button" class="bubble" style="left:${p.bubble.at[0]}%;top:${p.bubble.at[1]}%" aria-expanded="false">
-        ${p.bubble.who ? `<span class="b-who">${t(esc(p.bubble.who[0]), esc(p.bubble.who[1]))}</span>` : ''}<span class="b-en" lang="en">${esc(p.bubble.en)}</span><span class="b-zh i18n" lang="zh-CN">${esc(p.bubble.zh)}</span></button>` : ''}
+        ${p.bubble.who ? `<span class="b-who">${t(esc(p.bubble.who[0]), esc(p.bubble.who[1]))}</span>` : ''}<span class="b-en i18n" lang="en">${esc(p.bubble.en)}</span><span class="b-zh i18n" lang="zh-CN">${esc(p.bubble.zh)}</span></button>` : ''}
       ${p.bubble || p.more ? `<button type="button" class="more-btn" aria-expanded="false">${t('出处与细节', 'Source & more')}</button>
       <div class="pnote" hidden>${p.bubble ? (() => { const k = p.bubble.src || ep.source.key, l = srcLabel(k);
         return `<p class="src-line">${p.bubble.who ? t('他在信中转述，出自', 'Quoted in his letter:') : t('原话出自', 'His words, from')} <a href="${LETTER.get(k).url}" target="_blank" rel="noopener">${t(l.zh, l.en)}</a></p>`; })() : ''}${p.more ? `<p>${t(esc(p.more.zh), esc(p.more.en))}</p>` : ''}</div>` : ''}
