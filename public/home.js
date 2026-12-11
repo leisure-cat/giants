@@ -13,7 +13,7 @@ const SILHOUETTES = 3;
 const FLOORS = DATA.floors.map(f => ({ ...f, row: f.soon ? Array.from({ length: SILHOUETTES }, (_, k) => ({ silhouette: true, k })) : f.people.map(id => PEOPLE.get(id)) }));
 const THEME_COLOR = { buffett: '#efe7d4', munger: '#17302a', jobs: '#000000', dark: '#1d1d20' };
 
-let floor = 0, idx = [], current = null, busy = false;
+let floor = 0, idx = [], current = null, busy = false, chatReady = false;
 FLOORS.forEach(f => idx.push(f.soon ? 1 : 0));
 try {
   const s = JSON.parse(localStorage.getItem('giants-pos') || 'null');
@@ -88,13 +88,16 @@ function caption() {
   if (p.silhouette) {
     html = `<h1 class="who">${t(`${f.zh}馆`, `The ${f.en} floor`)}</h1>
       <p class="meta">${t('这一层还在布展，巨人们即将入驻', 'This floor is still being installed')}</p>
-      <button class="enter" aria-disabled="true">${t('即将开放', 'Opening soon')}</button>`;
+      <div class="acts"><span class="act primary off">${t('即将开放', 'Opening soon')}</span></div>`;
   } else {
     html = `<h1 class="who">${t(esc(p.name.zh), esc(p.name.en))}</h1>
       <p class="meta"><b>${p.years}</b>${t(esc(p.role.zh), esc(p.role.en))}</p>
       ${p.quote ? `<blockquote><p>“${esc(p.quote.en)}”</p><p class="zh">${esc(p.quote.zh)}</p><cite>${t(esc(p.quote.src.zh), esc(p.quote.src.en))}</cite></blockquote>` : ''}
-      ${p.status === 'open' ? `<button class="enter" id="enter">${t(`进入${esc(p.name.zh.split('·').pop())}馆`, `Enter the ${esc(p.name.en.split(' ').pop())} hall`)}</button>`
-        : `<button class="enter" aria-disabled="true">${t('纪念馆即将开放', 'Hall opening soon')}</button>`}`;
+      <div class="acts">${p.status === 'open'
+        ? `<button class="act primary" id="enter">${t('查看生平', 'His life and letters')}</button>` +
+          (chatReady ? `<a class="act secondary" href="${p.talk}">${t('和他对话', 'Talk with him')}</a>`
+            : `<a class="act secondary pending" href="${p.talk}" title="">${t('对话即将接入', 'Conversation coming soon')}</a>`)
+        : `<span class="act primary off">${t('生平 · 即将开放', 'Life · opening soon')}</span><span class="act secondary off">${t('对话 · 即将开放', 'Talk · opening soon')}</span>`}</div>`;
   }
   return html;
 }
@@ -253,6 +256,7 @@ $('results').addEventListener('click', e => {
 });
 
 /* ---------- start ---------- */
+fetch('/api/status').then(r => r.json()).then(j => { chatReady = j.chat === true; if (chatReady) { $('capInner').innerHTML = caption(); $('enter')?.addEventListener('click', () => enter(FLOORS[floor].row[idx[floor]])); } }).catch(() => {});
 current = buildFloor(floor);
 $('stage').appendChild(current);
 show(true);

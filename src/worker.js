@@ -14,6 +14,8 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat' && req.method === 'POST') return chat(req, env);
+    // whether the conversation is connected, so pages can say "coming soon" instead of failing
+    if (url.pathname === '/api/status') return Response.json({ chat: !!env.DEEPSEEK_API_KEY }, { headers: { 'cache-control': 'no-store' } });
     return Response.json({ error: 'Not found' }, { status: 404 });
   }
 };

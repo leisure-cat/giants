@@ -189,3 +189,8 @@ h3{font:700 22px/1.3 var(--en),var(--zh)}
 }
 .more{margin:18px 0 0;height:40px;padding:0 18px;border:1px solid var(--navy);background:transparent;font:600 14px var(--ui);color:var(--navy);border-radius:3px}
 .more:hover{background:var(--navy);color:var(--paper)}
+
+.pending-note{margin:0;padding:14px clamp(14px,3vw,28px) 0;font:500 14.5px/1.6 var(--ui);color:var(--navy-2)}
+.pending-note::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:1px}
+.ask.pending textarea{background:var(--paper);cursor:not-allowed}
+.ask.pending button{background:var(--faint)}

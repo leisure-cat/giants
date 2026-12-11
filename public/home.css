@@ -136,9 +136,6 @@ html[data-room="munger"] .cap .who{font-weight:400}
 .cap blockquote p{font:italic 400 clamp(14.5px,1.4vw,17px)/1.45 "Old Standard TT",serif}
 .cap blockquote .zh{font:400 13px/1.6 var(--zh);font-style:normal;color:var(--soft);margin-top:3px}
 .cap blockquote cite{display:block;margin-top:3px;font:normal 500 11.5px var(--ui);color:var(--soft)}
-.enter{margin-top:12px;height:42px;padding:0 24px;border-radius:21px;background:var(--ink);color:var(--ground);font:700 14px var(--ui);letter-spacing:.08em;transition:background .7s,color .7s,translate .2s}
-.enter:hover{translate:0 -1px}
-.enter[aria-disabled="true"]{background:transparent;color:var(--soft);border:1px dashed var(--faint);cursor:default}
 html[data-room="buffett"] .cap{bottom:calc(env(safe-area-inset-bottom) + 44px)}
 .legal{position:fixed;z-index:15;right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 8px);font:400 10.5px/1.4 var(--ui);color:var(--soft);text-align:right;max-width:34vw}
 html[data-room="buffett"] .legal{bottom:40px;color:var(--soft)}
@@ -182,3 +179,24 @@ dialog .empty{padding:12px;color:var(--soft);font:14px var(--ui)}
   .giant.center .fig,.tape span,.lattice g,.room.jobs.on .omt{animation:none!important}
   .giant video{display:none}
 }
+
+/* the two ways in, dressed by the room: life (primary) and conversation (secondary) */
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:14px}
+.act{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;font:700 14px var(--ui);letter-spacing:.08em;text-decoration:none;color:var(--ink);transition:background .7s,color .7s,border-color .7s,translate .2s}
+.act:hover:not(.off){translate:0 -1px}
+.act.off{border:1px dashed var(--faint)!important;background:transparent!important;color:var(--soft)!important;cursor:default;font-weight:600}
+.act.pending{opacity:.78}
+.act.pending::before{content:"";width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--accent)}
+/* Buffett: set like a newspaper box ad */
+html[data-room="buffett"] .act{border-radius:0;font:700 15px "Old Standard TT",var(--zh);letter-spacing:.06em}
+html[data-room="buffett"] .act.primary{background:#1b2a4a;color:#efe7d4;box-shadow:inset 0 0 0 3px #1b2a4a,inset 0 0 0 4px #efe7d4}
+html[data-room="buffett"] .act.secondary{border:1px solid #1b2a4a;box-shadow:inset 0 -3px 0 #c4161c}
+/* Munger: engraved library plates */
+html[data-room="munger"] .act{border-radius:2px;font:400 17px "IM Fell English",var(--zh);letter-spacing:.04em}
+html[data-room="munger"] .act.primary{background:#e9dfc3;color:#17302a;box-shadow:inset 0 0 0 2px #e9dfc3,inset 0 0 0 3px #17302a}
+html[data-room="munger"] .act.secondary{border:1px solid #c9a45c;color:#e9dfc3;font-style:italic}
+/* Jobs: one white pill, one blue link */
+html[data-room="jobs"] .act{border-radius:980px;font:500 15px "Inter Tight",var(--ui);letter-spacing:0}
+html[data-room="jobs"] .act.primary{background:#f5f5f7;color:#000}
+html[data-room="jobs"] .act.secondary{color:#2997ff;padding:0 10px}
+html[data-room="dark"] .act{border-radius:22px}
