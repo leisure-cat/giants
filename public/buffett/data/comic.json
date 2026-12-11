@@ -115,8 +115,8 @@
       "en": "Omaha kids in the 1930s"
      },
      "caption": {
-      "zh": "那时孩子们想要的东西很简单。",
-      "en": "What the kids wanted was simple."
+      "zh": "那时他和伙伴们最想要这几样东西。",
+      "en": "What he and his friends wanted most."
      },
      "bubble": {
       "src": "2025-11-10",
@@ -567,8 +567,8 @@
       "en": "Charlie urges him to pay up for quality"
      },
      "caption": {
-      "zh": "他第一次为好生意付了高价。",
-      "en": "His first time paying up for quality."
+      "zh": "账面 800 万，他们付了 2500 万。",
+      "en": "$8 million of tangible assets, $25 million paid."
      },
      "bubble": {
       "src": "2014",
@@ -578,6 +578,10 @@
        50,
        8
       ]
+     },
+     "more": {
+      "zh": "1983 年的信里写道：蓝筹印花公司 1972 年初以 2500 万美元买下喜诗，当时喜诗的有形净资产约 800 万美元。",
+      "en": "The 1983 letter: Blue Chip Stamps bought See's early in 1972 for $25 million, when See's had about $8 million of net tangible assets."
      }
     },
     {
@@ -709,12 +713,12 @@
      "img": "/img/gen/comic/film/life-1991.webp",
      "shape": "spread",
      "alt": {
-      "zh": "他亲自出面向各方交代",
-      "en": "He answers for it in person"
+      "zh": "他为所罗门的事奔走",
+      "en": "He takes on the Salomon crisis"
      },
      "caption": {
-      "zh": "他亲自出面，向各方交代。",
-      "en": "He answers for it in person."
+      "zh": "他把精力从伯克希尔挪到了所罗门。",
+      "en": "He shifts his time from Berkshire to Salomon."
      }
     },
     {
@@ -939,8 +943,8 @@
       "en": "Writing the Thanksgiving letter by the window"
      },
      "caption": {
-      "zh": "感恩节前，他写下告别信。",
-      "en": "Before Thanksgiving, a farewell letter."
+      "zh": "感恩节前，他写信说要“安静下来”。",
+      "en": "Before Thanksgiving, he writes that he is going quiet."
      },
      "bubble": {
       "src": "2025-11-10",
