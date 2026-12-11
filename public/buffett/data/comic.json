@@ -409,7 +409,7 @@
    },
    "panels": [
     {
-     "img": "/img/gen/comic/mill-1.webp",
+     "img": "/img/gen/comic/film/mill-1.webp",
      "shape": "a",
      "alt": {
       "zh": "1962 年，他打电话买进伯克希尔股票",
@@ -430,7 +430,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/mill-2.webp",
+     "img": "/img/gen/comic/film/mill-2.webp",
      "shape": "b",
      "alt": {
       "zh": "他读着回购报价信，皱起眉头",
@@ -455,7 +455,7 @@
      }
     },
     {
-     "img": "/img/gen/life-1965.webp",
+     "img": "/img/gen/comic/film/life-1965.webp",
      "shape": "spread",
      "alt": {
       "zh": "1965 年，他站在纺织厂里",
@@ -476,7 +476,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/mill-4.webp",
+     "img": "/img/gen/comic/film/mill-4.webp",
      "shape": "tall",
      "alt": {
       "zh": "1985 年，纺织厂关门",
@@ -497,7 +497,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/mill-5.webp",
+     "img": "/img/gen/comic/film/mill-5.webp",
      "shape": "c",
      "alt": {
       "zh": "晚年的他在信里回顾这笔交易",
@@ -539,7 +539,106 @@
    "title": {
     "zh": "所罗门危机",
     "en": "The Salomon crisis"
-   }
+   },
+   "when": "1991",
+   "source": {
+    "key": "1991",
+    "zh": "1991、2010 致股东信",
+    "en": "1991 and 2010 letters"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/film/salomon-1.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "1991 年，华尔街一家投行爆出丑闻",
+      "en": "1991: scandal at a Wall Street bank"
+     },
+     "caption": {
+      "zh": "1991 年，所罗门公司陷入丑闻。",
+      "en": "1991: scandal engulfs Salomon."
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/salomon-2.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "他在董事会上临危受命",
+      "en": "He takes the chair at the board"
+     },
+     "caption": {
+      "zh": "8 月 18 日，他出任临时董事长。",
+      "en": "August 18: he becomes interim chairman."
+     },
+     "bubble": {
+      "src": "1991",
+      "en": "I put my mouth where our money was.",
+      "zh": "这一次，我是把嘴放到了我们的钱所在的地方。",
+      "at": [
+       4,
+       8
+      ]
+     },
+     "more": {
+      "zh": "他在 1989 年宣布买入可口可乐时说那是“把钱放在嘴说的地方”；接手所罗门则反过来，是把自己的名声押在伯克希尔的钱所在的地方。",
+      "en": "When Berkshire bought Coca-Cola in 1989 he called it putting his money where his mouth was; taking over Salomon was the reverse."
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/life-1991.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "他亲自出面向各方交代",
+      "en": "He answers for it in person"
+     },
+     "caption": {
+      "zh": "他亲自出面，向各方交代。",
+      "en": "He answers for it in person."
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/salomon-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "深夜，他写下给经理人的备忘录",
+      "en": "Late at night he writes a memo to managers"
+     },
+     "caption": {
+      "zh": "他一再告诫：名声一丝都不能赔。",
+      "en": "His rule: not a shred of reputation lost."
+     },
+     "bubble": {
+      "src": "2010",
+      "en": "we can't afford to lose reputation - even a shred of reputation.",
+      "zh": "我们赔不起名声，哪怕一丝一毫。",
+      "at": [
+       6,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/salomon-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "伯克希尔各家公司照常运转",
+      "en": "Berkshire's businesses keep running"
+     },
+     "caption": {
+      "zh": "伯克希尔照常运转，经理人靠得住。",
+      "en": "Berkshire runs on: its managers are that good."
+     },
+     "bubble": {
+      "src": "1991",
+      "en": "Berkshire's operating managers are so outstanding",
+      "zh": "伯克希尔的经理人们实在太出色了。",
+      "at": [
+       52,
+       8
+      ]
+     }
+    }
+   ]
   },
   {
    "no": 7,
