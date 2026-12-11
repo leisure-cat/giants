@@ -1,0 +1,34 @@
+{
+  "episodes": [
+    { "no": 1, "id": "boyhood", "cover": "/img/gen/life-1930s.webp", "title": { "zh": "少年生意经", "en": "A boy in business" } },
+    { "no": 2, "id": "graham", "cover": "/img/gen/life-1954.webp", "title": { "zh": "拜师格雷厄姆", "en": "Learning from Graham" } },
+    { "no": 3, "id": "geico", "cover": "/img/gen/life-1951.webp", "title": { "zh": "敲开 GEICO", "en": "Knocking on GEICO's door" }, "when": "1951",
+      "source": { "key": "2010", "zh": "2010 致股东信", "en": "2010 letter" },
+      "panels": [
+        { "img": "/img/gen/comic/geico-1.webp", "shape": "a", "alt": { "zh": "图书馆里，青年巴菲特翻着厚厚的名人录", "en": "Young Buffett leaning over a thick reference book in a library" },
+          "caption": { "zh": "图书馆里，他发现恩师是 GEICO 董事长。", "en": "In the library, he finds his teacher chairs GEICO." },
+          "bubble": { "en": "I knew nothing of insurance and had never heard of the company.", "zh": "我对保险一无所知，也从没听说过这家公司。", "at": [56, 10] },
+          "more": { "zh": "他去哥伦比亚大学读研究生，是因为偶像本·格雷厄姆在那里每周上一次课。他在《美国名人录》里查到，格雷厄姆是政府雇员保险公司（GEICO）的董事长。", "en": "He chose Columbia because his hero, Ben Graham, taught a weekly class there. Who's Who in America listed Graham as chairman of Government Employees Insurance Co., now GEICO." } },
+        { "img": "/img/gen/comic/geico-2.webp", "shape": "b", "alt": { "zh": "雪原上驶向华盛顿的早班火车", "en": "An early train crossing a snowy landscape toward Washington" },
+          "caption": { "zh": "下一个周六，他坐上去华盛顿的早班火车。", "en": "The next Saturday, he takes an early train to Washington." } },
+        { "img": "/img/gen/life-1951.webp", "shape": "spread", "alt": { "zh": "周六的公司总部大门紧锁，他在门外使劲敲门", "en": "He pounds on the locked door of the company headquarters on a Saturday" },
+          "caption": { "zh": "大楼关着门。他使劲敲门。", "en": "The building is closed. He pounds on the door." },
+          "bubble": { "en": "I then rather frantically started pounding on a door, until finally a janitor appeared.", "zh": "我近乎发疯地敲一扇门，直到终于来了一个门卫。", "at": [44, 12] } },
+        { "img": "/img/gen/comic/geico-4.webp", "shape": "tall", "alt": { "zh": "门卫拿着钥匙领他上楼", "en": "The janitor leads him up the stairs" },
+          "caption": { "zh": "门卫领他去找楼里唯一在的人。", "en": "The janitor takes him to the only person in." } },
+        { "img": "/img/gen/comic/geico-5.webp", "shape": "c", "alt": { "zh": "洛里默·戴维森比划着给他讲保险", "en": "Lorimer Davidson explaining insurance to him" },
+          "caption": { "zh": "洛里默·戴维森给他讲了四个小时。", "en": "Lorimer Davidson talks with him for four hours." },
+          "bubble": { "en": "That was my lucky moment.", "zh": "那是我的幸运时刻。", "at": [8, 14] },
+          "more": { "zh": "“戴维”给他上了一堂关于保险和 GEICO 的课，两人从此成了朋友。戴维后来当上了 GEICO 的 CEO。", "en": "\"Davy\" gave him an education about insurance and GEICO, and the two became friends. Davy later became GEICO's CEO." } },
+        { "img": "/img/gen/comic/geico-6.webp", "shape": "d", "alt": { "zh": "回到奥马哈，他在台灯下把积蓄推向一张股票凭证", "en": "Back in Omaha, he pushes his savings toward a stock certificate under a lamp" },
+          "caption": { "zh": "9,800 美元的 75% 买了 GEICO。", "en": "He puts 75% of his $9,800 into GEICO." },
+          "bubble": { "en": "Even so, I felt over-diversified.", "zh": "即便如此，我还觉得太分散了。", "at": [52, 8] },
+          "more": { "zh": "后话：GEICO 在 1970 年代中期陷入困境、股价跌去九成多时，伯克希尔买入约三分之一；1996 年初又买下其余一半。95 岁的戴维录了一段视频，最后开玩笑说：“下次来，沃伦，请先预约。”", "en": "Later: when GEICO's stock fell more than 95% in the mid-1970s, Berkshire bought about a third of it, and the remaining half in early 1996. Davy, at 95, made a video ending with: \"Next time, Warren, please make an appointment.\"" } }
+      ] },
+    { "no": 4, "id": "mill", "cover": "/img/gen/life-1965.webp", "title": { "zh": "买下纺织厂", "en": "Buying the mill" } },
+    { "no": 5, "id": "sees", "cover": "/img/gen/life-1972.webp", "title": { "zh": "喜诗与可口可乐", "en": "See's and Coca-Cola" } },
+    { "no": 6, "id": "salomon", "cover": "/img/gen/life-1991.webp", "title": { "zh": "所罗门危机", "en": "The Salomon crisis" } },
+    { "no": 7, "id": "charlie", "cover": "/img/gen/life-meeting.webp", "title": { "zh": "和芒格的六十年", "en": "Sixty years with Charlie" } },
+    { "no": 8, "id": "farewell", "cover": "/img/gen/life-2025.webp", "title": { "zh": "告别", "en": "Farewell" } }
+  ]
+}

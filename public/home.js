@@ -112,7 +112,6 @@ function show(first) {
   if (first || reduce) paint(); else { cap.classList.add('swap'); capTimer = setTimeout(paint, 260); }
   [...$('lift').children].forEach((b, k) => b.setAttribute('aria-current', k === floor));
   try { localStorage.setItem('giants-pos', JSON.stringify({ f: floor, i: idx[floor] })); } catch {}
-  liveVideo();
 }
 
 function goPerson(i) {
@@ -148,22 +147,6 @@ function parallax(x, y) {     // x, y in -1..1
 }
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') parallax(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
 addEventListener('deviceorientation', e => { if (e.gamma != null) parallax(Math.max(-1, Math.min(1, e.gamma / 25)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); });
-// a looping micro-motion clip replaces the still when one exists (people.json "video")
-function liveVideo() {
-  if (reduce) return;
-  current.querySelectorAll('.giant video').forEach(v => { if (!v.closest('.center')) v.pause(); });
-  const g = current.querySelector('.giant.center'), p = g && PEOPLE.get(g.dataset.id);
-  if (!p?.video) return;
-  let v = g.querySelector('video');
-  if (!v) {
-    v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: p.video });
-    v.setAttribute('aria-hidden', 'true');
-    v.addEventListener('playing', () => v.classList.add('ready'), { once: true });
-    g.querySelector('.fig').appendChild(v);
-  }
-  v.play().catch(() => {});
-}
-
 /* ---------- input: wheel, drag/swipe, keys, taps ---------- */
 const hint = () => $('hint').classList.add('gone');
 let wheel = { x: 0, y: 0, at: 0 };

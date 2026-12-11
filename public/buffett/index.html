@@ -36,16 +36,22 @@
 </header>
 
 <main>
-<section class="masthead" aria-labelledby="name">
-  <p class="dateline"><span>Omaha, Nebraska</span><span>1930 – 2026</span></p>
-  <h1 id="name">Warren E. Buffett</h1>
-  <p class="zh-name">沃伦·巴菲特</p>
-  <p class="memoriam">
-    <span class="i18n" lang="zh-CN">2026 年 12 月 1 日辞世，享年 96 岁。从 1965 年起，他执掌伯克希尔·哈撒韦，一年写一封信给股东，写了六十年。</span>
-    <span class="i18n" lang="en">He died on December 1, 2026, at 96. From 1965 he ran Berkshire Hathaway and wrote to its owners once a year, for sixty years.</span>
-    <a href="https://www.berkshirehathaway.com/dec0126.pdf"><span class="i18n" lang="zh-CN">伯克希尔公告</span><span class="i18n" lang="en">Berkshire's announcement</span></a>
-  </p>
+<section class="hero" aria-labelledby="name">
+  <div class="hero-art" aria-hidden="true"><img src="/img/gen/hall-hero.webp" alt="" fetchpriority="high"></div>
+  <div class="hero-text">
+    <p class="dateline"><span>Omaha, Nebraska</span><span>1930 – 2026</span></p>
+    <h1 id="name">Warren E. Buffett</h1>
+    <p class="zh-name">沃伦·巴菲特</p>
+    <p class="memoriam">
+      <span class="i18n" lang="zh-CN">2026 年 12 月 1 日辞世，享年 96 岁。从 1965 年起，他执掌伯克希尔·哈撒韦，一年写一封信给股东，写了六十年。</span>
+      <span class="i18n" lang="en">He died on December 1, 2026, at 96. From 1965 he ran Berkshire Hathaway and wrote to its owners once a year, for sixty years.</span>
+      <a href="https://www.berkshirehathaway.com/dec0126.pdf"><span class="i18n" lang="zh-CN">伯克希尔公告</span><span class="i18n" lang="en">Berkshire's announcement</span></a>
+    </p>
+    <p class="hero-acts"><a class="act primary" href="#life"><span class="i18n" lang="zh-CN">看他的一生</span><span class="i18n" lang="en">Walk through his life</span></a><a class="act secondary" href="/buffett/talk/"><span class="i18n" lang="zh-CN">和他对话</span><span class="i18n" lang="en">Talk with him</span></a></p>
+  </div>
+  <p class="ai-note"><span class="i18n" lang="zh-CN">AI 生成插画</span><span class="i18n" lang="en">AI-generated illustration</span></p>
 </section>
+<div class="tape" aria-hidden="true"><span id="tape"></span></div>
 
 <section id="scroll" class="scroll-sec" aria-labelledby="scrollTitle">
   <div class="sec-head">
@@ -96,9 +102,16 @@
 <section id="life" class="life-sec" aria-labelledby="lifeTitle">
   <div class="sec-head">
     <h2 id="lifeTitle"><span class="i18n" lang="zh-CN">生平</span><span class="i18n" lang="en">A life</span></h2>
-    <p class="lede"><span class="i18n" lang="zh-CN">每个节点都注明了依据，绝大多数出自他自己的信和伯克希尔的公告。</span><span class="i18n" lang="en">Each entry cites its source, mostly his own letters and Berkshire's releases.</span></p>
+    <p class="lede"><span class="i18n" lang="zh-CN">往下滚动，走过他的九十六年。每一幕都注明了依据，绝大多数出自他自己的信和伯克希尔的公告；插画是 AI 按史实绘制的场景，不是照片。</span><span class="i18n" lang="en">Scroll through ninety-six years. Each scene cites its source, mostly his own letters and Berkshire's releases; the paintings are AI illustrations of documented moments, not photographs.</span></p>
   </div>
-  <ol class="timeline" id="timeline"></ol>
+  <div class="story" id="story">
+    <div class="story-stage" aria-hidden="true"><div class="story-frames" id="frames"></div><div class="story-year" id="storyYear"></div></div>
+    <div class="story-steps" id="steps"></div>
+  </div>
+  <details class="all-dates">
+    <summary><span class="i18n" lang="zh-CN">完整年表</span><span class="i18n" lang="en">Full chronology</span></summary>
+    <ol class="timeline" id="timeline"></ol>
+  </details>
 </section>
 
 <section id="chat" class="chat-sec" aria-labelledby="chatTitle">

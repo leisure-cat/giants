@@ -208,7 +208,49 @@ openLetter('2024', false);
   });
 }
 
-/* ---------- life ---------- */
+/* ---------- life: a scroll-driven story of painted scenes ---------- */
+{
+  const scenes = LIFE.events.filter(e => e.scene);
+  $('frames').innerHTML = scenes.map((e, k) => `<img data-k="${k}" src="${e.scene}" alt="" ${k ? 'loading="lazy"' : ''} decoding="async">`).join('');
+  $('steps').innerHTML = scenes.map((e, k) => `<article class="step" data-k="${k}">
+      <div class="card"><time datetime="${e.date}">${e.date.replace(/-/g, '.')}</time>
+        <p class="what">${t(esc(e.zh), esc(e.en))}</p>
+        ${e.scene_note ? `<p class="note-s">${t(esc(e.scene_note.zh), esc(e.scene_note.en))}</p>` : ''}
+        <p class="tsrc"><a href="${e.source.url}" target="_blank" rel="noopener">${t(esc(e.source.zh), esc(e.source.en))}</a>${askBtn(e.ask)}</p></div>
+    </article>`).join('');
+  const frames = [...$('frames').children], steps = [...$('steps').children];
+  let active = -1;
+  const setActive = k => {
+    if (k === active) return;
+    active = k;
+    frames.forEach((f, i) => f.classList.toggle('on', i === k));
+    $('storyYear').textContent = scenes[k].date.slice(0, 4);
+  };
+  setActive(0);
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setActive(+en.target.dataset.k); }), { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(s => io.observe(s));
+  // the camera pushes in on the active scene as you scroll through its step
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const push = () => {
+      ticking = false;
+      const st = steps[active], f = frames[active];
+      if (!st || !f) return;
+      const r = st.getBoundingClientRect(), k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+      f.style.transform = `scale(${(1.14 - .12 * k).toFixed(4)}) translateY(${((.5 - k) * 3).toFixed(2)}%)`;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(push); } }, { passive: true });
+  }
+}
+
+/* ---------- the ticker tape under the masthead, as on the home page ---------- */
+{
+  const f = v => `<span class="${v < 0 ? 'dn' : 'up'}">${v < 0 ? '▼' : '▲'}${Math.abs(v).toFixed(1)}%</span>`;
+  const row = PERF.years.map(y => `<em><b>${y.y}</b>BRK ${f(y.mkt)} · S&amp;P ${f(y.sp)}</em>`).join('');
+  $('tape').innerHTML = row + row;
+}
+
+/* ---------- full chronology ---------- */
 $('timeline').innerHTML = LIFE.events.map(ev => `<li>
   <time datetime="${ev.date}">${ev.date.replace(/-/g, '.')}</time>
   <div><p>${t(esc(ev.zh), esc(ev.en))}</p>

@@ -14,13 +14,13 @@
 <style>
 /* The talk page: one table in the newsroom. He stands at the left, the conversation runs down the right. */
 .talk{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
-.talk .him{position:sticky;top:70px;margin:0;text-align:center}
-.talk .him img{width:100%;max-height:calc(100vh - 140px);object-fit:contain;filter:drop-shadow(0 22px 30px rgba(27,42,74,.25))}
-.talk .him p{font:400 12px var(--ui);color:var(--muted)}
+.talk .portrait{position:sticky;top:70px;margin:0;text-align:center}
+.talk .portrait img{width:100%;max-height:calc(100vh - 140px);object-fit:contain;filter:drop-shadow(0 22px 30px rgba(27,42,74,.25))}
+.talk .portrait p{font:400 12px var(--ui);color:var(--muted)}
 .talk h1{margin:6px 0 0;font:700 clamp(34px,5vw,58px)/1 var(--en);letter-spacing:-.01em}
 html[lang="zh-CN"] .talk h1{font-family:var(--zh);font-weight:900}
 .talk .chat-box{margin-top:22px}
-@media (max-width:760px){.talk{grid-template-columns:1fr;gap:8px}.talk .him{position:static}.talk .him img{max-height:34vh}}
+@media (max-width:760px){.talk{grid-template-columns:1fr;gap:8px}.talk .portrait{position:static}.talk .portrait img{max-height:34vh}}
 </style>
 </head>
 <body data-zh-doc="和巴菲特聊聊 · Giants" data-en-doc="Talk with Warren Buffett · Giants">
@@ -30,7 +30,7 @@ html[lang="zh-CN"] .talk h1{font-family:var(--zh);font-weight:900}
   <div class="bar-tools"><button id="lang" data-zh-label="Switch to English" data-en-label="切换到中文"><span class="i18n" lang="zh-CN">EN</span><span class="i18n" lang="en">中文</span></button></div>
 </header>
 <main class="talk">
-  <figure class="him">
+  <figure class="portrait">
     <img src="/img/people/buffett.webp" alt="沃伦·巴菲特（AI 生成插画） / Warren Buffett (AI illustration)">
     <p><span class="i18n" lang="zh-CN">AI 生成插画</span><span class="i18n" lang="en">AI-generated illustration</span></p>
   </figure>

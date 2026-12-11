@@ -3,6 +3,12 @@
 import { t, esc } from '../assets/lang.js';
 const $ = id => document.getElementById(id);
 
+// the passage with the quoted words highlighted (exact match only)
+function markQuote(ctx, q) {
+  const i = ctx.indexOf(q);
+  return i < 0 ? esc(ctx) : esc(ctx.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(ctx.slice(i + q.length));
+}
+
 export async function initChat() {
   const STARTERS = [
     { zh: '普通人该怎么开始投资？', en: 'How should an ordinary person start investing?' },
@@ -32,11 +38,16 @@ export async function initChat() {
     d.innerHTML = res.parts.map(p => p.t === 'quote'
       ? `<figure class="said"><blockquote lang="en">${esc(p.en)}</blockquote>${p.zh ? `<p class="tr">${esc(p.zh)}</p>` : ''}
           <details><summary>${t('原话', 'His words')} · ${esc(p.title.split(' / ')[lang() === 'en' ? 1 : 0] || p.title)} <span class="open">${t('查看上下文', 'show context')}</span></summary>
-            <p class="ctx" lang="en">${esc(p.context)}</p>
+            <p class="ctx" lang="en">${markQuote(p.context, p.en)}</p>
             <a href="${p.url}" target="_blank" rel="noopener">${t('在伯克希尔官网打开原信', 'Open the original on berkshirehathaway.com')}</a></details></figure>`
       : `<p class="infer">${esc(p.text)}</p>`).join('') +
       `<p class="legend-mini">${t('虚线部分为按他思路的推断，不是原话', 'Dashed text is inference, not his words')}</p>` +
       (res.dropped ? `<p class="dropped">${t(`有 ${res.dropped} 条引文没能在原信里逐字找到，已经删去。`, `${res.dropped} quotation(s) could not be found word for word in the letters and were removed.`)}</p>` : '');
+    // opening the context scrolls it to the quoted words
+    d.querySelectorAll('.said details').forEach(det => det.addEventListener('toggle', () => {
+      const m = det.querySelector('mark'), box = det.querySelector('.ctx');
+      if (det.open && m) box.scrollTop = m.offsetTop - box.offsetTop - 24;
+    }));
     $('log').appendChild(d);
     return d;
   }

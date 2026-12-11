@@ -105,9 +105,7 @@ header > .chip{justify-self:start}
 .giant{position:absolute;left:50%;bottom:var(--floorline);width:var(--gw);height:var(--gh);margin-left:calc(var(--gw) / -2);
   transition:transform .85s var(--ease),filter .85s var(--ease),opacity .6s,bottom .6s var(--ease),height .6s var(--ease),width .6s var(--ease),margin .6s var(--ease);transform-origin:50% 100%;cursor:pointer}
 .giant .fig{position:absolute;inset:0;transform-origin:50% 100%}
-.giant img,.giant video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
-.giant video{opacity:0;transition:opacity .8s}
-.giant.center video.ready{opacity:1}
+.giant img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
 .giant::after{content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:32px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.34),transparent 70%);z-index:-1}
 html[data-room="jobs"] .giant::after{background:radial-gradient(ellipse,rgba(255,255,255,.1),transparent 70%)}
 .giant.center .fig{animation:breathe 5.5s ease-in-out infinite}
@@ -177,7 +175,6 @@ dialog .empty{padding:12px;color:var(--soft);font:14px var(--ui)}
 @media (prefers-reduced-motion:reduce){
   .room,.floor,.giant,.cap .fade,.flood,html,body{transition:none!important}
   .giant.center .fig,.tape span,.lattice g,.room.jobs.on .omt{animation:none!important}
-  .giant video{display:none}
 }
 
 /* the two ways in, dressed by the room: life (primary) and conversation (secondary) */
