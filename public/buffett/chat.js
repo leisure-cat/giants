@@ -69,7 +69,7 @@ export async function initChat() {
       wait.remove();
       if (!r.ok) throw res.error || { zh: '出了点问题，请稍后再试。', en: 'Something went wrong. Please try again.' };
       const el = renderAnswer(res);
-      history.push({ role: 'assistant', content: res.parts.map(p => p.t === 'quote' ? `"${p.en}"` : p.text).join('\n') });
+      history.push({ role: 'assistant', content: JSON.stringify({ parts: res.parts.map(p => p.t === 'quote' ? { t: 'quote', id: `${p.src}`, en: p.en } : { t: 'infer', text: p.text }) }) });
       el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } catch (err) {
       wait.remove();

@@ -5,6 +5,7 @@ import BUFFETT from './corpus/buffett.json';
 import { search } from './search.js';
 import { PERSONAS } from './personas.js';
 import { verify } from './verify.js';
+import { asJsonTurn } from './history.js';
 
 const CORPORA = { buffett: BUFFETT };
 const MODEL = 'deepseek-flash';          // same model and endpoint as the tabletop site's /api/pick
@@ -32,7 +33,7 @@ async function chat(req, env) {
   const lang = body.lang === 'en' ? 'en' : 'zh';
   const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-8)
     .filter(m => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string')
-    .map(m => ({ role: m.role, content: m.content.slice(0, 1200) }));
+    .map(m => ({ role: m.role, content: m.role === 'assistant' ? asJsonTurn(m.content) : m.content.slice(0, 1200) }));
   const question = msgs.at(-1);
   if (!question || question.role !== 'user' || !question.content.trim() || question.content.length > 600)
     return fail(400, '先写下你的问题（600 字以内）。', 'Write your question first (600 characters max).');
@@ -72,8 +73,9 @@ async function deepseek(env, messages, maxTokens, timeoutMs) {
     body: JSON.stringify({ model: MODEL, messages, max_tokens: maxTokens, temperature: 0.5, thinking: { type: 'disabled' }, response_format: { type: 'json_object' } })
   });
   if (!r.ok) throw new Error(`DeepSeek HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
-  const text = (await r.json()).choices?.[0]?.message?.content || '';
+  const choice = (await r.json()).choices?.[0];
+  const text = choice?.message?.content || '';
   const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('DeepSeek returned no JSON: ' + text.slice(0, 200));
+  if (!m) throw new Error(`DeepSeek returned no JSON (finish_reason ${choice?.finish_reason}): ${text.slice(0, 200)}`);
   return JSON.parse(m[0]);
 }

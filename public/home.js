@@ -1,6 +1,7 @@
 // Home: a building of giants. Up/down changes floor (field), left/right changes person,
 // and the person in the centre takes over the room.
 import { initLang, t, esc } from './assets/lang.js';
+import { createRig } from './assets/rig.js';
 
 initLang(document.getElementById('lang'));
 const $ = id => document.getElementById(id);
@@ -112,6 +113,7 @@ function show(first) {
   if (first || reduce) paint(); else { cap.classList.add('swap'); capTimer = setTimeout(paint, 260); }
   [...$('lift').children].forEach((b, k) => b.setAttribute('aria-current', k === floor));
   try { localStorage.setItem('giants-pos', JSON.stringify({ f: floor, i: idx[floor] })); } catch {}
+  wakeRig();
 }
 
 function goPerson(i) {
@@ -140,6 +142,7 @@ function goFloor(k, then) {
 // pointer / gyro parallax: the figure leans one way, the wall-sized name drifts the other
 function parallax(x, y) {     // x, y in -1..1
   if (reduce) return;
+  rigs.get(current?.querySelector('.giant.center')?.dataset.id)?.look(x, y);
   const fig = current?.querySelector('.giant.center .fig');
   if (fig) { fig.style.setProperty('--px', (x * 10).toFixed(1) + 'px'); fig.style.setProperty('--py', (y * 6).toFixed(1) + 'px'); }
   const mark = rooms.get(roomNow)?.querySelector('.mark');
@@ -147,6 +150,24 @@ function parallax(x, y) {     // x, y in -1..1
 }
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') parallax(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
 addEventListener('deviceorientation', e => { if (e.gamma != null) parallax(Math.max(-1, Math.min(1, e.gamma / 25)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); });
+// the centre giant becomes a living portrait (rig in people.json); everyone else holds still
+const rigs = new Map(), rigging = new Set();
+function wakeRig() {
+  rigs.forEach(r => r.pause(true));
+  if (reduce) return;
+  const g = current?.querySelector('.giant.center'), p = g && PEOPLE.get(g.dataset.id);
+  if (!p?.rig) return;
+  const key = p.id;
+  if (rigs.has(key) && g.querySelector('canvas.rig')) { rigs.get(key).pause(false); return; }
+  if (rigging.has(key)) return;
+  rigs.get(key)?.destroy(); rigs.delete(key);   // the floor was rebuilt: the old canvas went with it
+  rigging.add(key);
+  createRig(g.querySelector('.fig'), p.portrait, p.rig, { imgW: p.rig.size[0], imgH: p.rig.size[1] })
+    .then(r => { rigs.set(key, r); if (!g.classList.contains('center')) r.pause(true); })
+    .catch(e => console.warn('living portrait unavailable, keeping the still', e))
+    .finally(() => rigging.delete(key));
+}
+
 /* ---------- input: wheel, drag/swipe, keys, taps ---------- */
 const hint = () => $('hint').classList.add('gone');
 let wheel = { x: 0, y: 0, at: 0 };
