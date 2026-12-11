@@ -530,7 +530,128 @@
    "title": {
     "zh": "喜诗与可口可乐",
     "en": "See's and Coca-Cola"
-   }
+   },
+   "when": "1972–1988",
+   "source": {
+    "key": "1989",
+    "zh": "1988、1989、1991、2007、2014 致股东信",
+    "en": "1988, 1989, 1991, 2007 and 2014 letters"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/film/life-1972.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "1972 年，他在糖果店里",
+      "en": "1972: in the candy shop"
+     },
+     "caption": {
+      "zh": "1972 年，买下喜诗糖果。",
+      "en": "1972: buying See's Candies."
+     },
+     "bubble": {
+      "src": "2007",
+      "en": "We bought See's for $25 million when its sales were $30 million and pre-tax earnings were less than $5 million.",
+      "zh": "我们花 2500 万美元买下喜诗，那时它年销售额 3000 万美元，税前利润不到 500 万。",
+      "at": [
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/sees-2.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "芒格劝他为好生意多付一点",
+      "en": "Charlie urges him to pay up for quality"
+     },
+     "caption": {
+      "zh": "他第一次为好生意付了高价。",
+      "en": "His first time paying up for quality."
+     },
+     "bubble": {
+      "src": "2014",
+      "en": "I gained a business education about the value of powerful brands",
+      "zh": "我上了一堂关于强大品牌价值的商业课。",
+      "at": [
+       50,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/sees-3.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "1988 年夏天，他盯着手里的汽水",
+      "en": "Summer 1988: staring at the can in his hand"
+     },
+     "caption": {
+      "zh": "1988 年夏天，他终于买进可口可乐。",
+      "en": "Summer 1988: he finally buys Coca-Cola."
+     },
+     "bubble": {
+      "src": "1989",
+      "en": "Only in the summer of 1988 did my brain finally establish contact with my eyes.",
+      "zh": "直到 1988 年夏天，我的大脑才终于和眼睛接上了线。",
+      "at": [
+       50,
+       8
+      ]
+     },
+     "more": {
+      "zh": "他在 1989 年的信里自嘲：自己从小卖可乐，却等了 52 年才买它的股票。",
+      "en": "In the 1989 letter he jokes that he sold Coke as a boy but waited 52 years to buy the stock."
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/sees-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "他每天喝好几罐樱桃汽水",
+      "en": "He drinks several cans a day"
+     },
+     "caption": {
+      "zh": "他自己每天喝五罐樱桃可乐。",
+      "en": "He drinks five Cherry Cokes a day."
+     },
+     "bubble": {
+      "src": "1991",
+      "en": "a happy consumer of five cans of Cherry Coke daily",
+      "zh": "一个每天快乐地喝五罐樱桃可乐的消费者。",
+      "at": [
+       6,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/sees-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "一拿就是几十年",
+      "en": "Held for decades"
+     },
+     "caption": {
+      "zh": "这一拿，就是几十年。",
+      "en": "He held it for decades."
+     },
+     "bubble": {
+      "src": "1988",
+      "en": "our favorite holding period is forever.",
+      "zh": "我们最喜欢的持有期是永远。",
+      "at": [
+       50,
+       8
+      ]
+     },
+     "more": {
+      "zh": "原句前半是：当我们持有的是由杰出管理层经营的杰出企业时。",
+      "en": "The full sentence starts: when we own portions of outstanding businesses with outstanding managements."
+     }
+    }
+   ]
   },
   {
    "no": 6,
@@ -647,7 +768,128 @@
    "title": {
     "zh": "和芒格的六十年",
     "en": "Sixty years with Charlie"
-   }
+   },
+   "when": "1959–2023",
+   "source": {
+    "key": "2014",
+    "zh": "2014、2023 致股东信与 2025-11-10 感恩节信",
+    "en": "2014 and 2023 letters, Thanksgiving letter 2025-11-10"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/film/charlie-1.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "1959 年，他和芒格第一次见面",
+      "en": "1959: first meeting with Charlie"
+     },
+     "caption": {
+      "zh": "1959 年，经人介绍，他认识了芒格。",
+      "en": "1959: he is introduced to Charlie Munger."
+     },
+     "bubble": {
+      "src": "2014",
+      "en": "The Omaha doctor who introduced us predicted that we would hit it off - and we did.",
+      "zh": "介绍我们认识的那位奥马哈医生预言我们会一见如故——果然如此。",
+      "at": [
+       50,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/charlie-2.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "芒格对他直言",
+      "en": "Charlie tells him straight"
+     },
+     "caption": {
+      "zh": "芒格直言：别再买伯克希尔这种公司。",
+      "en": "Charlie: never buy another Berkshire."
+     },
+     "bubble": {
+      "src": "2023",
+      "en": "Warren, forget about ever buying another company like Berkshire.",
+      "zh": "沃伦，别再想着买伯克希尔这样的公司了。",
+      "at": [
+       4,
+       8
+      ],
+      "who": [
+       "芒格",
+       "Charlie"
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/life-meeting.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "两人并肩坐在股东大会台上",
+      "en": "Side by side at the annual meeting"
+     },
+     "caption": {
+      "zh": "几十年里，他们并肩坐在股东大会台上。",
+      "en": "For decades they sat side by side on stage."
+     },
+     "bubble": {
+      "src": "2014",
+      "en": "Warren, think it over and you'll agree with me because you're smart and I'm right.",
+      "zh": "沃伦，你好好想想就会同意我，因为你聪明，而我是对的。",
+      "at": [
+       4,
+       8
+      ],
+      "who": [
+       "芒格",
+       "Charlie"
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/charlie-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "2023 年，芒格的空椅子",
+      "en": "2023: Charlie's empty chair"
+     },
+     "caption": {
+      "zh": "2023 年 11 月 28 日，芒格去世。",
+      "en": "November 28, 2023: Charlie dies."
+     },
+     "bubble": {
+      "src": "2023",
+      "en": "In reality, Charlie was the \"architect\" of the present Berkshire",
+      "zh": "实际上，查理是今天这个伯克希尔的“建筑师”。",
+      "at": [
+       6,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/charlie-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "他看着两人的旧照片",
+      "en": "He looks at an old photo of the two of them"
+     },
+     "caption": {
+      "zh": "六十四年的老朋友。",
+      "en": "Friends for sixty-four years."
+     },
+     "bubble": {
+      "src": "2025-11-10",
+      "en": "Charlie Munger, my best pal for 64 years.",
+      "zh": "查理·芒格，我六十四年的最好朋友。",
+      "at": [
+       50,
+       8
+      ]
+     }
+    }
+   ]
   },
   {
    "no": 8,
