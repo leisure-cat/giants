@@ -208,39 +208,42 @@ openLetter('2024', false);
   });
 }
 
-/* ---------- life: a scroll-driven story of painted scenes ---------- */
+/* ---------- life as a comic: episodes of painted panels, one line each, real words in the bubbles ---------- */
 {
-  const scenes = LIFE.events.filter(e => e.scene);
-  $('frames').innerHTML = scenes.map((e, k) => `<img data-k="${k}" src="${e.scene}" alt="" ${k ? 'loading="lazy"' : ''} decoding="async">`).join('');
-  $('steps').innerHTML = scenes.map((e, k) => `<article class="step" data-k="${k}">
-      <div class="card"><time datetime="${e.date}">${e.date.replace(/-/g, '.')}</time>
-        <p class="what">${t(esc(e.zh), esc(e.en))}</p>
-        ${e.scene_note ? `<p class="note-s">${t(esc(e.scene_note.zh), esc(e.scene_note.en))}</p>` : ''}
-        <p class="tsrc"><a href="${e.source.url}" target="_blank" rel="noopener">${t(esc(e.source.zh), esc(e.source.en))}</a>${askBtn(e.ask)}</p></div>
-    </article>`).join('');
-  const frames = [...$('frames').children], steps = [...$('steps').children];
-  let active = -1;
-  const setActive = k => {
-    if (k === active) return;
-    active = k;
-    frames.forEach((f, i) => f.classList.toggle('on', i === k));
-    $('storyYear').textContent = scenes[k].date.slice(0, 4);
+  const COMIC = await fetch('data/comic.json').then(r => r.json());
+  const ready = COMIC.episodes.filter(e => e.panels);
+  let current = ready[0].id;
+  const drawToc = () => {
+    $('eps').innerHTML = COMIC.episodes.map(e => `<button type="button" class="ep${e.panels ? '' : ' wip'}" data-ep="${e.id}" aria-pressed="${e.id === current}" ${e.panels ? '' : 'aria-disabled="true"'}>
+      <img src="${e.cover}" alt="" loading="lazy"><span class="no">${t(`第 ${e.no} 话`, `Part ${e.no}`)}</span><span class="tt">${t(e.title.zh, e.title.en)}</span>${e.panels ? '' : `<span class="soon">${t('绘制中', 'In progress')}</span>`}</button>`).join('');
   };
-  setActive(0);
-  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setActive(+en.target.dataset.k); }), { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(s => io.observe(s));
-  // the camera pushes in on the active scene as you scroll through its step
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    const push = () => {
-      ticking = false;
-      const st = steps[active], f = frames[active];
-      if (!st || !f) return;
-      const r = st.getBoundingClientRect(), k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
-      f.style.transform = `scale(${(1.14 - .12 * k).toFixed(4)}) translateY(${((.5 - k) * 3).toFixed(2)}%)`;
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(push); } }, { passive: true });
-  }
+  const panel = (p, k, ep) => `<figure class="panel shape-${p.shape}" style="--d:${k}">
+      <img src="${p.img}" alt="${esc(p.alt.zh)} / ${esc(p.alt.en)}" loading="lazy" decoding="async">
+      <figcaption class="narr">${t(esc(p.caption.zh), esc(p.caption.en))}</figcaption>
+      ${p.bubble ? `<button type="button" class="bubble" style="left:${p.bubble.at[0]}%;top:${p.bubble.at[1]}%" aria-expanded="false">
+        <span class="b-en" lang="en">${esc(p.bubble.en)}</span><span class="b-zh i18n" lang="zh-CN">${esc(p.bubble.zh)}</span></button>` : ''}
+      ${p.bubble || p.more ? `<button type="button" class="more-btn" aria-expanded="false">${t('出处与细节', 'Source & more')}</button>
+      <div class="pnote" hidden>${p.bubble ? `<p class="src-line">${t('原话出自', 'His words, from')} <a href="${LETTER.get(ep.source.key).url}" target="_blank" rel="noopener">${t(ep.source.zh, ep.source.en)}</a></p>` : ''}${p.more ? `<p>${t(esc(p.more.zh), esc(p.more.en))}</p>` : ''}</div>` : ''}
+    </figure>`;
+  const draw = () => {
+    const ep = COMIC.episodes.find(e => e.id === current);
+    $('comic').innerHTML = `<header class="ep-head"><span class="no">${t(`第 ${ep.no} 话`, `Part ${ep.no}`)}</span><h3>${t(ep.title.zh, ep.title.en)}</h3><span class="when">${ep.when}</span></header>
+      <div class="page">${ep.panels.map((p, k) => panel(p, k, ep)).join('')}</div>
+      <footer class="ep-foot"><a href="${LETTER.get(ep.source.key).url}" target="_blank" rel="noopener">${t(`依据：${ep.source.zh}`, `Source: ${ep.source.en}`)}</a>${askBtn({ zh: `讲讲${ep.title.zh}那段经历吧。`, en: `Tell me about ${ep.title.en.toLowerCase()}.` })}</footer>`;
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    $('comic').querySelectorAll('.panel').forEach(f => io.observe(f));
+  };
+  drawToc(); draw();
+  $('eps').addEventListener('click', e => {
+    const b = e.target.closest('.ep'); if (!b || b.classList.contains('wip')) return;
+    current = b.dataset.ep; drawToc(); draw();
+  });
+  $('comic').addEventListener('click', e => {
+    const b = e.target.closest('.bubble,.more-btn'); if (!b) return;
+    const f = b.closest('.panel'), note = f.querySelector('.pnote'), open = note.hidden;
+    note.hidden = !open; f.classList.toggle('open', open);
+    f.querySelectorAll('.bubble,.more-btn').forEach(x => x.setAttribute('aria-expanded', open));
+  });
 }
 
 /* ---------- the ticker tape under the masthead, as on the home page ---------- */

@@ -36,7 +36,7 @@ export async function initChat() {
     const d = document.createElement('div');
     d.className = 'msg him';
     d.innerHTML = res.parts.map(p => p.t === 'quote'
-      ? `<figure class="said"><blockquote lang="en">${esc(p.en)}</blockquote>${p.zh ? `<p class="tr">${esc(p.zh)}</p>` : ''}
+      ? `<figure class="said"><blockquote lang="en">${esc(p.en)}</blockquote>${p.zh ? `<p class="tr i18n" lang="zh-CN">${esc(p.zh)}</p>` : ''}
           <details><summary>${t('原话', 'His words')} · ${esc(p.title.split(' / ')[lang() === 'en' ? 1 : 0] || p.title)} <span class="open">${t('查看上下文', 'show context')}</span></summary>
             <p class="ctx" lang="en">${markQuote(p.context, p.en)}</p>
             <a href="${p.url}" target="_blank" rel="noopener">${t('在伯克希尔官网打开原信', 'Open the original on berkshirehathaway.com')}</a></details></figure>`
