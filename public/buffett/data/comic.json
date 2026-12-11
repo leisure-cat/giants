@@ -898,7 +898,119 @@
    "title": {
     "zh": "告别",
     "en": "Farewell"
-   }
+   },
+   "when": "2025–2026",
+   "source": {
+    "key": "2025-11-10",
+    "zh": "2025-11-10 感恩节信与伯克希尔公告",
+    "en": "Thanksgiving letter 2025-11-10 and Berkshire releases"
+   },
+   "panels": [
+    {
+     "img": "/img/gen/comic/film/farewell-1.webp",
+     "shape": "a",
+     "alt": {
+      "zh": "2025 年股东大会上，他宣布接班人",
+      "en": "May 2025: naming his successor"
+     },
+     "caption": {
+      "zh": "2025 年 5 月，他宣布阿贝尔接任 CEO。",
+      "en": "May 2025: Greg Abel will be CEO."
+     },
+     "bubble": {
+      "src": "2025-11-10",
+      "en": "Greg Abel will become the boss at yearend.",
+      "zh": "格雷格·阿贝尔年底就要当老板了。",
+      "at": [
+       50,
+       8
+      ]
+     },
+     "more": {
+      "zh": "次日董事会一致通过：阿贝尔于 2026 年 1 月 1 日起出任 CEO。",
+      "en": "The board agreed the next day: Abel became CEO on January 1, 2026."
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/life-2025.webp",
+     "shape": "spread",
+     "alt": {
+      "zh": "他在窗边写感恩节信",
+      "en": "Writing the Thanksgiving letter by the window"
+     },
+     "caption": {
+      "zh": "感恩节前，他写下告别信。",
+      "en": "Before Thanksgiving, a farewell letter."
+     },
+     "bubble": {
+      "src": "2025-11-10",
+      "en": "As the British would say, I'm \"going quiet.\"",
+      "zh": "用英国人的话说，我要“安静下来”了。",
+      "at": [
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/farewell-3.webp",
+     "shape": "b",
+     "alt": {
+      "zh": "他写下给所有人的建议",
+      "en": "He writes his advice to everyone"
+     },
+     "caption": {
+      "zh": "他留给所有人一条建议。",
+      "en": "One piece of advice for everyone."
+     },
+     "bubble": {
+      "src": "2025-11-10",
+      "en": "Decide what you would like your obituary to say and live the life to deserve it.",
+      "zh": "想好你希望讣告上写什么，然后过配得上它的一生。",
+      "at": [
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/farewell-4.webp",
+     "shape": "tall",
+     "alt": {
+      "zh": "善意",
+      "en": "Kindness"
+     },
+     "caption": {
+      "zh": "最后，他谈到善良。",
+      "en": "Finally, he talks about kindness."
+     },
+     "bubble": {
+      "src": "2025-11-10",
+      "en": "Kindness is costless but also priceless.",
+      "zh": "善意不花一分钱，却也无价。",
+      "at": [
+       6,
+       6
+      ]
+     }
+    },
+    {
+     "img": "/img/gen/comic/film/farewell-5.webp",
+     "shape": "c",
+     "alt": {
+      "zh": "空着的办公室",
+      "en": "The empty office"
+     },
+     "caption": {
+      "zh": "2026 年 12 月 1 日，他安详离世。",
+      "en": "December 1, 2026: he dies peacefully."
+     },
+     "more": {
+      "zh": "伯克希尔公告：他于 2026 年 12 月 1 日安详离世，享年 96 岁。",
+      "en": "Berkshire's release: he passed away peacefully on December 1, 2026, at the age of 96."
+     }
+    }
+   ]
   }
  ]
 }
