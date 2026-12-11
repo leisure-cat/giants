@@ -16,7 +16,7 @@
    },
    "panels": [
     {
-     "img": "/img/gen/comic/retro/boyhood-1.webp",
+     "img": "/img/gen/comic/film/boyhood-1.webp",
      "shape": "a",
      "alt": {
       "zh": "1930 年的奥马哈街头",
@@ -41,7 +41,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/life-1930s.webp",
+     "img": "/img/gen/comic/film/life-1930s.webp",
      "shape": "spread",
      "alt": {
       "zh": "少年在祖父的杂货店里帮忙",
@@ -62,7 +62,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/boyhood-3.webp",
+     "img": "/img/gen/comic/film/boyhood-3.webp",
      "shape": "b",
      "alt": {
       "zh": "六岁的他在杂货店买下六瓶汽水",
@@ -83,7 +83,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/boyhood-4.webp",
+     "img": "/img/gen/comic/film/boyhood-4.webp",
      "shape": "tall",
      "alt": {
       "zh": "他沿街挨家挨户卖汽水",
@@ -108,7 +108,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/boyhood-5.webp",
+     "img": "/img/gen/comic/film/boyhood-5.webp",
      "shape": "c",
      "alt": {
       "zh": "1930 年代的奥马哈孩子们",
@@ -146,7 +146,7 @@
    },
    "panels": [
     {
-     "img": "/img/gen/comic/retro/graham-1.webp",
+     "img": "/img/gen/comic/film/graham-1.webp",
      "shape": "a",
      "alt": {
       "zh": "十九岁的他在灯下读书",
@@ -167,7 +167,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/graham-2.webp",
+     "img": "/img/gen/comic/film/graham-2.webp",
      "shape": "b",
      "alt": {
       "zh": "哥大课堂上，他坐在第一排",
@@ -192,7 +192,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/life-1954.webp",
+     "img": "/img/gen/comic/film/life-1954.webp",
      "shape": "spread",
      "alt": {
       "zh": "1954 年，他在格雷厄姆身边工作",
@@ -213,7 +213,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/graham-4.webp",
+     "img": "/img/gen/comic/film/graham-4.webp",
      "shape": "tall",
      "alt": {
       "zh": "格雷厄姆讲“市场先生”",
@@ -234,7 +234,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/graham-5.webp",
+     "img": "/img/gen/comic/film/graham-5.webp",
      "shape": "c",
      "alt": {
       "zh": "他对照着报价和账本",
@@ -276,7 +276,7 @@
    },
    "panels": [
     {
-     "img": "/img/gen/comic/retro/geico-1.webp",
+     "img": "/img/gen/comic/film/geico-1.webp",
      "shape": "a",
      "alt": {
       "zh": "图书馆里，青年巴菲特翻着厚厚的名人录",
@@ -300,7 +300,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/geico-2.webp",
+     "img": "/img/gen/comic/film/geico-2.webp",
      "shape": "b",
      "alt": {
       "zh": "雪原上驶向华盛顿的早班火车",
@@ -312,7 +312,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/geico-3.webp",
+     "img": "/img/gen/comic/film/geico-3.webp",
      "shape": "spread",
      "alt": {
       "zh": "周六的公司总部大门紧锁，他在门外使劲敲门",
@@ -332,7 +332,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/geico-4.webp",
+     "img": "/img/gen/comic/film/geico-4.webp",
      "shape": "tall",
      "alt": {
       "zh": "门卫拿着钥匙领他上楼",
@@ -344,7 +344,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/geico-5.webp",
+     "img": "/img/gen/comic/film/geico-5.webp",
      "shape": "c",
      "alt": {
       "zh": "洛里默·戴维森比划着给他讲保险",
@@ -368,7 +368,7 @@
      }
     },
     {
-     "img": "/img/gen/comic/retro/geico-6.webp",
+     "img": "/img/gen/comic/film/geico-6.webp",
      "shape": "d",
      "alt": {
       "zh": "回到奥马哈，他在台灯下把积蓄推向一张股票凭证",

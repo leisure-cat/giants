@@ -59,7 +59,7 @@ export async function createLayeredRig(fig, { manifest, images }) {
   fig.classList.add('rigged');
 
   const S = { turn: spring(55, 12), pitch: spring(55, 12), gaze: spring(120, 18), gazeY: spring(120, 18), arm: spring(32, 8), smile: spring(20, 7), brow: spring(60, 12) };
-  let look = { x: 0, y: 0, at: 0 }, t = 0, blinkT = -1, nextBlink = 1.2, nextArm = 5, armUntil = 0, nextSmile = 9, smileUntil = 0, paused = false, last = performance.now(), raf = 0;
+  let lidHold = null, look = { x: 0, y: 0, at: 0 }, t = 0, blinkT = -1, nextBlink = 1.2, nextArm = 5, armUntil = 0, nextSmile = 9, smileUntil = 0, paused = false, last = performance.now(), raf = 0;
   const px = (v, axis) => `${(v / (axis === 'x' ? W : H) * 100).toFixed(3)}%`;
   const api = {
     look(x, y) { look = { x: clamp(x, -1, 1), y: clamp(y, -1, 1), at: performance.now() }; },
@@ -67,7 +67,8 @@ export async function createLayeredRig(fig, { manifest, images }) {
     destroy() { cancelAnimationFrame(raf); raf = 0; box.remove(); fig.classList.remove('rigged'); },
     blinkNow() { blinkT = 0; },
     cheers() { nextArm = 0; },
-    laugh() { nextSmile = 0; }
+    laugh() { nextSmile = 0; },
+    holdLid(v) { lidHold = v; }   // testing only: pin the eyelids (0..1), null to release
   };
 
   function frame(now) {
@@ -88,7 +89,9 @@ export async function createLayeredRig(fig, { manifest, images }) {
     // blink every 2-6 s, now and then a double blink
     nextBlink -= dt; if (nextBlink <= 0 && blinkT < 0) { blinkT = 0; nextBlink = Math.random() < .2 ? .35 : 2 + Math.random() * 4; }
     let lid = 0;
-    if (blinkT >= 0) { blinkT += dt; lid = blinkT < .07 ? blinkT / .07 : blinkT < .16 ? 1 - (blinkT - .07) / .09 : 0; if (blinkT >= .16) blinkT = -1; }
+    // close fast, stay shut for a beat, open a little slower: a blink you can actually see
+    if (blinkT >= 0) { blinkT += dt; lid = blinkT < .08 ? blinkT / .08 : blinkT < .17 ? 1 : blinkT < .29 ? 1 - (blinkT - .17) / .12 : 0; if (blinkT >= .29) blinkT = -1; }
+    if (lidHold != null) lid = lidHold;
     const breath = Math.sin(t * 2 * Math.PI / 4.2);
 
     box.style.transform = `translateY(${(-breath * .25).toFixed(3)}%) scaleY(${(1 + breath * .0025).toFixed(4)})`;
