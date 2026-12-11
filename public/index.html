@@ -106,6 +106,7 @@ header{position:fixed;z-index:6;left:0;right:0;top:0;padding:calc(env(safe-area-
 .cap blockquote .en{font:italic 400 clamp(15px,2.2vw,18px)/1.45 var(--display);color:var(--paper)}
 .cap blockquote .zh{margin-top:6px;font:400 13px/1.6 var(--serif);color:var(--dim)}
 .cap blockquote cite{display:block;margin-top:4px;font:normal 400 12px var(--sans);color:var(--faint);letter-spacing:.06em}
+.cap .hint{margin-top:6px;font:400 11px var(--sans);letter-spacing:.12em;color:var(--faint)}
 .cap .go{margin-top:12px;font:600 12px var(--sans);letter-spacing:.2em;color:var(--brass)}
 .legal{position:fixed;z-index:5;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font:400 11px var(--sans);color:var(--faint);padding:0 16px;transition:opacity .35s}
 .nav{position:fixed;z-index:6;top:calc(var(--floor,64%) - var(--hmax,300px)/2);margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.4);
@@ -136,7 +137,7 @@ dialog li .n{font:700 16px var(--serif)}
 dialog li .y{font:500 14px var(--display);color:var(--brass);align-self:center}
 dialog li .s{grid-column:1/-1;font:400 12px var(--sans);color:var(--dim)}
 dialog .empty{padding:12px;color:var(--dim);font:14px var(--sans)}
-@media (max-height:700px){.brand p{display:none}.shelves{top:calc(env(safe-area-inset-top) + 140px)}.cap blockquote .zh{display:none}}
+@media (max-height:700px){.cap .hint{display:none}.brand p{display:none}.shelves{top:calc(env(safe-area-inset-top) + 140px)}.cap blockquote .zh{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -245,7 +246,7 @@ function select(a) {
   const show = () => {
     $('capInner').innerHTML = `<h2>${t(esc(p.name.zh), esc(p.name.en))}<span class="years">${p.years}</span></h2>` +
       (p.quote ? `<blockquote><p class="en">“${esc(p.quote.en)}”</p><p class="zh">${esc(p.quote.zh)}</p><cite>${t(esc(p.quote.src.zh), esc(p.quote.src.en))}</cite></blockquote>
-        <p class="go">${t('轻触书脊，进入纪念馆', 'Tap the spine to enter the hall')}</p>`
+        <p class="go">${t('轻触书脊，进入纪念馆', 'Tap the spine to enter the hall')}</p><p class="hint">${t('左右拖动换人，上下滑动换领域', 'Drag sideways to turn, up or down to change shelf')}</p>`
         : `<p class="go">${t('这座馆还在筹备，即将开放', 'This hall is being prepared')}</p>`);
     cap.classList.remove('swap');
   };
@@ -389,7 +390,7 @@ function renderList() {
   $('results').innerHTML = rows.length ? rows.map(p => {
     const field = SHELVES.find(s => s.id === p.shelf);
     const inner = `<span class="n">${t(esc(p.name.zh), esc(p.name.en))}</span><span class="y">${p.years}</span><span class="s">${t(field.zh, field.en)} · ${p.status === 'open' ? t('已开放', 'Open') : t('即将开放', 'Opening soon')}</span>`;
-    return `<li>${p.status === 'open' ? `<a href="${p.href}">${inner}</a>` : `<button data-id="${p.id}" aria-disabled="true">${inner}</button>`}</li>`;
+    return `<li>${p.status === 'open' ? `<a href="${p.href}">${inner}</a>` : `<button data-id="${p.id}">${inner}</button>`}</li>`;
   }).join('') : `<li class="empty">${t('没有找到这个名字', 'No one by that name yet')}</li>`;
 }
 $('listBtn').onclick = () => { renderList(); dlg.showModal(); $('q').focus(); };

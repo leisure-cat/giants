@@ -44,6 +44,7 @@ const MARK = [
   const path = key => pts.filter(p => p[key] != null).map((p, i) => `${i ? 'L' : 'M'}${x(p.y).toFixed(1)},${y(p[key]).toFixed(1)}`).join('');
   const grid = [1, 10, 100, 1000, 10000, 100000];
   const last = pts.at(-1);
+  const usd = pct => '$' + Math.round(1 + pct / 100).toLocaleString('en-US');
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chartDesc">
     <desc id="chartDesc">Value of $1 invested at the end of 1964 in Berkshire Hathaway stock and in the S&amp;P 500, 1965 to 2025, log scale.</desc>
     ${grid.map(g => `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#cbbd9c" stroke-width="1" ${g === 1 ? '' : 'stroke-dasharray="2 4"'}/>`).join('')}
@@ -60,18 +61,19 @@ const MARK = [
   // labels are HTML so they follow the language switch
   const labels = ACQ.map((a, i) => { const p = pts.find(q => q.y === a.y); return `<span class="alab" style="left:${x(a.y)}px;top:${y(p.m) - 30 - (i % 2) * 18}px">${t(a.zh, a.en)}</span>`; }).join('') +
     MARK.map(a => `<span class="mlab" style="left:${x(a.y)}px;top:${H - BOT - 18}px">${t(a.zh, a.en)}</span>`).join('') +
-    `<span class="endlab" style="left:${x(last.y) + 10}px;top:${y(last.m) - 10}px">$${Math.round(last.m).toLocaleString('en-US')}</span>` +
-    `<span class="endlab sp" style="left:${x(last.y) + 10}px;top:${y(last.s) - 10}px">$${Math.round(last.s).toLocaleString('en-US')}</span>`;
+    // endpoint labels use Berkshire's published overall gains, the same figures as the text above
+    `<span class="endlab" style="left:${x(last.y) + 10}px;top:${y(last.m) - 10}px">${usd(PERF.official.market_overall_pct)}</span>` +
+    `<span class="endlab sp" style="left:${x(last.y) + 10}px;top:${y(last.s) - 10}px">${usd(PERF.official.sp_overall_pct)}</span>`;
   const years = `<div class="years" style="width:${W}px">${Y.map(r => `<button type="button" class="yr${r.y % 5 === 0 ? ' five' : ''}" style="left:${x(r.y) - COL / 2}px;width:${COL}px" data-year="${r.y}" aria-label="${r.y}">${r.y % 5 === 0 ? r.y : "'" + String(r.y).slice(2)}</button>`).join('')}</div>`;
   $('chart').innerHTML = `<div class="plot" style="width:${W}px;height:${H}px">${svg}${labels}</div>${years}`;
   $('yaxis').innerHTML = grid.map(g => `<span style="top:${y(g)}px">$${g.toLocaleString('en-US')}</span>`).join('');
 
   $('scrollLede').innerHTML = t(
-    `1964 年底投进伯克希尔股票的 1 美元，到 2025 年底约值 <b class="num">$60,994</b>；同样 1 美元投进标普 500，约值 <b class="num">$462</b>。横向拖动长卷，点任意年份，打开那一年的信。`,
-    `A dollar put into Berkshire stock at the end of 1964 was worth about <b class="num">$60,994</b> by the end of 2025; the same dollar in the S&amp;P 500, about <b class="num">$462</b>. Drag the scroll sideways and tap any year to open that year's letter.`);
+    `1964 年底投进伯克希尔股票的 1 美元，到 2025 年底约值 <b class="num">${usd(PERF.official.market_overall_pct)}</b>；同样 1 美元投进标普 500，约值 <b class="num">${usd(PERF.official.sp_overall_pct)}</b>。横向拖动长卷，点任意年份，打开那一年的信。`,
+    `A dollar put into Berkshire stock at the end of 1964 was worth about <b class="num">${usd(PERF.official.market_overall_pct)}</b> by the end of 2025; the same dollar in the S&amp;P 500, about <b class="num">${usd(PERF.official.sp_overall_pct)}</b>. Drag the scroll sideways and tap any year to open that year's letter.`);
   $('perfNote').innerHTML = t(
-    `数据：伯克希尔 2025 年股东信与 2018 年股东信中的“伯克希尔与标普 500 表现对比”表。官方公布的 1964–2025 年累计涨幅为每股市值 6,099,294%、标普 500 46,061%，上面两个金额由此换算。曲线按每年四舍五入后的百分比逐年连乘，末端与官方数字略有出入。1965、1966 年为截至 9 月 30 日的财年，1967 年为 15 个月。伯克希尔为税后，标普 500 为税前。`,
-    `Data: the "Berkshire's Performance vs. the S&amp;P 500" tables in the 2025 and 2018 letters. Berkshire reports overall gains for 1964–2025 of 6,099,294% (market value per share) and 46,061% (S&amp;P 500); the dollar figures above come from those. The curves compound the rounded yearly percentages, so their endpoints differ slightly. 1965 and 1966 are years ended 9/30; 1967 is 15 months. Berkshire figures are after tax, the S&amp;P 500's before tax.`) +
+    `数据：伯克希尔 2025 年股东信与 2018 年股东信中的“伯克希尔与标普 500 表现对比”表。官方公布的 1964–2025 年累计涨幅为每股市值 6,099,294%、标普 500 46,061%，文中和曲线末端的金额由此换算。曲线按每年四舍五入后的百分比逐年连乘，末端与官方数字略有出入。1965、1966 年为截至 9 月 30 日的财年，1967 年为 15 个月。伯克希尔为税后，标普 500 为税前。`,
+    `Data: the "Berkshire's Performance vs. the S&amp;P 500" tables in the 2025 and 2018 letters. Berkshire reports overall gains for 1964–2025 of 6,099,294% (market value per share) and 46,061% (S&amp;P 500); the dollar figures come from those. The curves compound the rounded yearly percentages, so their endpoints differ slightly. 1965 and 1966 are years ended 9/30; 1967 is 15 months. Berkshire figures are after tax, the S&amp;P 500's before tax.`) +
     ` <a href="${PERF.source.market}">2025</a> · <a href="${PERF.source.book}">2018</a>`;
 
   const byYear = new Map(Y.map(r => [r.y, r]));
@@ -94,6 +96,18 @@ const MARK = [
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
     requestAnimationFrame(() => { line.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)'; line.style.strokeDashoffset = 0; });
+    // the scroll unrolls with the line, until the reader takes over
+    const t0 = performance.now(), max = chart.scrollWidth - chart.clientWidth;
+    let stop = max <= 0;
+    for (const ev of ['pointerdown', 'wheel', 'touchstart', 'keydown']) chart.addEventListener(ev, () => { stop = true; }, { once: true, passive: true });
+    const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    const roll = now => {
+      if (stop) return;
+      const k = Math.min(1, (now - t0 - 300) / 2600);
+      if (k > 0) chart.scrollLeft = ease(k) * max;
+      if (k < 1) requestAnimationFrame(roll);
+    };
+    requestAnimationFrame(roll);
   }
   // drag to scroll with a mouse (touch scrolls natively)
   let dx = null;
