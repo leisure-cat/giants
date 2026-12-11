@@ -56,51 +56,9 @@
         }
       },
       "talk": "/buffett/talk/",
-      "rig": {
-        "size": [
-          689,
-          1400
-        ],
-        "head": [
-          365,
-          128,
-          112,
-          122
-        ],
-        "neck": 232,
-        "eyes": [
-          [
-            345,
-            103
-          ],
-          [
-            413,
-            110
-          ]
-        ],
-        "eyeSize": [
-          32,
-          7
-        ],
-        "lid": "#d1987c",
-        "arm": {
-          "box": [
-            0,
-            0,
-            225,
-            430
-          ],
-          "pivot": [
-            70,
-            430
-          ]
-        },
-        "chest": [
-          365,
-          260,
-          700
-        ],
-        "lash": "#4a2a1e"
+      "live2d": {
+        "manifest": "/img/live2d/buffett/manifest.json",
+        "images": "/img/live2d-web/buffett/"
       }
     },
     {

@@ -1,7 +1,7 @@
 // Home: a building of giants. Up/down changes floor (field), left/right changes person,
 // and the person in the centre takes over the room.
 import { initLang, t, esc } from './assets/lang.js';
-import { createRig } from './assets/rig.js';
+import { createLayeredRig } from './assets/layered-rig.js';
 
 initLang(document.getElementById('lang'));
 const $ = id => document.getElementById(id);
@@ -151,19 +151,19 @@ function parallax(x, y) {     // x, y in -1..1
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || drag) parallax(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
 addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') parallax(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });   // on phones he looks toward your finger
 addEventListener('deviceorientation', e => { if (e.gamma != null) parallax(Math.max(-1, Math.min(1, e.gamma / 25)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); });
-// the centre giant becomes a living portrait (rig in people.json); everyone else holds still
+// the centre giant becomes a living portrait (layers listed in people.json "live2d"); everyone else holds still
 const rigs = new Map(), rigging = new Set();
 function wakeRig() {
   rigs.forEach(r => r.pause(true));
   if (reduce) return;
   const g = current?.querySelector('.giant.center'), p = g && PEOPLE.get(g.dataset.id);
-  if (!p?.rig) return;
+  if (!p?.live2d) return;
   const key = p.id;
-  if (rigs.has(key) && g.querySelector('canvas.rig')) { rigs.get(key).pause(false); return; }
+  if (rigs.has(key) && g.querySelector('.rig-layers')) { rigs.get(key).pause(false); return; }
   if (rigging.has(key)) return;
   rigs.get(key)?.destroy(); rigs.delete(key);   // the floor was rebuilt: the old canvas went with it
   rigging.add(key);
-  createRig(g.querySelector('.fig'), p.portrait, p.rig, { imgW: p.rig.size[0], imgH: p.rig.size[1] })
+  createLayeredRig(g.querySelector('.fig'), p.live2d)
     .then(r => { rigs.set(key, r); if (!g.classList.contains('center')) r.pause(true); })
     .catch(e => console.warn('living portrait unavailable, keeping the still', e))
     .finally(() => rigging.delete(key));
