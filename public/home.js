@@ -76,7 +76,7 @@ function layout() {
 function fit() {
   const r = $('cap').getBoundingClientRect();
   const floorline = innerHeight - r.top + 26;
-  const top = innerWidth < 640 ? 108 : 120;
+  const top = innerWidth < 640 ? 128 : 124;   // keep the figure below the masthead and the hint
   const gh = Math.max(220, Math.min(780, innerHeight - floorline - top));
   root.style.setProperty('--floorline', floorline + 'px');
   root.style.setProperty('--gh', gh + 'px');

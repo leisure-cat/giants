@@ -37,10 +37,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border-top:3px double rgba(27,42,74,.5);border-bottom:1px solid rgba(27,42,74,.4);font:400 11px "Courier Prime",monospace;letter-spacing:.16em;color:rgba(27,42,74,.72);text-transform:uppercase;white-space:nowrap}
 @media (max-width:640px){.room.buffett .masthead span:nth-child(3){display:none}.room.buffett .masthead{gap:1.4em}}
 .tape{position:absolute;left:0;right:0;bottom:0;height:32px;background:#1b2a4a;color:#efe7d4;overflow:hidden;font:700 13px/32px "Courier Prime",monospace;white-space:nowrap}
-.tape span{display:inline-block;padding-left:100vw;animation:tape 150s linear infinite}
+.tape span{display:inline-block;animation:tape 160s linear infinite}
 .tape b{font-weight:400;opacity:.7;margin-right:6px}.tape .dn{color:#ff9a9c}.tape .up{color:#a8dcb3}
-.tape em{font-style:normal;margin:0 22px 0 0}
-@keyframes tape{to{transform:translateX(-100%)}}
+.tape em{font-style:normal;margin:0 18px 0 0}
+@keyframes tape{to{transform:translateX(-50%)}}
 
 /* Munger: library green, lamp light, latticework of models */
 .room.munger{background:radial-gradient(ellipse 60% 55% at 50% 38%,#2f5649 0%,#17302a 55%,#0b1a16 100%)}
@@ -119,7 +119,7 @@ html[data-room="jobs"] .giant.center{filter:drop-shadow(0 0 60px rgba(255,255,25
 html[data-room="buffett"] .giant.side{filter:grayscale(.85) sepia(.3) brightness(.95) opacity(.5)}
 .giant.far{opacity:0;pointer-events:none}
 .giant.silhouette img{filter:brightness(0) invert(.18);opacity:.8}
-.giant .tag{position:absolute;left:50%;top:30%;translate:-50% 0;rotate:-4deg;padding:5px 11px;background:var(--ink);color:var(--ground);font:700 12.5px var(--ui);white-space:nowrap;letter-spacing:.06em;opacity:0;transition:opacity .5s;z-index:2}
+.giant .tag{position:absolute;left:50%;top:calc(100% + 18px);translate:-50% 0;padding:5px 11px;background:var(--ink);color:var(--ground);font:700 15px var(--ui);white-space:nowrap;letter-spacing:.06em;opacity:0;transition:opacity .5s;z-index:2}
 .giant.soon.side .tag{opacity:.92}
 .giant.silhouette .tag{opacity:0}
 
@@ -150,6 +150,7 @@ html[data-room="buffett"] .legal{bottom:40px;color:var(--soft)}
   html[data-room="buffett"] .lift{bottom:calc(env(safe-area-inset-bottom) + 40px)}
   .cap blockquote .zh,.cap blockquote cite{display:none}
   .cap .who{font-size:30px}
+  .hint{top:calc(env(safe-area-inset-top) + 94px)}
 }
 @media (max-height:760px) and (min-width:641px){.cap blockquote{display:none}:root{--floorline:150px}}
 .arrow{position:fixed;z-index:16;top:46%;width:50px;height:50px;border-radius:50%;border:1px solid var(--faint);background:var(--chrome-bg);font-size:22px;line-height:1;color:var(--ink);transition:opacity .3s,border-color .7s,background .7s}
