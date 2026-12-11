@@ -148,7 +148,8 @@ function parallax(x, y) {     // x, y in -1..1
   const mark = rooms.get(roomNow)?.querySelector('.mark');
   if (mark) mark.style.transform = `translate(${(-x * 26).toFixed(1)}px,${(-y * 14).toFixed(1)}px)`;
 }
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') parallax(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || drag) parallax(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
+addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') parallax(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });   // on phones he looks toward your finger
 addEventListener('deviceorientation', e => { if (e.gamma != null) parallax(Math.max(-1, Math.min(1, e.gamma / 25)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); });
 // the centre giant becomes a living portrait (rig in people.json); everyone else holds still
 const rigs = new Map(), rigging = new Set();

@@ -67,6 +67,8 @@ export async function createRig(fig, src, rig, { imgW, imgH }) {
   const api = {
     look(x, y) { look = { x: clamp(x, -1, 1), y: clamp(y, -1, 1), at: performance.now() }; },
     pause(v) { paused = v; },
+    blinkNow() { blink = 1; nextBlink = 3; },
+    cheers() { S.lift.to = 1; gesture = 1.1; },
     destroy() { app.destroy(true, { children: true }); }
   };
 
@@ -99,45 +101,56 @@ export async function createRig(fig, src, rig, { imgW, imgH }) {
     if (gesture <= 0) { S.lift.to = S.lift.to ? 0 : 1; gesture = S.lift.to ? 1.1 : 7 + Math.random() * 6; }
     const lift = S.lift.step(dt);
     const breath = Math.sin(t * 2 * Math.PI / 4.2);
-    const roll = yaw * 2.2 * d2r, armA = -(lift * 6 + Math.sin(t * .9) * .5) * d2r;
+    const roll = yaw * 3.2 * d2r, armA = -(lift * 10 + Math.sin(t * .9) * .8) * d2r;
     const [px, py] = rig.arm.pivot, [cx] = rig.chest;
     for (let i = 0; i < n; i++) {
       let x = base[2 * i] * sx, y = base[2 * i + 1] * sy;
       // breathing: the upper body rises and the chest widens a touch
-      y -= breath * 1.6 * W.body[i];
+      y -= breath * 2.2 * W.body[i];
       x += (x - cx) * .005 * breath * W.chest[i];
       // head: roll around the neck, turn (middle of the face leads), nod
       const wh = W.head[i];
       if (wh > 0) {
         const dx = x - hx, dy = y - rig.neck, c = Math.cos(roll * wh), s = Math.sin(roll * wh);
         x = hx + dx * c - dy * s; y = rig.neck + dx * s + dy * c;
-        x += yaw * (7 * wh + 9 * W.yaw[i]);
-        y += pitch * (5 * wh + 3 * W.yaw[i]);
+        x += yaw * (10 * wh + 13 * W.yaw[i]);
+        y += pitch * (8 * wh + 5 * W.yaw[i]);
       }
       // eyes look a little further than the head
-      x += ex * 2.6 * W.eye[i]; y += ey * 1.6 * W.eye[i];
+      x += ex * 3.4 * W.eye[i]; y += ey * 2 * W.eye[i];
       // the gesture arm rotates about its elbow and lifts
       const wa = W.arm[i];
       if (wa > 0) {
         const dx = x - px, dy = y - py, c = Math.cos(armA * wa), s = Math.sin(armA * wa);
-        x = px + dx * c - dy * s; y = py + dx * s + dy * c - lift * 7 * wa;
+        x = px + dx * c - dy * s; y = py + dx * s + dy * c - lift * 16 * wa;
       }
       v[2 * i] = x / sx; v[2 * i + 1] = y / sy;
     }
     buf.update();
-    // eyelids, drawn in the skin tone over each eye and moved with the head
+    // eyelids: a soft skin-toned lid slides down over each eye, with a lash line when nearly shut
     lids.clear();
     if (lid > .02) {
-      lids.beginFill(PIXI.utils.string2hex(rig.lid));
+      const skin = PIXI.utils.string2hex(rig.lid), lash = PIXI.utils.string2hex(rig.lash || '#3a2418');
+      const hxOff = yaw * 21 + ex * 3.4, hyOff = pitch * 12 + ey * 2 - breath * 2.2;
       for (const [exx, eyy] of rig.eyes) {
-        const hxOff = yaw * 13, hyOff = pitch * 7 - breath * 1.6;
-        const w = rig.eyeSize[0], h = rig.eyeSize[1] * 2.2 * lid;
-        lids.drawEllipse((exx + hxOff + ex * 2.6) / sx, (eyy - rig.eyeSize[1] * .6 + hyOff + h / 2) / sy, w / sx / 2 * 1.08, h / sy / 2);
+        const w = rig.eyeSize[0] * .62, h = rig.eyeSize[1];
+        const cx = (exx + hxOff) / sx, top = (eyy - h * 1.1 + hyOff) / sy, bottom = top + (h * 1.7 * lid) / sy;
+        // feathered fill: three layers, wider and fainter outward
+        for (const [k, a] of [[1.25, .35], [1.1, .6], [1, .95]]) {
+          lids.beginFill(skin, a);
+          lids.drawEllipse(cx, (top + bottom) / 2, w * k / sx, Math.max(.5, (bottom - top) / 2 * k));
+          lids.endFill();
+        }
+        if (lid > .55) {
+          lids.lineStyle(1.6 / sx, lash, .85 * (lid - .55) / .45);
+          lids.arc(cx, bottom - w * .9 / sy, w * 1.05 / sx, Math.PI * .28, Math.PI * .72);
+          lids.lineStyle(0);
+        }
       }
-      lids.endFill();
     }
   });
   fig.appendChild(canvas);
   fig.classList.add('rigged');
+  fig.rig = api;   // handy for testing: document.querySelector('.giant.center .fig').rig.blinkNow()
   return api;
 }
