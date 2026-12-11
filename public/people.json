@@ -1,0 +1,29 @@
+[
+  {
+    "id": "buffett", "status": "open", "href": "/buffett/", "shelf": "invest",
+    "name": { "zh": "沃伦·巴菲特", "en": "Warren Buffett" },
+    "short": { "zh": "巴菲特", "en": "BUFFETT" },
+    "years": "1930–2026",
+    "role": { "zh": "伯克希尔·哈撒韦", "en": "Berkshire Hathaway" },
+    "quote": {
+      "en": "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+      "zh": "以合理的价格买一家好公司，远胜过以便宜的价格买一家普通公司。",
+      "src": { "zh": "1989 致股东信", "en": "1989 letter" }
+    },
+    "spine": { "cloth": "#1d2b4f", "foil": "#d8b56a", "band": "#b3202a", "ink": "#efe6cf" }
+  },
+  {
+    "id": "munger", "status": "soon", "shelf": "invest",
+    "name": { "zh": "查理·芒格", "en": "Charlie Munger" },
+    "short": { "zh": "芒格", "en": "MUNGER" },
+    "years": "1924–2023",
+    "spine": { "cloth": "#22392e", "foil": "#c9b68a", "band": "#14241c", "ink": "#e7dfc9" }
+  },
+  {
+    "id": "jobs", "status": "soon", "shelf": "tech",
+    "name": { "zh": "史蒂夫·乔布斯", "en": "Steve Jobs" },
+    "short": { "zh": "乔布斯", "en": "JOBS" },
+    "years": "1955–2011",
+    "spine": { "cloth": "#f2f1ec", "foil": "#1b1b1b", "band": "#1b1b1b", "ink": "#1b1b1b" }
+  }
+]

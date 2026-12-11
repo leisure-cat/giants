@@ -1,0 +1,743 @@
+{
+ "source": "https://www.berkshirehathaway.com/letters/letters.html",
+ "letters": [
+  {
+   "key": "1965",
+   "year": 1965,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1966",
+   "year": 1966,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1967",
+   "year": 1967,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1968",
+   "year": 1968,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1969",
+   "year": 1969,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1970",
+   "year": 1970,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1971",
+   "year": 1971,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1972",
+   "year": 1972,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1973",
+   "year": 1973,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1974",
+   "year": 1974,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1975",
+   "year": 1975,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1976",
+   "year": 1976,
+   "url": null,
+   "note": {
+    "zh": "伯克希尔官网的信件从 1977 年开始，这一年的信没有放在官网上。",
+    "en": "Berkshire's website starts at 1977; this letter is not posted there."
+   }
+  },
+  {
+   "key": "1977",
+   "year": 1977,
+   "url": "https://www.berkshirehathaway.com/letters/1977.html"
+  },
+  {
+   "key": "1978",
+   "year": 1978,
+   "url": "https://www.berkshirehathaway.com/letters/1978.html"
+  },
+  {
+   "key": "1979",
+   "year": 1979,
+   "url": "https://www.berkshirehathaway.com/letters/1979.html"
+  },
+  {
+   "key": "1980",
+   "year": 1980,
+   "url": "https://www.berkshirehathaway.com/letters/1980.html"
+  },
+  {
+   "key": "1981",
+   "year": 1981,
+   "url": "https://www.berkshirehathaway.com/letters/1981.html"
+  },
+  {
+   "key": "1982",
+   "year": 1982,
+   "url": "https://www.berkshirehathaway.com/letters/1982.html"
+  },
+  {
+   "key": "1983",
+   "year": 1983,
+   "url": "https://www.berkshirehathaway.com/letters/1983.html"
+  },
+  {
+   "key": "1984",
+   "year": 1984,
+   "url": "https://www.berkshirehathaway.com/letters/1984.html"
+  },
+  {
+   "key": "1985",
+   "year": 1985,
+   "url": "https://www.berkshirehathaway.com/letters/1985.html",
+   "guide": {
+    "title": {
+     "zh": "关掉纺织厂",
+     "en": "Closing the textile mill"
+    },
+    "points": [
+     {
+      "zh": "伯克希尔起家的纺织业务在这一年关闭，他把这段经历写成一篇关于“坏生意”的长文。",
+      "en": "The textile business Berkshire started from was shut this year, and he turned the episode into a long lesson on bad businesses."
+     },
+     {
+      "zh": "核心观点：再能干的管理层，也很难救活一门基本面糟糕的生意。",
+      "en": "Core idea: even able managers rarely rescue a business with poor economics."
+     },
+     {
+      "zh": "由此引出“换船胜过补漏”的说法。",
+      "en": "Hence the line about changing boats rather than patching leaks."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "In July we decided to close our textile operation, and by yearend this unpleasant job was largely completed.",
+      "zh": "七月，我们决定关闭纺织业务，到年底，这件不愉快的工作已经基本完成。"
+     },
+     {
+      "en": "Should you find yourself in a chronically-leaking boat, energy devoted to changing vessels is likely to be more productive than energy devoted to patching leaks.",
+      "zh": "如果你发现自己坐在一条总在漏水的船上，把力气花在换船上，多半比花在补漏上更有用。"
+     }
+    ],
+    "ask": {
+     "zh": "关掉纺织厂的时候，你心里是什么滋味？",
+     "en": "How did it feel to close the textile mill?"
+    }
+   }
+  },
+  {
+   "key": "1986",
+   "year": 1986,
+   "url": "https://www.berkshirehathaway.com/letters/1986.html"
+  },
+  {
+   "key": "1987",
+   "year": 1987,
+   "url": "https://www.berkshirehathaway.com/letters/1987.html",
+   "guide": {
+    "title": {
+     "zh": "市场先生",
+     "en": "Mr. Market"
+    },
+    "points": [
+     {
+      "zh": "股灾之年。他借老师格雷厄姆的比喻，讲怎样看待每天报价的市场。",
+      "en": "The year of the crash. He borrows his teacher Graham's parable to explain how to treat daily quotes."
+     },
+     {
+      "zh": "市场先生情绪多变，你可以利用他，但不能被他带着走。",
+      "en": "Mr. Market is moody; use him, never follow him."
+     },
+     {
+      "zh": "企业的经济命运，最终决定持有者的命运。",
+      "en": "In the end the business's economic fate decides the owner's."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "Ben Graham, my friend and teacher, long ago described the mental attitude toward market fluctuations that I believe to be most conducive to investment success.",
+      "zh": "我的朋友和老师本·格雷厄姆很早以前就描述过一种面对市场波动的心态，我认为它最有利于投资成功。"
+     },
+     {
+      "en": "Mr. Market is there to serve you, not to guide you.",
+      "zh": "市场先生是来为你服务的，不是来给你指路的。"
+     }
+    ],
+    "ask": {
+     "zh": "1987 年股灾那天，你在做什么？",
+     "en": "What were you doing on the day of the 1987 crash?"
+    }
+   }
+  },
+  {
+   "key": "1988",
+   "year": 1988,
+   "url": "https://www.berkshirehathaway.com/letters/1988.html"
+  },
+  {
+   "key": "1989",
+   "year": 1989,
+   "url": "https://www.berkshirehathaway.com/letters/1989.html",
+   "guide": {
+    "title": {
+     "zh": "头二十五年的错误",
+     "en": "Mistakes of the first twenty-five years"
+    },
+    "points": [
+     {
+      "zh": "他用一整节清点自己 25 年来的错误。",
+      "en": "A whole section takes stock of his own mistakes over 25 years."
+     },
+     {
+      "zh": "从“烟蒂”式捡便宜，转向以合理价格买好公司。",
+      "en": "From cigar-butt bargains to wonderful companies at fair prices."
+     },
+     {
+      "zh": "他最意外的发现是“机构惯性”：公司会不自觉地模仿同行、扩张和花钱。",
+      "en": "His biggest surprise: the institutional imperative that makes companies imitate, expand and spend."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "I call this the \"cigar butt\" approach to investing.",
+      "zh": "我把这叫作“烟蒂”式投资。"
+     },
+     {
+      "en": "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+      "zh": "以合理的价格买一家好公司，远胜过以便宜的价格买一家普通公司。"
+     }
+    ],
+    "ask": {
+     "zh": "你说的“烟蒂”式投资，到底错在哪里？",
+     "en": "What exactly was wrong with cigar-butt investing?"
+    }
+   }
+  },
+  {
+   "key": "1990",
+   "year": 1990,
+   "url": "https://www.berkshirehathaway.com/letters/1990.html"
+  },
+  {
+   "key": "1991",
+   "year": 1991,
+   "url": "https://www.berkshirehathaway.com/letters/1991.html"
+  },
+  {
+   "key": "1992",
+   "year": 1992,
+   "url": "https://www.berkshirehathaway.com/letters/1992.html",
+   "guide": {
+    "title": {
+     "zh": "成长与价值",
+     "en": "Growth and value"
+    },
+    "points": [
+     {
+      "zh": "他反对把“成长股”和“价值股”对立起来。",
+      "en": "He rejects treating growth and value as opposing styles."
+     },
+     {
+      "zh": "成长只是估值里的一个变量，可正可负。",
+      "en": "Growth is just one input to value, and it can be negative."
+     },
+     {
+      "zh": "“潮水退去才知道谁在裸泳”第一次出现在这封信里。",
+      "en": "The swimming-naked line first appears in this letter."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "In our opinion, the two approaches are joined at the hip: Growth is always a component in the calculation of value, constituting a variable whose importance can range from negligible to enormous and whose impact can be negative as well as positive.",
+      "zh": "在我们看来，这两种方法是连在一起的：成长永远是计算价值时的一个组成部分，它的重要性可以从微不足道到举足轻重，影响也可能是负的。"
+     },
+     {
+      "en": "It's only when the tide goes out that you learn who's been swimming naked.",
+      "zh": "只有潮水退去，你才知道谁在裸泳。"
+     }
+    ],
+    "ask": {
+     "zh": "成长股和价值股，你真的不区分吗？",
+     "en": "Do you really not distinguish growth stocks from value stocks?"
+    }
+   }
+  },
+  {
+   "key": "1993",
+   "year": 1993,
+   "url": "https://www.berkshirehathaway.com/letters/1993.html"
+  },
+  {
+   "key": "1994",
+   "year": 1994,
+   "url": "https://www.berkshirehathaway.com/letters/1994.html"
+  },
+  {
+   "key": "1995",
+   "year": 1995,
+   "url": "https://www.berkshirehathaway.com/letters/1995.html"
+  },
+  {
+   "key": "1996",
+   "year": 1996,
+   "url": "https://www.berkshirehathaway.com/letters/1996.html",
+   "guide": {
+    "title": {
+     "zh": "写给普通投资者",
+     "en": "For the ordinary investor"
+    },
+    "points": [
+     {
+      "zh": "他直接建议大多数人买低费用的指数基金。",
+      "en": "He tells most people to buy a low-fee index fund."
+     },
+     {
+      "zh": "如果自己选股，只在能力圈内选，拿得住十年。",
+      "en": "If you pick stocks yourself, stay in your circle of competence and be ready to hold ten years."
+     },
+     {
+      "zh": "投资只需要学好两门课：估值，和看待市场价格。",
+      "en": "Investing needs two courses: valuing a business and thinking about prices."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "Most investors, both institutional and individual, will find that the best way to own common stocks is through an index fund that charges minimal fees.",
+      "zh": "大多数投资者，无论机构还是个人，都会发现持有股票最好的方式，是买一只收费极低的指数基金。"
+     },
+     {
+      "en": "If you aren't willing to own a stock for ten years, don't even think about owning it for ten minutes.",
+      "zh": "如果你不愿意持有一只股票十年，那就连十分钟也别想持有。"
+     }
+    ],
+    "ask": {
+     "zh": "普通人应该自己选股还是买指数基金？",
+     "en": "Should an ordinary person pick stocks or buy an index fund?"
+    }
+   }
+  },
+  {
+   "key": "1997",
+   "year": 1997,
+   "url": "https://www.berkshirehathaway.com/letters/1997.html"
+  },
+  {
+   "key": "1998",
+   "year": 1998,
+   "url": "https://www.berkshirehathaway.com/letters/1998pdf.pdf"
+  },
+  {
+   "key": "1999",
+   "year": 1999,
+   "url": "https://www.berkshirehathaway.com/letters/final1999pdf.pdf"
+  },
+  {
+   "key": "2000",
+   "year": 2000,
+   "url": "https://www.berkshirehathaway.com/letters/2000pdf.pdf"
+  },
+  {
+   "key": "2001",
+   "year": 2001,
+   "url": "https://www.berkshirehathaway.com/letters/2001pdf.pdf"
+  },
+  {
+   "key": "2002",
+   "year": 2002,
+   "url": "https://www.berkshirehathaway.com/letters/2002pdf.pdf",
+   "guide": {
+    "title": {
+     "zh": "衍生品是定时炸弹",
+     "en": "Derivatives as time bombs"
+    },
+    "points": [
+     {
+      "zh": "他详细解释为什么要清理通用再保险留下的衍生品业务。",
+      "en": "He explains why he is winding down the derivatives book inherited with General Re."
+     },
+     {
+      "zh": "衍生品的风险当下看不见，却可能连锁爆发。",
+      "en": "Derivative risks are invisible now and can cascade later."
+     },
+     {
+      "zh": "六年后的金融危机让这封信被反复引用。",
+      "en": "The 2008 crisis made this letter widely quoted."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "In our view, however, derivatives are financial weapons of mass destruction, carrying dangers that, while now latent, are potentially lethal.",
+      "zh": "不过在我们看来，衍生品是金融领域的大规模杀伤性武器，它带来的危险眼下还潜伏着，却可能是致命的。"
+     }
+    ],
+    "ask": {
+     "zh": "你为什么那么早就警告衍生品的风险？",
+     "en": "Why did you warn about derivatives so early?"
+    }
+   }
+  },
+  {
+   "key": "2003",
+   "year": 2003,
+   "url": "https://www.berkshirehathaway.com/letters/2003ltr.pdf"
+  },
+  {
+   "key": "2004",
+   "year": 2004,
+   "url": "https://www.berkshirehathaway.com/letters/2004ltr.pdf"
+  },
+  {
+   "key": "2005",
+   "year": 2005,
+   "url": "https://www.berkshirehathaway.com/letters/2005ltr.pdf"
+  },
+  {
+   "key": "2006",
+   "year": 2006,
+   "url": "https://www.berkshirehathaway.com/letters/2006ltr.pdf"
+  },
+  {
+   "key": "2007",
+   "year": 2007,
+   "url": "https://www.berkshirehathaway.com/letters/2007ltr.pdf"
+  },
+  {
+   "key": "2008",
+   "year": 2008,
+   "url": "https://www.berkshirehathaway.com/letters/2008ltr.pdf",
+   "guide": {
+    "title": {
+     "zh": "金融危机",
+     "en": "The financial crisis"
+    },
+    "points": [
+     {
+      "zh": "伯克希尔这年每股账面价值下降 9.6%。",
+      "en": "Berkshire's per-share book value fell 9.6% this year."
+     },
+     {
+      "zh": "他说价格下跌时如果手里有钱，他们是欢迎的。",
+      "en": "He says falling prices are welcome when they have cash to buy."
+     },
+     {
+      "zh": "他提醒读者当心建立在历史数据上的模型。",
+      "en": "He warns against models built on history."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "Long ago, Ben Graham taught me that \"Price is what you pay; value is what you get.\" Whether we're talking about socks or stocks, I like buying quality merchandise when it is marked down.",
+      "zh": "很久以前，本·格雷厄姆教过我：“价格是你付出的，价值是你得到的。”不管是袜子还是股票，我都喜欢在好东西打折时买。"
+     },
+     {
+      "en": "Our advice: Beware of geeks bearing formulas.",
+      "zh": "我们的建议是：当心带着公式来的极客。"
+     }
+    ],
+    "ask": {
+     "zh": "2008 年人人恐慌的时候，你在想什么？",
+     "en": "What were you thinking in 2008 when everyone panicked?"
+    }
+   }
+  },
+  {
+   "key": "2009",
+   "year": 2009,
+   "url": "https://www.berkshirehathaway.com/letters/2009ltr.pdf"
+  },
+  {
+   "key": "2010",
+   "year": 2010,
+   "url": "https://www.berkshirehathaway.com/letters/2010ltr.pdf"
+  },
+  {
+   "key": "2011",
+   "year": 2011,
+   "url": "https://www.berkshirehathaway.com/letters/2011ltr.pdf"
+  },
+  {
+   "key": "2012",
+   "year": 2012,
+   "url": "https://www.berkshirehathaway.com/letters/2012ltr.pdf"
+  },
+  {
+   "key": "2013",
+   "year": 2013,
+   "url": "https://www.berkshirehathaway.com/letters/2013ltr.pdf"
+  },
+  {
+   "key": "2014",
+   "year": 2014,
+   "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
+   "guide": {
+    "title": {
+     "zh": "五十年",
+     "en": "Fifty years"
+    },
+    "points": [
+     {
+      "zh": "他回顾自己接手伯克希尔的五十年，从 1962 年第一次买入讲起。",
+      "en": "He looks back on fifty years, starting from his first purchase in 1962."
+     },
+     {
+      "zh": "他说伯克希尔是照着芒格的蓝图建起来的。",
+      "en": "He says Berkshire was built to Munger's blueprint."
+     },
+     {
+      "zh": "同一份年报里还有芒格写的五十年回顾。",
+      "en": "The same annual report carries Munger's own fifty-year review."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "The blueprint he gave me was simple: Forget what you know about buying fair businesses at wonderful prices; instead, buy wonderful businesses at fair prices.",
+      "zh": "他给我的蓝图很简单：忘掉你知道的那套以便宜价格买普通生意的办法，改为以合理价格买好生意。"
+     },
+     {
+      "en": "My role has been that of general contractor, with the CEOs of Berkshire's subsidiaries doing the real work as sub-contractors.",
+      "zh": "我的角色一直是总包商，伯克希尔各子公司的 CEO 才是干实活的分包商。"
+     }
+    ],
+    "ask": {
+     "zh": "如果没有芒格，伯克希尔会是什么样？",
+     "en": "What would Berkshire look like without Charlie?"
+    }
+   }
+  },
+  {
+   "key": "2015",
+   "year": 2015,
+   "url": "https://www.berkshirehathaway.com/letters/2015ltr.pdf"
+  },
+  {
+   "key": "2016",
+   "year": 2016,
+   "url": "https://www.berkshirehathaway.com/letters/2016ltr.pdf"
+  },
+  {
+   "key": "2017",
+   "year": 2017,
+   "url": "https://www.berkshirehathaway.com/letters/2017ltr.pdf"
+  },
+  {
+   "key": "2018",
+   "year": 2018,
+   "url": "https://www.berkshirehathaway.com/letters/2018ltr.pdf"
+  },
+  {
+   "key": "2019",
+   "year": 2019,
+   "url": "https://www.berkshirehathaway.com/letters/2019ltr.pdf"
+  },
+  {
+   "key": "2020",
+   "year": 2020,
+   "url": "https://www.berkshirehathaway.com/letters/2020ltr.pdf"
+  },
+  {
+   "key": "2021",
+   "year": 2021,
+   "url": "https://www.berkshirehathaway.com/letters/2021ltr.pdf"
+  },
+  {
+   "key": "2022",
+   "year": 2022,
+   "url": "https://www.berkshirehathaway.com/letters/2022ltr.pdf"
+  },
+  {
+   "key": "2023",
+   "year": 2023,
+   "url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+   "guide": {
+    "title": {
+     "zh": "送别芒格",
+     "en": "Farewell to Charlie"
+    },
+    "points": [
+     {
+      "zh": "信的开头献给 2023 年 11 月 28 日去世的芒格。",
+      "en": "The letter opens with a tribute to Munger, who died on November 28, 2023."
+     },
+     {
+      "zh": "他称芒格是今天伯克希尔的“建筑师”，自己是“总包商”。",
+      "en": "He calls Charlie the architect of today's Berkshire and himself the general contractor."
+     },
+     {
+      "zh": "芒格 1965 年就劝他放弃格雷厄姆式的捡便宜。",
+      "en": "In 1965 Charlie urged him to give up Graham-style bargain hunting."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "Charlie Munger died on November 28, just 33 days before his 100th birthday.",
+      "zh": "查理·芒格于 11 月 28 日去世，离他的一百岁生日只差 33 天。"
+     },
+     {
+      "en": "In reality, Charlie was the \"architect\" of the present Berkshire, and I acted as the \"general contractor\" to carry out the day-by-day construction of his vision.",
+      "zh": "实际上，查理是今天这个伯克希尔的“建筑师”，我则是“总包商”，按他的设想一天天把它建起来。"
+     }
+    ],
+    "ask": {
+     "zh": "你和芒格六十多年，从没吵过架吗？",
+     "en": "In over sixty years with Charlie, did you never argue?"
+    }
+   }
+  },
+  {
+   "key": "2024",
+   "year": 2024,
+   "url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+   "guide": {
+    "title": {
+     "zh": "最后一封年度信",
+     "en": "The last annual letter"
+    },
+    "points": [
+     {
+      "zh": "这是他作为 CEO 写的最后一封年度股东信。",
+      "en": "His last annual letter as CEO."
+     },
+     {
+      "zh": "开篇专讲犯错：2019–2023 年他在信里用了 16 次“错误”。",
+      "en": "It opens on mistakes: he used \"mistake\" or \"error\" 16 times in 2019–23."
+     },
+     {
+      "zh": "伯克希尔这一年向美国财政部缴税 268 亿美元，创下纪录。",
+      "en": "Berkshire paid a record $26.8 billion in U.S. income tax."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "During the 2019-23 period, I have used the words \"mistake\" or \"error\" 16 times in my letters to you.",
+      "zh": "2019 到 2023 年间，我在给你们的信里用了 16 次“错误”或“失误”这两个词。"
+     },
+     {
+      "en": "To be precise, Berkshire last year made four payments to the IRS that totaled $26.8 billion.",
+      "zh": "准确地说，伯克希尔去年向美国国税局付了四笔税款，合计 268 亿美元。"
+     }
+    ],
+    "ask": {
+     "zh": "为什么你在信里那么爱讲自己的错误？",
+     "en": "Why do you write about your mistakes so much?"
+    }
+   }
+  },
+  {
+   "key": "2025",
+   "year": 2025,
+   "url": "https://www.berkshirehathaway.com/letters/2025ltr.pdf",
+   "author": "Greg Abel",
+   "note": {
+    "zh": "这一年的年度信由继任 CEO 格雷格·阿贝尔署名，不是巴菲特写的。",
+    "en": "Signed by his successor as CEO, Greg Abel, not by Buffett."
+   }
+  },
+  {
+   "key": "2025-11-10",
+   "year": 2025,
+   "url": "https://www.berkshirehathaway.com/news/nov1025.pdf",
+   "extra": true,
+   "title": {
+    "zh": "感恩节致股东信",
+    "en": "Thanksgiving letter"
+   },
+   "guide": {
+    "title": {
+     "zh": "“我要安静下来了”",
+     "en": "Going quiet"
+    },
+    "points": [
+     {
+      "zh": "他宣布不再写年报、不再在股东大会上长篇讲话，改为每年感恩节写一封信。",
+      "en": "He stops writing the annual report and speaking at length at meetings, and plans a Thanksgiving letter instead."
+     },
+     {
+      "zh": "信里大段回忆奥马哈的童年和老朋友。",
+      "en": "Much of it recalls his Omaha childhood and old friends."
+     },
+     {
+      "zh": "结尾是写给所有人的几条人生建议。",
+      "en": "It ends with advice on how to live."
+     }
+    ],
+    "excerpts": [
+     {
+      "en": "I will no longer be writing Berkshire's annual report or talking endlessly at the annual meeting.",
+      "zh": "我将不再撰写伯克希尔的年报，也不再在年会上滔滔不绝。"
+     },
+     {
+      "en": "Kindness is costless but also priceless.",
+      "zh": "善意不花一分钱，却也无价。"
+     }
+    ],
+    "ask": {
+     "zh": "你希望自己的讣告上写什么？",
+     "en": "What would you like your obituary to say?"
+    }
+   }
+  }
+ ]
+}

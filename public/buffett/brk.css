@@ -1,0 +1,29 @@
+/* Berkshire mode: the whole hall as Berkshire's own website has looked for decades —
+   default browser type, blue underlined links, no decoration. */
+html[data-lang="en"] .i18n[lang="zh-CN"],html[data-lang="zh"] .i18n[lang="en"]{display:none!important}
+body{margin:8px 16px;background:#fff;color:#000;font-family:"Times New Roman",Times,serif;font-size:16px}
+a{color:#00e}a:visited{color:#551a8b}
+.sr,.skip{position:absolute;left:-9999px}
+.bar{text-align:center;padding:4px 0 12px}
+.bar .sections a{margin:0 6px}
+.bar-tools{margin-top:6px}
+.masthead{text-align:center}
+.masthead h1{font-size:2em;text-transform:uppercase}
+.dateline span{margin:0 8px}
+h2{font-size:1.4em;text-align:center;text-decoration:underline}
+section{margin:2em 0}
+.chart{overflow-x:auto}
+.plot{position:relative}
+.alab,.mlab,.endlab,.yaxis{position:absolute;font-size:11px;white-space:nowrap}
+.yaxis{display:none}
+.years{position:relative;height:28px}
+.yr{position:absolute;font-size:11px}
+.env .sr{position:static;left:auto}
+.env .ey{display:none}
+.env{margin:2px}
+.qlist .quote,.dq{margin:1em 0}
+blockquote{margin:0 0 0 2em}
+.timeline time{font-weight:bold;margin-right:8px}
+.msg.me{font-weight:bold}
+.said{border:1px solid #000;padding:6px;margin:6px 0}
+.infer{font-style:italic}

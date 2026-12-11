@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142019">
+<title>Giants · 巨人肩上</title>
+<meta name="description" content="Stand on the shoulders of giants. 站上巨人的肩膀。一座以人物为单位的纪念馆：读他们的原话、信件和生平，也可以坐下来和基于公开资料的 AI 模拟聊一聊。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giants.leisurecat.cloud/">
+<meta property="og:title" content="Giants · 巨人肩上">
+<meta property="og:description" content="Stand on the shoulders of giants. 站上巨人的肩膀。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23142019'/><rect x='14' y='10' width='10' height='44' fill='%231d2b4f'/><rect x='27' y='14' width='9' height='40' fill='%2322392e'/><rect x='39' y='12' width='11' height='42' fill='%23f2f1ec'/><rect x='14' y='16' width='10' height='2' fill='%23d8b56a'/><rect x='14' y='46' width='10' height='2' fill='%23d8b56a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,400&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* A reading room after hours: green-shaded lamp light on a revolving bookcase.
+   Spines stand upright on a brass turntable; each giant's spine is bound in his own hall's colours. */
+:root{
+  --room:#142019; --room-hi:#24382c; --lamp:#f1dfae; --brass:#c9a45c; --paper:#efe6cf; --dim:rgba(239,230,207,.62); --faint:rgba(239,230,207,.36);
+  --display:"Bodoni Moda","Didot","Noto Serif SC",serif;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--room)}
+body{font-family:var(--serif);color:var(--paper)}
+html[data-lang="en"] .i18n[lang="zh-CN"],html[data-lang="zh"] .i18n[lang="en"]{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+
+.room{position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(241,223,174,.16),transparent 70%),radial-gradient(ellipse at 50% 40%,var(--room-hi),var(--room) 70%)}
+.room::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)}
+
+header{position:fixed;z-index:6;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;transition:opacity .35s}
+.tools{display:flex;gap:8px}
+.chip{height:34px;padding:0 13px;border:1px solid rgba(201,164,92,.45);border-radius:17px;background:rgba(10,16,12,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font:600 13px/32px var(--sans);letter-spacing:.04em;cursor:pointer;white-space:nowrap;color:var(--paper)}
+.chip:hover{background:rgba(201,164,92,.16)}
+.chip svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+.brand{position:fixed;z-index:5;left:0;right:0;top:calc(env(safe-area-inset-top) + 62px);text-align:center;pointer-events:none;transition:opacity .35s}
+.brand h1{font:500 clamp(30px,6.2vw,52px)/1 var(--display);letter-spacing:.32em;margin-right:-.32em;color:var(--lamp)}
+.brand h1 small{display:block;margin-top:10px;font:700 13px var(--serif);letter-spacing:.5em;margin-right:-.5em;color:var(--brass)}
+.brand p{margin:12px auto 0;max-width:30em;padding:0 16px;font:italic 400 15px/1.5 var(--display);color:var(--dim)}
+.brand p span{font:400 13px var(--serif);font-style:normal;letter-spacing:.12em}
+
+.shelves{position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 184px);display:flex;gap:2px;padding:3px;border-radius:18px;
+  border:1px solid rgba(201,164,92,.3);background:rgba(10,16,12,.4);transition:opacity .35s}
+.shelves button{height:28px;padding:0 14px;border:0;border-radius:14px;background:none;color:var(--dim);font:600 13px var(--sans);letter-spacing:.08em;cursor:pointer}
+.shelves button[aria-pressed="true"]{background:rgba(201,164,92,.2);color:var(--lamp)}
+
+/* stage: books stand on the turntable at --floor, seen slightly from above */
+.stage{position:fixed;inset:0;perspective:var(--persp,1100px);perspective-origin:50% 26%;touch-action:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+.ring{position:absolute;left:50%;top:var(--floor,64%);width:0;height:0;transform-style:preserve-3d}
+.disc{position:absolute;left:0;top:0;width:calc(var(--dr)*2);height:calc(var(--dr)*2);margin:calc(var(--dr)*-1) 0 0 calc(var(--dr)*-1);border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(circle,transparent 0 calc(var(--dr)*.93),rgba(201,164,92,.7) calc(var(--dr)*.93) calc(var(--dr)*.93 + 2px),transparent calc(var(--dr)*.93 + 2px)),
+    radial-gradient(circle,transparent 0 calc(var(--dr)*.62),rgba(201,164,92,.25) calc(var(--dr)*.62) calc(var(--dr)*.62 + 1px),transparent calc(var(--dr)*.62 + 1px)),
+    repeating-conic-gradient(from 0deg,rgba(0,0,0,.18) 0 .5deg,transparent .5deg 3deg),
+    radial-gradient(circle,#3a2a1c 0%,#2a1d13 60%,#1a120c 100%);
+  box-shadow:0 0 0 3px #5b4326,0 0 0 6px #140e09,0 30px 90px rgba(0,0,0,.6)}
+.book{position:absolute;left:0;top:0;transform-style:preserve-3d;outline:none}
+.f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* the spine faces out */
+.f.spine{width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)*-1);transform:translateZ(calc(var(--d)/2));border-radius:3px 3px 2px 2px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 18%,rgba(255,255,255,.1) 45%,transparent 60%,rgba(0,0,0,.4)),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),var(--cloth);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--w)*.28) 0 calc(var(--w)*.3)}
+.f.spine::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
+.f.cover{width:var(--d);height:var(--h);left:calc(var(--d)/-2);top:calc(var(--h)*-1);border-radius:2px;
+  background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 30%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),var(--cloth);filter:brightness(.62);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--w)*.2);border:calc(var(--w)*.05) solid transparent;outline:1px solid color-mix(in srgb,var(--foil) 45%,transparent);outline-offset:calc(var(--w)*-.25)}
+.ct{font:500 calc(var(--w)*.34)/1 var(--display);letter-spacing:.12em;color:var(--foil)}
+.cy{font:500 calc(var(--w)*.16)/1 var(--display);color:var(--foil);letter-spacing:.1em}
+.f.cover.r{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.f.cover.l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.f.back{width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)*-1);transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:#e9e0c8;
+  background-image:repeating-linear-gradient(90deg,#d9cfb4 0 1px,transparent 1px 3px)}
+.f.top{width:var(--w);height:var(--d);left:calc(var(--w)/-2);top:calc(var(--d)/-2);transform:translateY(calc(var(--h)*-1)) rotateX(90deg);
+  background:repeating-linear-gradient(0deg,#e8dfc6 0 1px,#cfc4a6 1px 2px);filter:brightness(.8)}
+.shadow{position:absolute;width:calc(var(--w)*3);height:calc(var(--d)*1.6);left:calc(var(--w)*-1.5);top:calc(var(--d)*-.8);transform:rotateX(90deg) translateZ(1px);
+  background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%);pointer-events:none}
+.band{width:78%;height:calc(var(--w)*.06);min-height:2px;background:var(--foil);box-shadow:0 calc(var(--w)*.1) 0 var(--foil)}
+.band.red{background:var(--band);box-shadow:none;height:calc(var(--w)*.16)}
+.title{writing-mode:vertical-rl;font:500 calc(var(--w)*.46)/1 var(--display);letter-spacing:.14em;color:var(--foil);white-space:nowrap}
+.zhname{font:700 calc(var(--w)*.2)/1.15 var(--serif);color:var(--foil);writing-mode:vertical-rl;letter-spacing:.1em}
+.yrs{font:500 calc(var(--w)*.15)/1.25 var(--display);color:var(--foil);text-align:center;letter-spacing:.02em}
+.book.soon .f.spine{filter:saturate(.55) brightness(.72)}
+.slip{position:absolute;left:50%;top:auto;bottom:24%;transform:translateX(-50%) rotate(-3deg);background:var(--paper);color:#2b2a24;font:600 calc(var(--w)*.15)/1.3 var(--sans);
+  padding:calc(var(--w)*.06) calc(var(--w)*.08);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4);z-index:2}
+.book:focus-visible .f.spine{outline:3px solid var(--lamp);outline-offset:2px}
+.book[data-id="jobs"] .title{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;letter-spacing:.3em}
+
+/* caption: the front book's line, years and invitation */
+.cap{position:fixed;z-index:5;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 46px);text-align:center;padding:0 20px;pointer-events:none;transition:opacity .35s}
+.cap .fade{transition:opacity .22s,transform .22s}
+.cap.swap .fade{opacity:0;transform:translateY(6px)}
+.cap h2{font:700 22px/1.3 var(--serif);letter-spacing:.12em}
+.cap h2 .years{display:block;margin-top:4px;font:500 15px var(--display);letter-spacing:.18em;color:var(--brass)}
+.cap blockquote{margin:12px auto 0;max-width:34em}
+.cap blockquote .en{font:italic 400 clamp(15px,2.2vw,18px)/1.45 var(--display);color:var(--paper)}
+.cap blockquote .zh{margin-top:6px;font:400 13px/1.6 var(--serif);color:var(--dim)}
+.cap blockquote cite{display:block;margin-top:4px;font:normal 400 12px var(--sans);color:var(--faint);letter-spacing:.06em}
+.cap .go{margin-top:12px;font:600 12px var(--sans);letter-spacing:.2em;color:var(--brass)}
+.legal{position:fixed;z-index:5;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font:400 11px var(--sans);color:var(--faint);padding:0 16px;transition:opacity .35s}
+.nav{position:fixed;z-index:6;top:calc(var(--floor,64%) - var(--hmax,300px)/2);margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.4);
+  background:rgba(10,16,12,.35);font-size:20px;cursor:pointer;transition:opacity .35s}
+.nav.l{left:max(16px,calc(50% - var(--dr) - 40px))}.nav.r{right:max(16px,calc(50% - var(--dr) - 40px))}
+@media (pointer:coarse){.nav{display:none}}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom) + 120px);transform:translate(-50%,10px);opacity:0;padding:10px 18px;border-radius:20px;
+  background:var(--paper);color:#1d1c18;font:600 14px var(--sans);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* entering a hall: the spine grows to fill the screen and blurs away */
+.zoom{position:fixed;z-index:20;pointer-events:none;border-radius:3px;
+  transition:left .75s cubic-bezier(.7,0,.25,1),top .75s cubic-bezier(.7,0,.25,1),width .75s cubic-bezier(.7,0,.25,1),height .75s cubic-bezier(.7,0,.25,1),filter .75s ease-in,border-radius .75s}
+.zoom.full{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;filter:blur(24px) brightness(1.1)}
+body.going .stage,body.going .cap,body.going .brand,body.going header,body.going .legal,body.going .nav,body.going .shelves{opacity:0}
+
+/* the list: every giant, searchable; the accessible way in */
+dialog{margin:auto;width:min(440px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 64px));border:1px solid rgba(201,164,92,.45);border-radius:14px;
+  background:#1a271f;color:var(--paper);padding:20px;font-family:var(--serif)}
+dialog::backdrop{background:rgba(5,8,6,.6);backdrop-filter:blur(3px)}
+dialog h2{font:700 18px var(--serif);letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}
+dialog h2 button{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--dim);width:36px;height:36px}
+dialog input{width:100%;margin:14px 0 10px;height:42px;border-radius:8px;border:1px solid rgba(201,164,92,.4);background:rgba(0,0,0,.25);color:var(--paper);padding:0 12px;font:16px var(--sans)}
+dialog ul{list-style:none;display:grid;gap:4px}
+dialog li a,dialog li button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer}
+dialog li a:hover,dialog li button:hover{background:rgba(201,164,92,.12)}
+dialog li .n{font:700 16px var(--serif)}
+dialog li .y{font:500 14px var(--display);color:var(--brass);align-self:center}
+dialog li .s{grid-column:1/-1;font:400 12px var(--sans);color:var(--dim)}
+dialog .empty{padding:12px;color:var(--dim);font:14px var(--sans)}
+@media (max-height:700px){.brand p{display:none}.shelves{top:calc(env(safe-area-inset-top) + 140px)}.cap blockquote .zh{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-zh-doc="Giants · 巨人肩上" data-en-doc="Giants · Stand on the shoulders of giants">
+<div class="room"></div>
+<header>
+  <button class="chip" id="lang" data-zh-label="Switch to English" data-en-label="切换到中文"><span class="i18n" lang="zh-CN">EN</span><span class="i18n" lang="en">中文</span></button>
+  <div class="tools">
+    <button class="chip" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span class="i18n" lang="zh-CN">随机一位</span><span class="i18n" lang="en">Random</span></button>
+    <button class="chip" id="listBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="i18n" lang="zh-CN">列表</span><span class="i18n" lang="en">List</span></button>
+  </div>
+</header>
+<div class="brand">
+  <h1>GIANTS<small>巨人肩上</small></h1>
+  <p>Stand on the shoulders of giants. <span>站上巨人的肩膀。</span></p>
+</div>
+<nav class="shelves" id="shelves" data-zh-label="按领域分层" data-en-label="Shelves by field"></nav>
+<div class="stage" id="stage" aria-hidden="true"><div class="ring" id="ring"><div class="disc" id="disc"></div></div></div>
+<button class="nav l" id="prev" data-zh-label="上一位" data-en-label="Previous">‹</button>
+<button class="nav r" id="next" data-zh-label="下一位" data-en-label="Next">›</button>
+<div class="cap" id="cap" aria-live="polite"><div class="fade" id="capInner"></div></div>
+<p class="legal"><span class="i18n" lang="zh-CN">基于公开资料的 AI 模拟与资料整理，与人物本人、家属及相关公司无关</span><span class="i18n" lang="en">An archive and AI simulation built from public material; not affiliated with the people, their families or companies</span></p>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="list" aria-labelledby="listTitle">
+  <h2 id="listTitle"><span><span class="i18n" lang="zh-CN">所有巨人</span><span class="i18n" lang="en">All giants</span></span><button id="listClose" data-zh-label="关闭" data-en-label="Close">×</button></h2>
+  <input id="q" type="search" autocomplete="off" data-zh-placeholder="搜索姓名或领域" data-en-placeholder="Search by name or field" data-zh-label="搜索" data-en-label="Search">
+  <ul id="results"></ul>
+</dialog>
+
+<script type="module">
+import { initLang, t, esc } from './assets/lang.js';
+initLang(document.getElementById('lang'));
+
+const PEOPLE = await fetch('/people.json').then(r => r.json());
+const SHELVES = [{ id: 'invest', zh: '投资', en: 'Investing' }, { id: 'tech', zh: '科技', en: 'Technology' }];
+const $ = id => document.getElementById(id);
+const stage = $('stage'), ring = $('ring'), disc = $('disc'), cap = $('cap'), root = document.documentElement.style;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BOOK = { w: 5.2, h: 26, d: 12 };   // spine width, height, cover depth (cm-ish units)
+const STEP = 36;                           // degrees between neighbouring books
+
+let shelf = 0, LIST = [], N = 0, books = [], pos = 0, target = 0, R = 300, unit = 10, active = -1;
+
+$('shelves').innerHTML = SHELVES.map((s, i) => `<button data-s="${i}" aria-pressed="false">${t(s.zh, s.en)}</button>`).join('');
+
+function spineHTML(p) {
+  return `<div class="band"></div>
+    ${p.status === 'soon' ? `<span class="slip">${t('即将开放', 'Opening soon')}</span>` : ''}
+    <div class="title">${esc(p.short.en)}</div>
+    <div class="zhname">${esc(p.short.zh)}</div>
+    ${p.spine.band !== p.spine.foil && p.id === 'buffett' ? '<div class="band red"></div>' : ''}
+    <div class="yrs">${p.years.replace('–', '<br>')}</div>
+    <div class="band"></div>`;
+}
+
+const coverHTML = p => `<div class="ct">${esc(p.short.en)}</div><div class="cy">${p.years}</div>`;
+function build(s, start = 0) {
+  shelf = s;
+  LIST = PEOPLE.filter(p => p.shelf === SHELVES[s].id); N = LIST.length;
+  books.forEach(b => b.remove());
+  books = LIST.map((p, i) => {
+    const b = document.createElement('div');
+    b.className = 'book' + (p.status === 'soon' ? ' soon' : ''); b.dataset.i = i; b.dataset.id = p.id;
+    b.style.setProperty('--cloth', p.spine.cloth); b.style.setProperty('--foil', p.spine.foil); b.style.setProperty('--band', p.spine.band);
+    b.innerHTML = `<div class="f spine">${spineHTML(p)}</div><div class="f cover r">${coverHTML(p)}</div><div class="f cover l">${coverHTML(p)}</div><div class="f back"></div><div class="f top"></div><div class="shadow"></div>`;
+    ring.appendChild(b); return b;
+  });
+  [...$('shelves').children].forEach((b, i) => b.setAttribute('aria-pressed', i === s));
+  pos = target = start; active = -1;
+  sizes();
+}
+
+function size() {
+  unit = Math.max(6, Math.min((innerHeight - 430) / BOOK.h, innerWidth * .62 / BOOK.d, 13));
+  R = BOOK.d * unit * 1.6;
+  root.setProperty('--dr', R + 6 * unit + 'px');
+  root.setProperty('--hmax', BOOK.h * unit + 'px');
+  root.setProperty('--floor', Math.round(Math.min(innerHeight * .5 + BOOK.h * unit * .45, innerHeight - 250)) + 'px');
+  root.setProperty('--persp', Math.max(800, BOOK.d * unit * 4.4) + 'px');
+  sizes(); layout();
+}
+function sizes() {
+  books.forEach(b => { b.style.setProperty('--w', BOOK.w * unit + 'px'); b.style.setProperty('--h', BOOK.h * unit + 'px'); b.style.setProperty('--d', BOOK.d * unit + 'px'); });
+}
+const wrap = d => { if (N < 2) return 0; d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; };
+const idx = p => ((Math.round(p) % N) + N) % N;
+
+function layout() {
+  books.forEach((b, i) => {
+    const d = wrap(i - pos), a = d * STEP, r = a * Math.PI / 180, ad = Math.abs(d);
+    b.style.transform = `translate3d(${(Math.sin(r) * R).toFixed(1)}px,0,${((Math.cos(r) - 1) * R).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;
+    b.style.opacity = ad > 2.2 ? 0 : 1;
+    b.style.setProperty('--shade', Math.min(ad, 1.5) * .35);
+  });
+  disc.style.transform = `translateZ(${-R}px) rotateX(90deg) rotateZ(${(pos * STEP).toFixed(2)}deg)`;
+  const a = idx(pos);
+  if (a !== active) select(a);
+}
+
+function select(a) {
+  const first = active < 0;
+  active = a;
+  const p = LIST[a];
+  try { localStorage.setItem('giants-last', p.id); } catch {}
+  const show = () => {
+    $('capInner').innerHTML = `<h2>${t(esc(p.name.zh), esc(p.name.en))}<span class="years">${p.years}</span></h2>` +
+      (p.quote ? `<blockquote><p class="en">“${esc(p.quote.en)}”</p><p class="zh">${esc(p.quote.zh)}</p><cite>${t(esc(p.quote.src.zh), esc(p.quote.src.en))}</cite></blockquote>
+        <p class="go">${t('轻触书脊，进入纪念馆', 'Tap the spine to enter the hall')}</p>`
+        : `<p class="go">${t('这座馆还在筹备，即将开放', 'This hall is being prepared')}</p>`);
+    cap.classList.remove('swap');
+  };
+  if (first) show(); else { cap.classList.add('swap'); setTimeout(show, 170); }
+}
+
+let raf = 0;
+function tick() {
+  const diff = target - pos;
+  if (Math.abs(diff) < .001) { pos = target; layout(); raf = 0; return; }
+  pos += diff * (reduce ? 1 : .13);
+  layout(); raf = requestAnimationFrame(tick);
+}
+const go = v => { target = v; if (!raf) raf = requestAnimationFrame(tick); };
+const step = s => N > 1 && go(Math.round(target) + s);
+
+let switching = false;
+function switchShelf(s, dir, id) {
+  if (switching) return;
+  s = (s + SHELVES.length) % SHELVES.length;
+  const start = () => Math.max(0, PEOPLE.filter(p => p.shelf === SHELVES[s].id).findIndex(p => p.id === id));
+  if (s === shelf) { settle(); if (id) go(Math.round(pos + wrap(start() - pos))); return; }
+  switching = true;
+  if (reduce) { build(s, start()); layout(); switching = false; return; }
+  stage.style.transition = 'transform .2s ease-in,opacity .2s ease-in';
+  stage.style.transform = `translateY(${-dir * 22}vh)`; stage.style.opacity = 0;
+  setTimeout(() => {
+    build(s, start()); layout();
+    stage.style.transition = 'none'; stage.style.transform = `translateY(${dir * 22}vh)`;
+    stage.getBoundingClientRect();
+    stage.style.transition = 'transform .34s cubic-bezier(.2,.8,.2,1),opacity .3s';
+    stage.style.transform = ''; stage.style.opacity = '';
+    setTimeout(() => { stage.style.transition = ''; switching = false; }, 360);
+  }, 200);
+}
+function settle() {
+  stage.style.transition = 'transform .25s,opacity .25s'; stage.style.transform = ''; stage.style.opacity = '';
+  setTimeout(() => { if (!switching) stage.style.transition = ''; }, 260);
+}
+$('shelves').onclick = e => { const s = +e.target.closest('button')?.dataset.s; if (s >= 0) switchShelf(s, s > shelf ? 1 : -1); };
+
+// drag with a little fling; vertical drag changes shelf
+let drag = null;
+const perStep = () => BOOK.d * unit * .9;
+stage.addEventListener('pointerdown', e => {
+  if (e.button > 0 || switching || document.body.classList.contains('going')) return;
+  drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, p: pos, lx: e.clientX, lt: e.timeStamp, v: 0, moved: false, axis: '', id: e.pointerId };
+  cancelAnimationFrame(raf); raf = 0; target = pos;
+});
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) > 6) {
+    drag.moved = true; drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    stage.classList.add('drag'); stage.setPointerCapture?.(e.pointerId);
+  }
+  if (!drag.moved) return;
+  if (drag.axis === 'y') { stage.style.transform = `translateY(${dy * .45}px)`; stage.style.opacity = 1 - Math.min(Math.abs(dy) / 500, .45); return; }
+  const dt = Math.max(1, e.timeStamp - drag.lt);
+  drag.v = .8 * drag.v + .2 * (-(e.clientX - drag.lx) / perStep() / dt);
+  drag.lx = e.clientX; drag.lt = e.timeStamp;
+  pos = target = drag.p - dx / perStep();
+  if (N < 2) pos = target = drag.p - Math.max(-.25, Math.min(.25, dx / perStep()));   // a single book only wobbles
+  layout();
+});
+function release(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null; stage.classList.remove('drag');
+  if (d.axis === 'y') {
+    const dy = e.clientY - d.y, fast = Math.abs(dy) / Math.max(1, e.timeStamp - d.t) > .5;
+    if (Math.abs(dy) > 60 || (fast && Math.abs(dy) > 24)) switchShelf(shelf + (dy < 0 ? 1 : -1), dy < 0 ? 1 : -1); else settle();
+    return;
+  }
+  if (d.moved) { go(N < 2 ? 0 : Math.round(pos + Math.max(-1.5, Math.min(1.5, d.v * 220)))); return; }
+  const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('.book');
+  if (!b) return;
+  const i = +b.dataset.i, off = wrap(i - pos);
+  if (Math.abs(off) < .5) enter(i); else go(Math.round(pos + off));
+}
+addEventListener('pointerup', release);
+addEventListener('pointercancel', release);
+let wheelX = 0, wheelY = 0, wheelAt = 0;
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) wheelX += e.deltaX; else wheelY += e.deltaY;
+  if (e.timeStamp - wheelAt < 450) return;
+  if (Math.abs(wheelX) > 40) { step(Math.sign(wheelX)); wheelX = wheelY = 0; wheelAt = e.timeStamp; }
+  else if (Math.abs(wheelY) > 60) { const d = Math.sign(wheelY); switchShelf(shelf + d, d); wheelX = wheelY = 0; wheelAt = e.timeStamp; }
+}, { passive: false });
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+addEventListener('keydown', e => {
+  if ($('list').open || e.target.closest('input,button')) return;
+  if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowDown') { e.preventDefault(); switchShelf(shelf + 1, 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); switchShelf(shelf - 1, -1); }
+  else if (e.key === 'Enter') enter(idx(target));
+});
+
+let toastTimer;
+function toast(html) {
+  $('toast').innerHTML = html; $('toast').classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2200);
+}
+function enter(i) {
+  const p = LIST[i];
+  if (p.status !== 'open') { toast(t(`${esc(p.name.zh)}馆即将开放`, `${esc(p.name.en)}'s hall opens soon`)); return; }
+  if (reduce) { location.href = p.href; return; }
+  if (document.body.classList.contains('going')) return;
+  const r = books[i].querySelector('.spine').getBoundingClientRect();
+  const z = document.createElement('div');
+  z.className = 'zoom'; z.style.background = p.spine.cloth;
+  Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.appendChild(z); document.body.classList.add('going');
+  z.getBoundingClientRect(); z.classList.add('full');
+  setTimeout(() => { location.href = p.href; }, 720);
+}
+addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  document.querySelectorAll('.zoom').forEach(z => z.remove());
+  document.body.classList.remove('going');
+});
+
+// bring a giant to the front (switching shelf if needed)
+function bring(id) {
+  const p = PEOPLE.find(x => x.id === id), s = SHELVES.findIndex(x => x.id === p.shelf);
+  if (s !== shelf) switchShelf(s, s > shelf ? 1 : -1, id);
+  else { const i = LIST.indexOf(p); go(Math.round(pos + wrap(i - pos))); }
+}
+$('random').onclick = () => {
+  const others = PEOPLE.filter(p => p.id !== LIST[active]?.id);
+  bring(others[Math.floor(Math.random() * others.length)].id);
+};
+
+// searchable list
+const dlg = $('list');
+function renderList() {
+  const q = $('q').value.trim().toLowerCase();
+  const rows = PEOPLE.filter(p => !q || [p.name.zh, p.name.en, p.short.zh, p.short.en, ...SHELVES.filter(s => s.id === p.shelf).flatMap(s => [s.zh, s.en])].join(' ').toLowerCase().includes(q));
+  $('results').innerHTML = rows.length ? rows.map(p => {
+    const field = SHELVES.find(s => s.id === p.shelf);
+    const inner = `<span class="n">${t(esc(p.name.zh), esc(p.name.en))}</span><span class="y">${p.years}</span><span class="s">${t(field.zh, field.en)} · ${p.status === 'open' ? t('已开放', 'Open') : t('即将开放', 'Opening soon')}</span>`;
+    return `<li>${p.status === 'open' ? `<a href="${p.href}">${inner}</a>` : `<button data-id="${p.id}" aria-disabled="true">${inner}</button>`}</li>`;
+  }).join('') : `<li class="empty">${t('没有找到这个名字', 'No one by that name yet')}</li>`;
+}
+$('listBtn').onclick = () => { renderList(); dlg.showModal(); $('q').focus(); };
+$('listClose').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('q').addEventListener('input', renderList);
+$('results').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (b) { dlg.close(); bring(b.dataset.id); }
+});
+
+{ let last = ''; try { last = localStorage.getItem('giants-last') || ''; } catch {}
+  const p = PEOPLE.find(x => x.id === last) || PEOPLE[0];
+  const s = SHELVES.findIndex(x => x.id === p.shelf);
+  build(s, PEOPLE.filter(x => x.shelf === p.shelf).indexOf(p)); }
+addEventListener('resize', size);
+addEventListener('langchange', () => { if (active >= 0) { const a = active; active = -1; select(a); } });
+size();
+</script>
+</body>
+</html>
