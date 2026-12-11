@@ -101,6 +101,10 @@
        6,
        6
       ]
+     },
+     "more": {
+      "zh": "“这个产品”指可口可乐。",
+      "en": "\"The product\" is Coca-Cola."
      }
     },
     {
@@ -181,6 +185,10 @@
        4,
        8
       ]
+     },
+     "more": {
+      "zh": "“那里”指哥伦比亚大学。",
+      "en": "\"There\" is Columbia University."
      }
     },
     {
@@ -195,9 +203,9 @@
       "en": "1954: he joins Graham-Newman."
      },
      "bubble": {
-      "src": "1988",
-      "en": "I participated in one of these when I was 24 and working in New York for Graham-Newman Corp.",
-      "zh": "我 24 岁在纽约为格雷厄姆-纽曼公司工作时，参与过一次。",
+      "src": "2025-11-10",
+      "en": "There I was treated wonderfully by Ben Graham and Jerry Newman and made many life-long friends.",
+      "zh": "在那里，本·格雷厄姆和杰里·纽曼待我非常好，我也交到了许多一辈子的朋友。",
       "at": [
        4,
        10
@@ -440,6 +448,10 @@
        40,
        8
       ]
+     },
+     "more": {
+      "zh": "斯坦顿是当时伯克希尔的总裁。回购前他问巴菲特愿以什么价卖，答 11.5 美元，他说“成交”；正式报价却少了八分之一美元。巴菲特一气之下没卖，后来说这是“极其愚蠢的决定”。",
+      "en": "Seabury Stanton ran Berkshire. Asked his price, Buffett said $11.50 and Stanton agreed; the tender then came an eighth of a point lower. Buffett bristled, didn't tender, and later called it a monumentally stupid decision."
      }
     },
     {
@@ -503,6 +515,10 @@
        52,
        8
       ]
+     },
+     "more": {
+      "zh": "“那一步”指 1965 年买下伯克希尔的控制权。",
+      "en": "\"That move\" is taking control of Berkshire in 1965."
      }
     }
    ]

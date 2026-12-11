@@ -258,9 +258,24 @@ openLetter('2024', false);
       <div class="page">${(() => { const L = pack(ep.panels); return ep.panels.map((p, k) => panel(p, k, ep, L[k])).join(''); })()}</div>
       <footer class="ep-foot"><a href="${LETTER.get(ep.source.key).url}" target="_blank" rel="noopener">${t(`依据：${ep.source.zh}`, `Source: ${ep.source.en}`)}</a>${askBtn({ zh: `讲讲${ep.title.zh}那段经历吧。`, en: `Tell me about ${ep.title.en.toLowerCase()}.` })}
         ${(() => { const nx = ready[ready.indexOf(ep) + 1]; return nx ? `<button type="button" class="next-ep" data-ep="${nx.id}">${t(`下一话：${nx.title.zh}`, `Next: ${nx.title.en}`)}</button>` : ''; })()}</footer>`;
+    unclash();
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -12% 0px' });
     $('comic').querySelectorAll('.panel').forEach(f => io.observe(f));
   };
+  // a speech bubble must never cover the caption box: if they meet, the bubble drops below the caption
+  function unclash() {
+    $('comic').querySelectorAll('.panel').forEach(f => {
+      const n = f.querySelector('.narr'), b = f.querySelector('.bubble');
+      if (!n || !b) return;
+      b.style.top = b.dataset.top || (b.dataset.top = b.style.top);
+      const nr = n.getBoundingClientRect(), br = b.getBoundingClientRect(), fr = f.getBoundingClientRect();
+      const hit = br.left < nr.right && br.right > nr.left && br.top < nr.bottom && br.bottom > nr.top;
+      if (hit) b.style.top = (nr.bottom - fr.top + 10) + 'px';
+    });
+  }
+  addEventListener('resize', unclash);
+  addEventListener('langchange', unclash);
+  document.fonts?.ready.then(unclash);
   drawToc(); draw();
   $('comic').addEventListener('click', e => {
     const b = e.target.closest('.next-ep'); if (!b) return;
