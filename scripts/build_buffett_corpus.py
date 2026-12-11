@@ -39,7 +39,18 @@ def chunks(raw):
     raw = re.sub(r'-\n(?=[a-z])', '-', raw)
     paras = [re.sub(r'\s+', ' ', p).strip() for p in re.split(r'\n\s*\n', raw)]
     # keep prose: drop table rows, page numbers and dotted leaders
-    paras = [p for p in paras if len(p) > 60 and not re.search(r'\. \. \. \.|\.{5}', p) and sum(c.isalpha() for c in p) / len(p) > .6]
+    # drop table rows (dotted leaders) but keep prose that merely contains an ellipsis like "95 . . . . . but"
+    leader = lambda p: sum(len(m) for m in re.findall(r'(?:\. ){3,}\.?|\.{5,}', p)) / len(p)
+    paras = [p for p in paras if len(p) > 60 and leader(p) < .08 and sum(c.isalpha() for c in p) / len(p) > .6]
+    # very long paragraphs are split at sentence ends so each chunk stays readable as context
+    split = []
+    for p in paras:
+        while len(p) > 1100:
+            cut = max(p.rfind('. ', 0, 900), p.rfind('? ', 0, 900), p.rfind('! ', 0, 900))
+            if cut < 300: break
+            split.append(p[:cut + 1]); p = p[cut + 2:]
+        split.append(p)
+    paras = split
     out, cur = [], ''
     for p in paras:
         if cur and len(cur) + len(p) > 1100:

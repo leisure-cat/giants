@@ -33,16 +33,17 @@ assert.ok(n + disputed.length >= 30, 'at least 30 quotes');
 for (const l of letters.letters) for (const ex of l.guide?.excerpts || []) {
   assert.ok(norm(bySrc.get(l.key) || '').includes(norm(ex.en)), `guide ${l.key}: excerpt not verbatim: ${ex.en.slice(0, 60)}`);
 }
-// comic speech bubbles are his real words, word for word
-const comic = read('public/buffett/data/comic.json');
-for (const ep of comic.episodes) for (const pn of ep.panels || []) {
-  if (pn.bubble) assert.ok(norm(bySrc.get(ep.source.key) || '').includes(norm(pn.bubble.en)), `comic ${ep.id}: bubble not verbatim: ${pn.bubble.en}`);
-  assert.ok([...pn.caption.zh].length <= 25, `comic ${ep.id}: caption over 25 characters: ${pn.caption.zh}`);
-}
 // every quote / timeline source key resolves to a letter entry with a link
 const keys = new Map(letters.letters.map(l => [l.key, l]));
 for (const q of quotes) assert.ok(keys.get(q.src)?.url, `${q.id}: no letter link for ${q.src}`);
 for (const t of timeline.events) assert.ok(t.source?.url && t.zh && t.en, `timeline ${t.date}`);
+// comic speech bubbles are his real words, word for word
+const comic = read('public/buffett/data/comic.json');
+for (const ep of comic.episodes) for (const pn of ep.panels || []) {
+  if (pn.bubble) assert.ok(norm(bySrc.get(pn.bubble.src || ep.source.key) || '').includes(norm(pn.bubble.en)), `comic ${ep.id}: bubble not verbatim: ${pn.bubble.en}`);
+  if (pn.bubble) assert.ok(keys.get(pn.bubble.src || ep.source.key)?.url, `comic ${ep.id}: no letter link`);
+  assert.ok([...pn.caption.zh].length <= 25, `comic ${ep.id}: caption over 25 characters: ${pn.caption.zh}`);
+}
 
 // performance: 61 years, compounded result within 0.5% of Berkshire's published overall gain (rounding of yearly figures)
 assert.equal(perf.years.length, 61);

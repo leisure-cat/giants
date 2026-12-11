@@ -140,20 +140,23 @@ function openLetter(key, scroll) {
   const r = PERF.years.find(p => p.y === l.year);
   const lab = srcLabel(key);
   const g = l.guide;
+  const one = g ? g.points[0] : (l.note || (r ? { zh: `这一年每股市值 ${fmtPct(r.mkt)}，标普 500 ${fmtPct(r.sp)}。`, en: `Market value per share ${fmtPct(r.mkt)}; S&amp;P 500 ${fmtPct(r.sp)}.` } : null));
   $('desk').innerHTML = `
-    <header>
-      <p class="kicker">${l.extra ? t('2025 年 11 月 10 日', 'November 10, 2025') : t(`${l.year} 年致股东信`, `Letter for ${l.year}`)}${l.author ? ` · ${t('格雷格·阿贝尔署名', 'signed by Greg Abel')}` : ''}</p>
-      <h3>${g ? t(g.title.zh, g.title.en) : t(lab.zh, lab.en)}</h3>
-      ${r && !l.extra ? `<p class="stats"><span>${t('每股市值', 'Market value')} <b class="num">${fmtPct(r.mkt)}</b></span><span>${t('每股账面', 'Book value')} <b class="num">${fmtPct(r.book)}</b></span><span>${t('标普 500', 'S&amp;P 500')} <b class="num">${fmtPct(r.sp)}</b></span></p>` : ''}
-    </header>
-    ${l.note ? `<p class="note">${t(l.note.zh, l.note.en)}</p>` : ''}
-    ${g ? `<ul class="points">${g.points.map(p => `<li>${t(p.zh, p.en)}</li>`).join('')}</ul>
-      ${g.excerpts.map(x => `<figure class="excerpt"><blockquote lang="en">${esc(x.en)}</blockquote><p class="tr">${esc(x.zh)}</p></figure>`).join('')}` :
-      (l.url && !l.author ? `<p class="note">${t('这一年还没有写导读。可以直接读原信，或者问问他这一年发生了什么。', 'No reading notes for this year yet. Read the original, or ask him about it.')}</p>` : '')}
+    <header><span class="yr-big">${l.extra ? '2025·11·10' : l.year}</span><h3>${g ? t(g.title.zh, g.title.en) : t(lab.zh, lab.en)}</h3></header>
+    ${one ? `<p class="one">${t(one.zh, one.en)}</p>` : ''}
     <p class="actions">
-      ${l.url ? `<a class="orig" href="${l.url}" target="_blank" rel="noopener">${t('在伯克希尔官网读原信', 'Read the original on berkshirehathaway.com')}</a>` : ''}
+      ${l.url ? `<a class="orig" href="${l.url}" target="_blank" rel="noopener">${t('读原信', 'Read the letter')}</a>` : ''}
+      ${g || (r && !l.extra) ? `<button type="button" class="more-toggle" aria-expanded="false">${t('要点与摘录', 'Notes and excerpts')}</button>` : ''}
       ${l.author ? '' : askBtn(g?.ask || (l.url ? { zh: `${l.year} 年对伯克希尔来说是怎样的一年？`, en: `What kind of year was ${l.year} for Berkshire?` } : null))}
-    </p>`;
+    </p>
+    <div class="desk-more" hidden>
+      ${r && !l.extra ? `<p class="stats"><span>${t('每股市值', 'Market value')} <b class="num">${fmtPct(r.mkt)}</b></span><span>${t('每股账面', 'Book value')} <b class="num">${fmtPct(r.book)}</b></span><span>${t('标普 500', 'S&amp;P 500')} <b class="num">${fmtPct(r.sp)}</b></span></p>` : ''}
+      ${g ? `<ul class="points">${g.points.slice(1).map(p => `<li>${t(p.zh, p.en)}</li>`).join('')}</ul>
+        ${g.excerpts.map(x => `<figure class="excerpt"><blockquote lang="en">${esc(x.en)}</blockquote><p class="tr i18n" lang="zh-CN">${esc(x.zh)}</p></figure>`).join('')}` : ''}
+    </div>`;
+  $('desk').querySelector('.more-toggle')?.addEventListener('click', e => {
+    const m = $('desk').querySelector('.desk-more'); m.hidden = !m.hidden; e.currentTarget.setAttribute('aria-expanded', !m.hidden);
+  });
   if (scroll) $('desk').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 openLetter('2024', false);
@@ -167,14 +170,21 @@ openLetter('2024', false);
   const card = x => {
     const lab = srcLabel(x.src), url = LETTER.get(x.src)?.url;
     return `<article class="quote" id="q-${x.id}">
-      <blockquote lang="en">${esc(x.en)}</blockquote>
-      <p class="tr">${esc(x.zh)}</p>
-      ${x.note ? `<p class="qnote">${t(x.note.zh, x.note.en)}</p>` : ''}
-      <footer><a href="${url}" target="_blank" rel="noopener" class="src">${t(lab.zh, lab.en)}</a>
-        <span class="badge">${t('一手 · 已逐字核对', 'Primary · verified')}</span>
-        ${askBtn({ zh: `你说过：“${x.zh}”能再多讲讲吗？`, en: `You once wrote: "${x.en}" Can you say more?` })}</footer>
+      <button type="button" class="q-body" aria-expanded="false">
+        <span class="q-en" lang="en">${esc(x.en)}</span>
+        <span class="q-zh i18n" lang="zh-CN">${esc(x.zh)}</span>
+      </button>
+      <footer><a href="${url}" target="_blank" rel="noopener" class="src">${t(lab.zh, lab.en)}</a></footer>
+      <div class="q-more" hidden>
+        ${x.note ? `<p class="qnote">${t(x.note.zh, x.note.en)}</p>` : ''}
+        ${askBtn({ zh: `你说过：“${x.zh}”能再多讲讲吗？`, en: `You once wrote: "${x.en}" Can you say more?` })}
+      </div>
     </article>`;
   };
+  $('qlist').addEventListener('click', e => {
+    const b = e.target.closest('.q-body'); if (!b) return;
+    const m = b.parentElement.querySelector('.q-more'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden);
+  });
   let all = false;
   function render() {
     const s = q.toLowerCase();
@@ -221,9 +231,10 @@ openLetter('2024', false);
       <img src="${p.img}" alt="${esc(p.alt.zh)} / ${esc(p.alt.en)}" loading="lazy" decoding="async">
       <figcaption class="narr">${t(esc(p.caption.zh), esc(p.caption.en))}</figcaption>
       ${p.bubble ? `<button type="button" class="bubble" style="left:${p.bubble.at[0]}%;top:${p.bubble.at[1]}%" aria-expanded="false">
-        <span class="b-en" lang="en">${esc(p.bubble.en)}</span><span class="b-zh i18n" lang="zh-CN">${esc(p.bubble.zh)}</span></button>` : ''}
+        ${p.bubble.who ? `<span class="b-who">${t(esc(p.bubble.who[0]), esc(p.bubble.who[1]))}</span>` : ''}<span class="b-en" lang="en">${esc(p.bubble.en)}</span><span class="b-zh i18n" lang="zh-CN">${esc(p.bubble.zh)}</span></button>` : ''}
       ${p.bubble || p.more ? `<button type="button" class="more-btn" aria-expanded="false">${t('出处与细节', 'Source & more')}</button>
-      <div class="pnote" hidden>${p.bubble ? `<p class="src-line">${t('原话出自', 'His words, from')} <a href="${LETTER.get(ep.source.key).url}" target="_blank" rel="noopener">${t(ep.source.zh, ep.source.en)}</a></p>` : ''}${p.more ? `<p>${t(esc(p.more.zh), esc(p.more.en))}</p>` : ''}</div>` : ''}
+      <div class="pnote" hidden>${p.bubble ? (() => { const k = p.bubble.src || ep.source.key, l = srcLabel(k);
+        return `<p class="src-line">${p.bubble.who ? t('他在信中转述，出自', 'Quoted in his letter:') : t('原话出自', 'His words, from')} <a href="${LETTER.get(k).url}" target="_blank" rel="noopener">${t(l.zh, l.en)}</a></p>`; })() : ''}${p.more ? `<p>${t(esc(p.more.zh), esc(p.more.en))}</p>` : ''}</div>` : ''}
     </figure>`;
   const draw = () => {
     const ep = COMIC.episodes.find(e => e.id === current);
